@@ -3292,6 +3292,7 @@ document.body.removeChild(ta);
 </script>
 <script>
 (function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   // ビュー切替（メインページ／別ページ）とフローティング「もどる」
   var blocks = document.querySelectorAll('.view-block');
   var current = 'home';
@@ -3337,7 +3338,7 @@ document.body.removeChild(ta);
   }
   var h = (location.hash || '').replace('#', '');
   var known = { access: 1, useful: 1, vision: 1, around: 1, essentials: 1, food: 1, howto: 1 };
-  if (known[h]) showView(h); else showView('home', false);
+  if (known[h]) showView(h); else showView('home');
 })();
 </script>
 <script>
