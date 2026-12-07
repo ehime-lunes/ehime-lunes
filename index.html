@@ -11,7 +11,7 @@
 <title>愛媛案内ページ｜&TEAM EHIME WELCOME PROJECT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <style>
 :root {
 color-scheme: light;
@@ -91,7 +91,7 @@ body {
 margin: 0;
 background: var(--bg);
 color: var(--ink);
-font-family: "Zen Kaku Gothic New", "Noto Sans KR", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Microsoft JhengHei", sans-serif;
+font-family: "Zen Kaku Gothic New", "Noto Sans KR", "Noto Sans TC", "Noto Sans SC", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Microsoft JhengHei", "Microsoft YaHei", sans-serif;
 font-size: 16px;
 line-height: 1.75;
 line-break: strict;
@@ -112,8 +112,8 @@ padding: 10px 16px;
 .lang-bar-inner {
 max-width: 680px; margin: 0 auto;
 display: grid;
-grid-template-columns: repeat(4, 1fr);
-gap: 8px;
+grid-template-columns: repeat(5, 1fr);
+gap: 6px;
 align-items: stretch;
 }
 .lang-bar .lang-label {
@@ -129,10 +129,10 @@ border: 1.5px solid var(--line);
 background: var(--surface);
 color: var(--ink);
 border-radius: 999px;
-padding: 8px 4px;
+padding: 8px 2px;
 font: inherit;
 font-weight: 700;
-font-size: 0.88rem;
+font-size: 0.82rem;
 cursor: pointer;
 min-height: 40px;
 width: 100%;
@@ -1259,6 +1259,7 @@ padding: 6px 2px; min-height: 32px;
 <button type="button" data-lang="en" aria-pressed="false">English</button>
 <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
 <button type="button" data-lang="zh" aria-pressed="false">繁體中文</button>
+<button type="button" data-lang="zh-CN" aria-pressed="false">简体中文</button>
 </div>
 </div>
 
@@ -3266,6 +3267,421 @@ mapLockJr: "<span class='place'>JR松山站置物櫃</span><span class='lock-pri
 mapLockCity: "<span class='place'>松山市站置物櫃</span><span class='lock-price'>小 <span class='price'>500日圓</span>／中 <span class='price'>600日圓</span>／大 <span class='price'>800日圓</span></span><span class='lock-note'>以現金支付為主（地下・售票機附近）</span>",
 copyOk: "已複製。<br />可以直接貼到貼文裡。",
 copyNg: "無法複製。<br />請長按上方標籤手動複製。"
+},
+"zh-CN": {
+langLabel: "语言 / Language",
+backBtn: "↑ 返回",
+backToToc: "↑ 回到目录",
+periodBar: "本页面<strong>限时公开</strong>中",
+unofficialTop: "<strong></strong>本页面是由粉丝个人制作的非官方导览页面。",
+unofficialBottom: "<strong></strong>本页面是由粉丝个人制作的非官方导览页面。<br />与 &TEAM 官方、所属经纪公司及演唱会主办方无关。",
+heroTitle: "<span class=\"h1-welcome\">欢迎来到爱媛！</span><br /><span class=\"h1-sub\">演唱会当天导览</span>",
+heroLead: "配合 &TEAM 爱媛演唱会，<br />由 LUNÉ EHIME WELCOME PROJECT 提供的本地导览页面。",
+heroPointHome: "添加到主屏幕后，随时都能立刻查看！",
+heroUpdateNote: "内容会随时更新！",
+heroFeedbackNote: "如果有任何发现，请通过下方的意见箱告诉我们。▶︎",
+howtoLink: "添加方法请看这里 ◀︎",
+howtoTitle: "添加到主屏幕的方法（iPhone）",
+howtoS1: "点击画面右下角的「・・・」",
+howtoS2: "在出现的菜单中点击「分享」",
+howtoS3: "点击画面右下角的「显示更多」",
+howtoS4: "点击下方出现的「添加到主屏幕」",
+howtoS5: "按下右上角蓝色的「添加」按钮",
+howtoS6: "已添加到主屏幕，完成！",
+howtoAndroid: "Android（Chrome）请点击右上角菜单「⋮」，再选择「添加到主屏幕」。",
+iconAlt: "项目图标 — 戴着头巾的小狼与蜜柑、濑户内海风景",
+iyoWelcomeAlt: "头上顶着蜜柑、坐着吐舌头笑的伊予松",
+iyoSmileAlt: "头上顶着蜜柑、坐着微笑的伊予松",
+iyoSleepAlt: "头上顶着蜜柑的伊予松背影",
+appIconAlt: "主屏幕图标预览：头顶橘子微笑的伊予松与松山城，下方橙色带上有 EHIME info 字样",
+wxLinkLabel: "松山天气",
+wxWeeklyLink: "一周天气预报请看<span class='nw'>这里</span>",
+wxTitle: "松山一周天气",
+wxLead: "出门前先确认。<br />作为保暖与雨具准备的参考。",
+wxLoading: "正在加载天气预报…",
+wxSrc: "来源：Open-Meteo",
+wxFallbackText: "无法加载预报。<br />请在此确认最新天气：",
+wxJma: "日本气象厅（爱媛县中予）",
+wxTenki: "tenki.jp（松山市）",
+navAccess: "前往会场<small>按交通方式查看</small>",
+navUseful: "洗手间<br />储物柜<small>需要时看这里</small>",
+navVision: "街头大屏<br />X广告<small>播出与广告信息</small>",
+navAround: "演唱会前后怎么逛<small>提早到的话</small>",
+navEssentials: "必备物品<small>当天携带清单</small>",
+navFood: "美食推荐<small>爱媛美食</small>",
+navApps: "点这里就能看到推荐 App 列表哦！",
+updatesTitle: "更新公告",
+updates1: "更正了应援棒电池的说明（AAA电池3节）。<br />也新增了いよまつ的推荐小提示。",
+updates2: "新增了「添加到主屏幕的方法」页面。",
+eventTour: "2026-2027 &amp;TEAM CONCERT TOUR<br /><span class='tour-title'>‘Mark on You’</span>",
+eventDates: "2026年12月19日<span class='gold'>（六）</span>・20日<span class='gold'>（日）</span>",
+eventVenue: "松山市民会馆 大礼堂",
+eventTimes: "12月19日（六）OPEN 17:00 ／ START 18:00<br />12月20日（日）OPEN 16:00 ／ START 17:00",
+eventAccess: "松山市堀之内（城山公园内）<br />最近的车站是市内电车「南堀端」，步行约3分钟",
+eventInquiry: "演出相关咨询：DUKE松山 <a href='tel:0899473535'>089-947-3535</a>（平日 11:00〜17:00 ※周六、周日及节假日休息）",
+eventOfficial: "演出官方网站 ↗",
+lvCardTitle: "Live Viewing 同步转播",
+lvCardTime: "2026年12月19日（六）START 18:00",
+lvCardNote: "在松山市民会馆举行的爱媛公演，将于日本全国80处及世界11座城市同步放映。",
+lvCardVenue: "Cinema Sunshine 衣山",
+lvCardAddr: "松山市衣山1-188 Parti Fuji 衣山2F",
+lvCardKPrice: "票价", lvCardPriceNote: "（全席指定）",
+lvCardKBonus: "特典", lvCardBonus: "入场特典：原创贴纸套装",
+lvCardOfficial: "Live Viewing 官方网站 ↗",
+lvCardAccessTitle: "前往 Cinema Sunshine 衣山",
+lvStep1w: "从松山市站乘坐伊予铁高滨线", lvStep1h: "到衣山站约10分钟",
+lvStep2w: "在「衣山站」下车", lvStep2h: "影城位于车站北侧",
+lvStep3w: "从车站往北步行约5分钟即达 Cinema Sunshine 衣山", lvStep3h: "位于 Parti Fuji 衣山2楼",
+lvCardCar: "开车：从松山市站约10分钟／免费停车场1,000个车位",
+gmapNoteLv: "周边地图请在 Google 地图确认（Cinema Sunshine 衣山／衣山站周边）。",
+gmapOpen: "在 Google 地图打开 ↗",
+secAppsTitle: "建议安装的实用 App",
+secAppsLead: "出发前先加到主屏幕。<br />移动与购物都会更方便一点。",
+app1Title: "<span class='app-name'>みきゃん App</span>",
+app1Body: "爱媛县官方 App。<br />可用于支付松山机场 Sky Lounge 费用与大摩天轮くるりん的优惠。<br />也能购买市内电车・机场巴士的电子票。",
+app2Title: "<span class='app-name'>まちペイ（Machika）</span>",
+app2Body: "松山市的地区电子支付。<br />可用于市内购物与优惠券。",
+app3Body: "松山市的出游 App，可查看松山的观光与美食信息。",
+app4Title: "<span class='app-name'>伊予铁 1Day 电子票</span>",
+app4Body: "市内电车与机场巴士一日无限乘坐的电子票。<br />成人 <span class='price'>2,300日元</span>。<br />可通过 みきゃん App 等购买。",
+officialSite: "官方网站",
+secLinksTitle: "关于本项目",
+secLinksLead: "本页面是粉丝自发项目<br />「LUNÉ EHIME WELCOME PROJECT」的导览页面。<br />当天无法前来的朋友，也可以通过活动报告了解近况。",
+linkCf: "众筹页面<small>センイルJAPAN ― &TEAM EHIME WELCOME PROJECT</small>",
+linkUpdates: "活动报告<small>项目进度请看这里</small>",
+linkX: "官方 X<small>@ehime_lunes</small>",
+linkIg: "官方 Instagram<small>@ehime_lunes</small>",
+linkTh: "官方 Threads<small>@ehime_lunes</small>",
+copyBtn: "复制 Hashtag",
+copyOk: "已复制。<br />可以直接贴到帖子里。",
+copyNg: "无法复制。<br />请长按上方标签手动复制。",
+iyoBubble: "我是いよまつ（伊予松）！！我是一只恐狼宝宝。<br />不过，导览就交给我吧，我会好好带路的！",
+iyoNameK: "名字", iyoNameV: "いよまつ（伊予松）",
+iyoSpeciesK: "种族", iyoSpeciesV: "恐狼宝宝",
+iyoMarkK: "标志", iyoMarkV: "深蓝色「&」头巾",
+iyoJobK: "工作", iyoJobV: "EHIME WELCOME PROJECT<br />爱媛导览员",
+feedbackTitle: "意见・建议箱",
+feedbackLead: "可以匿名填写。",
+feedbackBtn: "填写意见",
+footerContact: "联系方式：",
+footerPeriod: "本页面限时公开中。",
+footerDisclaimer: "由于本导览网站的更新时机，内容可能与实际信息有所出入。<br />敬请谅解。<br />建议您前往各景点前，先到其官方网站确认最新信息。",
+footerBye: "欢迎再来爱媛！ — 伊予松",
+viewBack: "← 返回",
+secAccessTitle: "前往会场",
+secAccessLead: "目的地是<strong>松山市民会馆</strong>（松山市堀之内）。<br />位于城山公园内。<br />选择交通方式，就会显示下车后的路线。",
+tabTram: "市内电车", tabCitysta: "伊予铁・松山市站", tabJr: "JR", tabBus: "巴士", tabAirport: "从机场出发", tabCar: "开车",
+tramTag: "最近的选择",
+tramTitle: "乘市内电车，在「南堀端」下车",
+tramS1w: "乘坐市内电车", tramS1h: "可从 JR 松山站前、松山市站、道后温泉等市内主要车站上车",
+tramS2w: "在「南堀端」下车", tramS2h: "这是位于城山公园南侧的电车站",
+tramS3w: "往北步行约3分钟", tramS3h: "走进公园内就是松山市民会馆",
+tramTotal: "从电车站到会场 <span>步行约3分钟</span>",
+cityTag: "郊外电车・巴士的枢纽",
+cityTitle: "从松山市站步行前往",
+cityS1w: "到达伊予铁松山市站", cityS1h: "郊外电车（高滨线・横河原线・郡中线）的总站。<br />与伊予铁高岛屋在同一栋建筑",
+cityS2w: "从车站往北走", cityS2h: "走银天街拱廊商店街的路线，下雨天也比较不容易淋湿",
+cityS3w: "步行约10分钟到达松山市民会馆", cityS3h: "也可以中途换乘市内电车，在「南堀端」下车",
+cityTotal: "从松山市站到会场 <span>步行约10分钟</span>",
+jrTag: "搭特急・予赞线前来的朋友",
+jrTitle: "从 JR 松山站出发",
+jrS1w: "到达 JR 松山站", jrS1h: "行李可寄存在车站的投币储物柜（地点与费用请见下方「实用信息」）",
+jrS2w: "从站前电车站乘市内电车约5分钟", jrS2h: "在「南堀端」下车。<br />若全程步行约18分钟",
+jrS3w: "从南堀端往北步行约3分钟", jrS3h: "松山市民会馆就在城山公园内",
+jrTotal: "从 JR 松山站到会场 <span>电车＋步行约10分钟</span>（全程步行约18分钟）",
+busTag: "搭乘机场巴士的朋友",
+busTitle: "乘巴士，在「爱媛新闻社前」下车",
+busS1w: "乘坐机场・观光港巴士", busS1h: "从松山机场、松山观光港出发的巴士会停靠",
+busS2w: "在「爱媛新闻社前」下车", busS2h: "这是位于城山公园西侧的巴士站",
+busS3w: "往东步行约10分钟", busS3h: "穿过公园就是松山市民会馆",
+busTotal: "从巴士站到会场 <span>步行约10分钟</span>",
+airTag: "搭飞机前来的朋友",
+airTitle: "从松山机场出发",
+airS1w: "到达松山机场", airS1h: "若时间充裕，也可使用机场的付费贵宾室（请见下方「实用信息」）",
+airS2w: "乘巴士约18分钟", airS2h: "在「爱媛新闻社前」下车",
+airS3w: "往东步行约10分钟到达松山市民会馆", airS3h: "全程约30分钟",
+airTotal: "从机场到会场 <span>合计约30分钟</span>",
+carTag: "停车位很少",
+carTitle: "开车前来的朋友",
+carP1: "市民会馆的专用停车场<strong>只有40个车位</strong>。<br /><strong>仅供松山市民会馆使用者使用、免费、先到先得</strong>（若已停满，请使用周边的付费停车场）。<br />城山公园也没有专用停车场。<br />演唱会当天周边还有其他活动，预计会很拥挤。",
+carP2: "<strong>建议乘坐公共交通。</strong><br />乘市内电车到「南堀端」下车、步行约3分钟最顺畅。",
+kenchoP: "⚠ <strong>县厅西停车场最多只能停2小时。<br /></strong>若期间去看演出就会超过时间，开车前来的朋友请特别注意（约50个车位／免费・县立美术馆方向）。<br />与市民会馆的40个车位是不同的停车场。",
+dogoNote: "<strong>住在道后温泉一带的朋友：</strong>会场（南堀端）与道后温泉之间乘市内电车约<strong>15〜20分钟</strong>。<br />演唱会结束后也能直接乘电车回去。",
+mapTitle: "区域地图 ― 会场・松山城・道后温泉・街头大屏",
+mapLead: "会场、松山城、道后温泉，以及有街头大屏的银天街、大街道的相对位置。<br />会场与松山城同在城山公园内，道后温泉乘市内电车约15〜20分钟。<br />银天街与大街道都是拱廊商店街，下雨天也能不淋湿地散步。<br />拱廊内还设有吊挂式大屏。",
+mapP1n: "松山市民会馆（会场）", mapP1d: " ― 位于城山公园内。<br />最近的车站是市内电车「南堀端」",
+mapP2n: "松山城", mapP2d: " ― 就在会场正上方、城山公园的山顶",
+mapP3n: "道后温泉本馆", mapP3d: " ― 从会场乘市内电车约15〜20分钟",
+mapP4n: "银天街大屏（GALAXY）", mapP4d: " ― 银天街西口，伊予铁高岛屋・松山市站旁",
+mapP5n: "Castle Vision", mapP5d: " ― 大街道北口，松山三越旁。<br />拱廊内也设有吊挂式大屏",
+mapAlt: "标示松山市民会馆、松山城、道后温泉、银天街大屏与Castle Vision位置的地图",
+gmapNoteArea: "周边地图请在 Google 地图确认（松山市民会馆・松山城・道后温泉・银天街・大街道周边）。",
+secUsefulTitle: "会场周边实用信息",
+secUsefulLead: "寒冷的演唱会日，按重要顺序整理。<br />请先记住洗手间的位置。",
+toiletTag: "最优先",
+toiletTitle: "洗手间",
+toilet1p: "城山公园内的公共洗手间（3处）",
+toilet1d: "位于东侧、西侧、北侧，<strong>24小时都可以使用</strong>。<br />西侧洗手间就在市民会馆旁边，并设有无障碍设施。<br />到达会场后，先确认西侧洗手间的位置会更安心。",
+toilet2p: "松山市民会馆内", toilet2d: "设有无障碍洗手间。<br />开场后也可以使用馆内设施。", toiletHallNote: "松山市民会馆内的洗手间可能会根据现场情况调整使用情况，请遵从现场工作人员的指示。",
+lockerTitle: "投币储物柜",
+locker1p: "JR 松山站",
+locker1d: "「暖暖通」深处、洗手间附近共83个。<br />大型 <span class='price'>1,000日元</span>／中型 <span class='price'>800日元</span>／小型 <span class='price'>500日元</span><br />4:00〜24:00，可使用交通 IC 卡。<br />现金<span class='hl hl-yellow'>仅限100日元硬币</span>（现场没有兑币机，请准备100日元硬币）。",
+locker2p: "松山市站",
+locker2d: "位于地下售票机附近。<br />小 <span class='price'>500日元</span>／中 <span class='price'>600日元</span>／大 <span class='price'>800日元</span>左右<br />6:00〜23:00（以现金支付为主）。<br />松千交地下街・伊予铁高岛屋地下入口前也有设置。",
+map2Title: "简易地图 — 储物柜与洗手间位置",
+map2Lead: "一眼看懂位置关系的示意图。<br />详细位置请搭配上方各卡片一起确认。",
+parkMapTitle: "地图 — 城山公园・会场周边", parkMapSub: "上方为北",
+smPark: "城山公园",
+smCastle: "松山城",
+smYasuragi: "やすらぎ广场", smYasuragiSub: "圣诞之夜会场", smMuseum: "爱媛县美术馆", smNorth: "公共洗手间（北）",
+smWest: "公共洗手间（西）", smWestSub: "就在会场旁",
+smEast: "公共洗手间（东）",
+smVenue: "松山市民会馆",
+smHallWC: "馆内无障碍洗手间",
+smRoad: "堀端通（市内电车轨道）",
+smEntrance: "公园入口", smWalk3: "步行约3分钟", smTramStop: "市内电车「南堀端」",
+smJr: "JR松山站", smJrLocker: "投币储物柜：「暖暖通」深处・洗手间附近",
+smGate: "检票口", smDandan: "暖暖通", smJrLocker2: "储物柜（洗手间附近・83个）",
+smJrPrice: "JR松山站储物柜：大 1,000日元／中 800日元／小 500日元",
+smJrCoin: "现金仅限100日元硬币（可使用交通IC卡・无兑币机）",
+smCity: "松山市站", smCityLocker: "投币储物柜：地下・售票机附近",
+smCityFac: "松千交地下街・伊予铁高岛屋的地下入口前也有储物柜",
+smCityPrice: "松山市站储物柜：小 500日元／中 600日元／大 800日元・以现金支付为主",
+mapLockJr: "<span class='place'>JR松山站储物柜</span><span class='lock-price'>大 <span class='price'>1,000日元</span>／中 <span class='price'>800日元</span>／小 <span class='price'>500日元</span></span><span class='lock-note'>现金<span class='hl hl-yellow'>仅限100日元硬币</span>（也可使用交通IC卡・无兑币机）</span>",
+mapLockCity: "<span class='place'>松山市站储物柜</span><span class='lock-price'>小 <span class='price'>500日元</span>／中 <span class='price'>600日元</span>／大 <span class='price'>800日元</span></span><span class='lock-note'>以现金支付为主（地下・售票机附近）</span>",
+warmTitle: "可以取暖的地方",
+warmIntro: "如果提前到达，请到室内取暖休息。",
+warm1p: "银天街・大街道拱廊商店街", warm1d: "有屋顶的商店街。<br />从会场步行即可到达。",
+warm2p: "松千交地下街（まつちかタウン）", warm2d: "位于松山市站地下的地下街。<br />也有餐厅，很适合等候时使用。",
+warm3p: "伊予铁高岛屋／松山三越", warm3d: "可在休息区或咖啡厅喘口气。<br />高岛屋9楼的大摩天轮「くるりん」车厢配有冷暖空调。",
+parkTitle: "停车场",
+parkBody: "市民会馆的专用停车场<strong>只有40个车位</strong>。<br /><strong>仅供松山市民会馆使用者使用、免费、先到先得</strong>（若已停满，请使用周边的付费停车场）。<br />城山公园也没有专用停车场。<br />当天城山公园还会举办「圣诞之夜2026」，该活动也没有停车场。<br /><strong>建议乘坐公共交通前来。</strong>",
+loungeTag: "返程等候时可用",
+loungeTitle: "松山机场贵宾室",
+lounge1p: "商务贵宾室（2F）", lounge2p: "Sky Lounge（3F）", lounge2d: "8:30〜19:30（最后受理19:15）",
+loungeMeta: "两间都位于安检前、付费，任何人都可以使用。<br />2小时 <span class='price'>1,100日元</span>。<br />软饮料免费，当地清酒・精酿啤酒需另外付费。<br />等待航班时可以好好休息。",
+kcTag: "官方活动",
+kcTitle: "内容餐车（Contents Kitchen Car）",
+kcIntro: "「Mark on You」官方内容餐车将进驻演出会场。<br />来杯热饮休息一下吧。",
+kcImgAlt: "内容餐车官方菜单：Maple Sweet Tea 与 Hot Lemonade（各800日元）",
+kcPlaceP: "地点",
+kcPlaceD: "松山市民会馆（演出会场）",
+kcTimeP: "营业时间",
+kcTimeD: "12月19日（六）・20日（日）11:00〜18:00（20日仅至17:00）",
+kcMenuP: "菜单",
+kcMenuD: "Maple Sweet Tea（热）<span class='price'>¥800</span><br />Hot Lemonade（热）<span class='price'>¥800</span>",
+kcBonusP: "特典",
+kcBonusD: "凡购买饮料，即赠原创杯垫（全9种・随机）！",
+kcCashless: "<strong>付款仅限无现金支付。<br />无法使用现金。</strong>",
+kcCashlessDetail: "可使用信用卡、二维码支付（PayPay・d払い・乐天Pay・au PAY等）与电子支付（交通系IC・iD・QUICPay）。<br />无法使用借记卡・预付卡。",
+kcLinks: "详情请见<a href='https://www.andteam-official.jp/news/95a22c642de6' target='_blank' rel='noopener'>官方活动详情</a>。<br />当日销售信息请至内容餐车官方X <a href='https://twitter.com/contents_KC2401' target='_blank' rel='noopener'>@contents_KC2401</a> 确认。",
+secVisionTitle: "街头大屏・X广告信息",
+iyoHowlAlt: "仰头嚎叫的伊予松",
+visionTbd: "详细信息将于播出确定后公布。",
+xadTag: "X广告通知",
+xadTitle: "X上也会投放欢迎广告",
+xadBody: "📣 12月19日〜20日两天，将在 X（原 Twitter）上向日本与美国投放 &TEAM 的欢迎广告，现已确定投放！",
+xadKPeriod: "📅 投放期间",
+xadPeriod: "12月19日 0:00 〜 12月20日 23:59",
+xadKRegion: "📺 投放地区",
+xadRegion: "日本・美国 🇯🇵・🇺🇸",
+xadNote: "如果在时间线上看到，欢迎点进来看看。",
+xadNote2: "最新消息请见官方 X <a href='https://x.com/ehime_lunes' target='_blank' rel='noopener'>@ehime_lunes</a>。",
+visionNote1: "・请<strong>不要直接向播出地点（商店街・店铺）咨询</strong>。",
+visionNote2: "・观看时请<strong>不要挡住人行道或店门口</strong>，以免影响通行。",
+visionNote3: "・关于本项目的咨询，请发送邮件至 <a href='mailto:ehime.andteam@gmail.com'>ehime.andteam@gmail.com</a>。",
+heroPointAccess: "前往会场的方法，<br />与演唱会当天实用的信息，都整理好了。",
+iconBubble: "加入主屏幕后，<br />就能用这个图标打开！",
+iconCaption: "▲ 主屏幕图标示例",
+castleAlt: "石墙上的松山城天守与橹",
+castleCaption: "松山城（就在会场松山市民会馆旁边，位于城山公园的山上）",
+dogoAlt: "道后温泉本馆正门",
+heroAlt: "夜晚的大街道入口。圣诞树与灯饰",
+heroCaption: "大街道入口（夜晚）— 圣诞树与灯饰",
+heroDetailAlt: "灯饰下方排列的角色摆饰",
+heroDetailCaption: "大街道灯饰（下方特写）",
+castleViewAlt: "从松山城窗边望见的松山市景与大海",
+castleViewCaption: "松山城的眺望 — 市景与大海",
+castleLiftAlt: "松山城吊椅缆车",
+castleLiftCaption: "松山城吊椅缆车",
+castleSpearsAlt: "松山城内展示的久松家传来之枪",
+castleSpearsCaption: "松山城内展示 — 久松家传来之枪",
+beerPhotoAlt: "炸鱼浆天妇罗（じゃこ天）与啤酒",
+beerPhotoCaption: "じゃこ天与啤酒 — 演唱会前来一杯",
+beerFlightAlt: "松山三越美食广场的精酿啤酒品尝组合",
+beerFlightCaption: "精酿啤酒品尝组合 — 松山三越美食广场",
+taimeshiTag: "爱媛美食",
+taimeshiTitle: "鲷鱼饭",
+taimeshiBody: "爱媛名产鲷鱼饭。<br />将鲷鱼生鱼片蘸上溶有生蛋的酱汁再放到饭上的「宇和岛鲷鱼饭」，在松山三越的美食广场也能品尝到。",
+uwajimaAlt: "宇和岛鲷鱼饭套餐（附生蛋酱汁）",
+uwajimaCaption: "宇和岛鲷鱼饭（松山三越美食广场）",
+taimeshiAlt: "鲷鱼饭套餐",
+taimeshiCaption: "鲷鱼饭",
+saizeP: "萨莉亚 AEON Style 松山店",
+saizeD: "NICHOLAS 最喜欢的萨莉亚，就在2025年开业的 AEON Style 松山店。<br />松山市天山1-13-5，AEON Style 松山1F，10:00〜22:00。<br />交通方式：从松山市站乘伊予铁横河原线至「伊予立花站」下车，步行约5〜8分钟。",
+mikanTag: "当地体验",
+mikanTitle: "水龙头流出的蜜柑汁",
+mikanAlt: "从水龙头倒出蜜柑汁",
+mikanCaption: "水龙头流出的蜜柑汁",
+mikanBody: "非常有爱媛特色的体验。<br />拧开水龙头就会流出蜜柑汁。<br />在市内各处都有机会遇到，看到的话一定要试试看。",
+kururinPhotoAlt: "夜晚的伊予铁高岛屋与大摩天轮くるりん",
+kururinPhotoCaption: "夜晚的伊予铁高岛屋与くるりん（松山市站）",
+pokefutaAlt: "宝可梦井盖实物（大街道）",
+pokefutaCaption: "Poké Lid（大街道）※已做模糊处理",
+pokefuta2Alt: "松山综合公园的宝可梦井盖（模糊处理）",
+pokefuta2Caption: "Poké Lid（松山综合公园・展望塔前）※已做模糊处理",
+spot3p: "宝可梦井盖<span class='h3-sub'>（松山综合公园）</span>",
+spot3d: "松山综合公园的展望塔前还有另一个宝可梦井盖。<br />本页的两张井盖照片都特意做了模糊处理，把亲自寻找的乐趣留给大家。<br />请以颜色和圆形为提示，亲自去找找看吧。",
+ponyoAlt: "拱廊商店街的波妞壁画",
+ponyoCaption: "拱廊商店街的波妞壁画",
+essSaveNote: "勾选状态在关闭页面后可能会重置。<br />敬请留意。",
+essPaperNote: "<strong>门票仅限纸质票。</strong>",
+essPhoneNote: "领取会员资格（升级除外）与购买周边商品时会用到手机。<br />手机也别忘了带。",
+essIdNote: "<strong>关于身份确认</strong>：持升级票的观众一定会进行身份确认。<br />一般观众也可能随机进行身份确认。<br />请勿忘记携带身份证件。",
+secAroundTitle: "演唱会前后怎么逛",
+secAroundLead: "主角当然是演唱会。<br />这里是额外的导览，但列出的都是「去了不吃亏」的精选地点。",
+lvTag: "仅12月19日（六）",
+lvTitle: "Live Viewing 直播<span class='h3-sub'>（12月19日场次）</span>",
+lvBody: "12月19日（六）爱媛演唱会第一天（松山市民会馆大厅）的演出，也会通过 Live Viewing 在全日本电影院同步直播。<br />没买到现场门票的朋友，也能在电影院大银幕一起欣赏。",
+lvKDate: "日期时间",
+lvDate: "2026年12月19日（六）18:00 开始放映",
+lvKPrice: "票价",
+lvPriceNote: "（全席指定・含税）",
+lvKBonus: "特典",
+lvBonus: "入场特典：原创贴纸组",
+lvKTheater: "影院",
+lvTheater: "Cinema Sunshine 衣山（松山市衣山1-188，Parti Fuji 衣山2F）<br />全国放映影院请至<a href='https://api-liveviewing.com/andteam_mark_on_you/' target='_blank' rel='noopener'>Live Viewing 官方网站</a>确认",
+lvKAccess: "交通",
+lvAccess: "从伊予铁高滨线「衣山站」往北步行约5分钟<br />从松山市站乘高滨线约10分钟<br />免费停车场1,000个车位",
+xmasTag: "演唱会两天・就在会场旁",
+xmasTitle: "圣诞之夜2026<span class='h3-sub'>（城山公园）</span>",
+xmasBody: "与会场同样位于堀之内，在城山公园安らぎ广场举办的冬季庆典。<br />演唱会前后都能顺道前往。",
+xmasKDate: "日期时间",
+xmasDate: "12月19日・20日 14:00〜20:00<br />（免费入场）",
+xmasKHigh: "亮点",
+xmasHigh: "烛光点灯 17:00〜",
+xmasKStalls: "摊位",
+xmasStalls: "美食・商店约100家",
+xmasKNote: "注意",
+xmasNote: "没有停车场。<br />请乘坐公共交通前来。",
+xmasMeta: "19日可以先欣赏烛光再进场；20日建议在开演前逛逛摊位。<br />买热饮之前，也别忘了确认公园洗手间的位置（请见上方「实用信息」）。",
+beerTag: "演唱会前来一杯",
+beerTitle: "精酿啤酒与本地清酒",
+beer1d: "松山三越1F（大街道）。<br />美食广场也能品尝精酿啤酒比较组合。<br />约11:00〜22:00。<br />在大街道购物时顺道来一杯。",
+beer2d: "千舟町。<br />结合服装店的酿酒厂，也有柑橘风味的啤酒。",
+beer3p: "道后啤酒",
+beer3d: "道后一带。<br />住在道后的朋友，泡完汤来一杯刚刚好。",
+castleTitle: "松山城",
+castleBody: "位于会场正上方、城山公园山顶的城堡。<br />从缆车街一侧（东云口站舍）可乘坐缆车或吊椅缆车到接近山顶处。<br />12月的营业时间如下。",
+castleKKeep: "天守",
+castleKeep: "9:00〜16:30（入场至16:00）<br />",
+castleKeepNote: " ※此为12月时间",
+castleKRope: "缆车",
+castleRope: "8:30〜17:00<br />往返 ",
+castleRopeNote: "。<br />东云口站舍至长者之平站之间，约每10分钟一班。",
+castleKLift: "吊椅缆车",
+castleLift: "8:30〜17:00<br />与缆车并行运行。<br /><strong>下雨天停运</strong>。<br />天气晴朗时可以一边欣赏风景一边上山。",
+castleKTime: "所需时间",
+castleTime: "从站舍到天守单程约30分钟。<br />往返山顶请预留<strong>1小时</strong>的富余时间。",
+kururinTitle: "大摩天轮 くるりん<span class='h3-sub'>（伊予铁高岛屋9F）</span>",
+kururinKTime: "时间",
+kururinTime: "10:00〜21:00（最后乘坐20:45）<br />一般车厢 ",
+kururinKBirth: "生日月份",
+kururinBirth: "一般车厢变成 ",
+kururinBirthNote: "（同行者最多4人同价，需出示证明文件。）<br />透明车厢不在优惠范围内。",
+kururinKApp: "App",
+kururinApp: "使用みきゃん App 付款，一般车厢同样只要500日元。",
+kururinMeta: "车厢有冷暖气设备。<br />等候时取暖、欣赏松山风景都很适合。",
+mozuTag: "与会场同样位于堀之内",
+mozuTitle: "爱媛县美术馆<span class='h3-sub'>「Mozu微型展2」</span>",
+mozuBody: "「来窥探一下小小的世界吧。」<br />微型艺术家 Mozu 的展览正在市民会馆旁边的县立美术馆展出。<br />非常适合演唱会当天白天顺道前往。",
+mozuKPeriod: "展期",
+mozuPeriod: "至2027年1月11日止",
+mozuKTime: "时间",
+mozuTimeNote: "（入场至17:30）",
+mozuKPrice: "票价",
+mozuPrice: "一般当日票 ",
+mozuNote: "<strong>注意：</strong>会场柜台不出售门票。<br />请事先通过 Asoview 或便利店<strong>提前购票</strong>，以免当天到了现场却无法入场。",
+dogoTitle: "道后一带",
+dogoBody: "乘市内电车约15〜20分钟。<br />无论是住在道后还是特地前往，营业时间都能让您在演唱会前后泡个汤。",
+dogo1p: "道后温泉本馆",
+dogo1d: "道后的象征。<br />神之汤下楼（仅泡汤）<br />6:00〜23:00（售票至22:30）／ 成人 <span class='price'>700日元</span>。<br />附休息室的方案为 6:00〜22:00。<br />演唱会结束后，只要赶上售票截止时间，也能享受夜间泡汤。",
+dogo2p: "道后温泉别馆 飞鸟乃汤泉",
+dogo2d: "位于本馆附近的别馆，<br />建筑以飞鸟时代的汤屋为意象。<br />1楼浴室<br />6:00〜23:00（售票至22:30）／ 成人 <span class='price'>610日元</span>。<br />附2楼大厅・包厢的方案为<br />6:00〜22:00（售票至21:00）。<br />和本馆比较着泡也很有趣。",
+dogo3p: "道后温泉 椿之汤",
+dogo3d: "深受本地人喜爱的温泉。<br />6:30〜23:00（售票至22:30）。",
+dogo4d: "可以从30种馅料中选3种，制作专属自己的坊っちゃん团子的店家。<br />约9:00〜19:00。",
+beer3p2: "道后啤酒",
+dogo5d: "泡完汤后来一杯本地啤酒。",
+dogoMeta: "出发前请至<a href='https://dogo.jp/' target='_blank' rel='noopener'>道后温泉官方网站</a>确认营业时间与费用。",
+spotTag: "散步时顺道寻找",
+spotTitle: "伊予松推荐景点",
+iyoWelcome: "欢迎来到爱媛！由我伊予松来为大家导览！",
+iyoSparkleFaceAlt: "闪亮笑脸的伊予松",
+iyoFrontAlt: "坐着面对前方的伊予松",
+iyoSunglassesAlt: "戴着墨镜的伊予松",
+iyoWinkAlt: "眨眼的伊予松",
+foodComingSoon: "将陆续追加！",
+spotBody: "出门散步时顺道想推荐您去看看的景点。<br />并附上伊予松写给成员们的小信，一起为您介绍。",
+spot1p: "宝可梦井盖<span class='h3-sub'>（大街道）</span>",
+spot1d: "位于大街道商店街・一番町入口，绘有宝可梦的井盖「Poké Lid（ポケふた）」。<br />走在拱廊商店街时，留意一下脚边吧。",
+spot2p: "拱廊商店街的波妞壁画",
+spot2d: "拱廊商店街的壁画上绘有大大的波妞。<br />逛拱廊商店街时找找看，下面的照片就是地标。",
+fumaP: "宝可梦井盖<span class='h3-sub'>（大街道／松山综合公园）</span>",
+fumaD: "位于大街道商店街・一番町入口的脚边，以及松山综合公园的展望塔前。<br />照片已做模糊处理，把亲自寻找的乐趣留给大家。",
+ejP: "拱廊商店街的波妞壁画",
+ejD: "绘于松山拱廊商店街的墙面上。<br />上方的照片就是地标。",
+spotPhotoNote: "拍摄时请注意不要影响他人通行，谢谢您的配合。",
+towelTag: "延伸行程 ― 提前一天抵达・多住一晚的朋友",
+towelTitle: "毛巾美术馆灯饰<span class='h3-sub'>（今治）</span>",
+towelBody: "「SNOOPY Happiness Night」展出中。<br />可以欣赏约47万颗灯泡与光雕投影。<br />演唱会当天的夜晚与演出时间重叠，因此这是给提前一天抵达或多住一晚的朋友的信息。",
+towelKPeriod: "期间",
+towelPeriod: "至2027年1月31日止",
+towelKMap: "光雕秀",
+towelKPrice: "票价",
+towelPrice: "成人 ",
+secEssentialsTitle: "演唱会当天必备物品",
+secEssentialsLead: "出发前请逐项确认的携带清单。<br />特别是这两点别忘了：12月松山的夜晚很冷，以及餐车仅限无现金支付。",
+ess1t: "门票",
+ess1d: "仅限纸质票，当天请记得携带。",
+ess2t: "手机＋充电宝",
+ess2d: "要拍照也会打开这个页面，电量多准备一些更安心。",
+ess3t: "身份证件",
+ess3d: "以防需要身份确认，请带驾照或身份证等证件。",
+ess4t: "少量现金＋无现金支付",
+ess4d: "投币储物柜等地方有零钱更安心。<br /><strong>餐车不收现金，仅限无现金支付</strong>，请准备好卡片或手机支付。",
+ess5t: "保暖衣物・暖宝宝",
+ess5d: "12月松山的夜晚很冷。<br />请带厚外套，贴式暖宝宝也很实用。",
+ess6t: "雨具",
+ess6d: "折叠伞或雨衣。<br />场内有时不能撑伞，雨衣更方便。",
+ess7t: "应援棒・应援用品",
+ess7d: "官方应援棒、扇子等。<br />电池为 AAA碱性电池3节（7号电池）；使用专用电池的款式请准备专用电池。<br />建议开演前换上新电池，并多带备用更安心。",
+ess8t: "望远镜",
+ess8d: "座位较远时，想看清表情就靠它。",
+ess9t: "好走的鞋子",
+ess9d: "城山公园有坡道和石阶，请穿习惯的鞋子。",
+ess10t: "环保袋",
+ess10d: "装周边商品和伴手礼用，可折叠的最方便。",
+ess11t: "AAA碱性电池・专用电池",
+ess11d: "应援棒使用 AAA碱性电池3节（7号电池）；使用专用电池的款式请准备专用电池。",
+naishoTitle: "伊予松的小秘密",
+naishoHead: "伊予松推荐",
+naishoBody: "电池建议每一场都换上新的哦！（一直用同一组，可能会用到一半就没电了💦）<br />两天都来的话，3节×2场＝6节就很安心。<br />换下来的电池通常还能用，拿去给家里的家电（像是遥控器）使用，一点都不浪费！<br /><strong>演出结束后，务必把电池从应援棒里取出保管哦！</strong>",
+naishoFaceAlt: "眨眼的伊予松",
+ess12t: "塑料袋（可选）",
+ess12d: "把行李放在地板上时可防脏，带1〜2个很方便。",
+calTitle: "日历提醒",
+calLead: "不想忘记的话，可以加入手机日历。<br />只加入你想要的项目即可（附通知）。",
+cal1When: "12月18日（五）20:00",
+cal1Title: "明天的准备检查",
+cal1Body: "门票・身份证件・充电宝・保暖衣物",
+cal2When: "12月19日（六）15:00",
+cal2Title: "出发前最终检查",
+cal2Body: "别忘了门票和身份证件",
+calBtn: "加入日历 (.ics)",
+secFoodTitle: "美食推荐",
+secFoodLead: "演唱会前后想品尝的爱媛美味，都整理在这里。<br />从名产鲷鱼饭、开演前的一杯，到本地体验。",
+dangoTitle: "坊っちゃん团子定制<span class='h3-sub'>（my botchan dango 30）</span>"
 }
 };
 
@@ -3289,17 +3705,19 @@ document.querySelectorAll('[data-i18n]').forEach(function (el) {
 var key = el.getAttribute('data-i18n');
 if (lang === 'ja') { el.innerHTML = defaults[key];}
 else if (I18N[lang] && I18N[lang][key]!= null) { el.innerHTML = I18N[lang][key];}
+else if (lang === 'zh-CN' && I18N.zh && I18N.zh[key]!= null) { el.innerHTML = I18N.zh[key];}
 });
 document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
 var key = el.getAttribute('data-i18n-alt');
 if (lang === 'ja') { el.setAttribute('alt', defaultAlts[key]);}
 else if (I18N[lang] && I18N[lang][key]!= null) { el.setAttribute('alt', I18N[lang][key]);}
+else if (lang === 'zh-CN' && I18N.zh && I18N.zh[key]!= null) { el.setAttribute('alt', I18N.zh[key]);}
 });
 document.querySelectorAll('.lang-bar button[data-lang]').forEach(function (b) {
 b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang? 'true': 'false');
 });
-if (copyState === 'ok') copyMsgEl.textContent = lang === 'ja'? 'コピーしました。投稿にそのまま貼れます。': I18N[lang].copyOk;
-if (copyState === 'ng') copyMsgEl.textContent = lang === 'ja'? 'コピーできませんでした。上のタグを長押しでコピーしてください。': I18N[lang].copyNg;
+if (copyState === 'ok') copyMsgEl.textContent = lang === 'ja'? 'コピーしました。投稿にそのまま貼れます。': ((I18N[lang] && I18N[lang].copyOk) || (lang === 'zh-CN' && I18N.zh? I18N.zh.copyOk: ''));
+if (copyState === 'ng') copyMsgEl.textContent = lang === 'ja'? 'コピーできませんでした。上のタグを長押しでコピーしてください。': ((I18N[lang] && I18N[lang].copyNg) || (lang === 'zh-CN' && I18N.zh? I18N.zh.copyNg: ''));
 }
 
 document.querySelectorAll('.lang-bar button[data-lang]').forEach(function (btn) {
@@ -3348,7 +3766,7 @@ copyState = ok? 'ok': 'ng';
 if (currentLang === 'ja') {
 msg.textContent = ok? 'コピーしました。投稿にそのまま貼れます。': 'コピーできませんでした。上のタグを長押しでコピーしてください。';
 } else {
-msg.textContent = ok? I18N[currentLang].copyOk: I18N[currentLang].copyNg;
+var cd2 = I18N[currentLang] || {}; var cdfb = (currentLang === 'zh-CN')? (I18N.zh || {}): {}; msg.textContent = ok? (cd2.copyOk || cdfb.copyOk): (cd2.copyNg || cdfb.copyNg);
 }
 }
 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3425,10 +3843,12 @@ document.body.removeChild(ta);
     ja: { l1: '公演初日まで', l2: '公演2日目まで', fmt: 'あと{d}日 {hh}:{mm}', today1: '本日、公演初日です！', today2: '本日、公演2日目です！', endLabel: '公演終了', ended: '公演は終了しました。ありがとうございました！' },
     en: { l1: 'Until Day 1 — Dec 19', l2: 'Until Day 2 — Dec 20', fmt: '{d}d {hh}:{mm} to go', today1: 'Today is Day 1 of the concert!', today2: 'Today is Day 2 of the concert!', endLabel: 'Concerts ended', ended: 'The concerts have ended. Thank you for coming!' },
     ko: { l1: '공연 첫날까지', l2: '공연 둘째 날까지', fmt: '앞으로 {d}일 {hh}:{mm}', today1: '오늘은 공연 첫날입니다!', today2: '오늘은 공연 둘째 날입니다!', endLabel: '공연 종료', ended: '공연이 종료되었습니다. 감사합니다!' },
-    zh: { l1: '距離第一天', l2: '距離第二天', fmt: '還有{d}天 {hh}:{mm}', today1: '今天是演唱會第一天！', today2: '今天是演唱會第二天！', endLabel: '演出結束', ended: '演唱會已結束，謝謝大家！' }
+    zh: { l1: '距離第一天', l2: '距離第二天', fmt: '還有{d}天 {hh}:{mm}', today1: '今天是演唱會第一天！', today2: '今天是演唱會第二天！', endLabel: '演出結束', ended: '演唱會已結束，謝謝大家！' },
+    'zh-CN': { l1: '距离演出第一天', l2: '距离演出第二天', fmt: '还有{d}天 {hh}:{mm}', today1: '今天是演唱会第一天！', today2: '今天是演唱会第二天！', endLabel: '演出结束', ended: '演唱会已结束，谢谢大家！' }
   };
   function curLang() {
     var l = document.documentElement.getAttribute('lang') || 'ja';
+    if (l === 'zh-CN' && CD['zh-CN']) return 'zh-CN';
     if (l.indexOf('zh') === 0) return 'zh';
     return CD[l] ? l : 'ja';
   }
@@ -3488,10 +3908,12 @@ document.body.removeChild(ta);
     ja: { prepS: '明日の準備チェック', prepD: 'チケット・身分証明書・モバイルバッテリー・防寒着を準備しましょう。', depS: '出発前に最終チェック', depD: 'チケットと身分証明書、忘れないで。' },
     en: { prepS: 'Prep check for tomorrow', prepD: 'Get your ticket, ID, power bank and warm clothes ready.', depS: 'Final check before leaving', depD: 'Do not forget your ticket and ID.' },
     ko: { prepS: '내일 준비 체크', prepD: '티켓 · 신분증 · 보조배터리 · 방한복을 준비하세요.', depS: '출발 전 최종 체크', depD: '티켓과 신분증, 잊지 마세요.' },
-    zh: { prepS: '明天的準備檢查', prepD: '請準備好門票、身分證件、行動電源與保暖衣物。', depS: '出發前最終檢查', depD: '別忘了門票和身分證件。' }
+    zh: { prepS: '明天的準備檢查', prepD: '請準備好門票、身分證件、行動電源與保暖衣物。', depS: '出發前最終檢查', depD: '別忘了門票和身分證件。' },
+    'zh-CN': { prepS: '明天的准备检查', prepD: '请准备好门票、身份证件、充电宝与保暖衣物。', depS: '出发前最终检查', depD: '别忘了门票和身份证件。' },
   };
   function curLang() {
     var l = document.documentElement.getAttribute('lang') || 'ja';
+    if (l === 'zh-CN' && TXT['zh-CN']) return 'zh-CN';
     if (l.indexOf('zh') === 0) return 'zh';
     return TXT[l] ? l : 'ja';
   }
@@ -3552,16 +3974,19 @@ document.body.removeChild(ta);
     ja: { sun: '晴れ', suncloud: '晴れ時々くもり', cloud: 'くもり', fog: '霧', drizzle: '霧雨', rain: '雨', snow: '雪', thunder: '雷雨', pop: '降水確率', asOf: '12月7日時点の予報です', live: '最新の予報です' },
     en: { sun: 'Clear', suncloud: 'Partly cloudy', cloud: 'Overcast', fog: 'Fog', drizzle: 'Drizzle', rain: 'Rain', snow: 'Snow', thunder: 'Thunderstorm', pop: 'Rain', asOf: 'Forecast as of Dec 7', live: 'Latest forecast' },
     ko: { sun: '맑음', suncloud: '구름 조금', cloud: '흐림', fog: '안개', drizzle: '이슬비', rain: '비', snow: '눈', thunder: '뇌우', pop: '강수확률', asOf: '12월 7일 기준 예보입니다', live: '최신 예보입니다' },
-    zh: { sun: '晴', suncloud: '晴時多雲', cloud: '多雲', fog: '霧', drizzle: '毛毛雨', rain: '雨', snow: '雪', thunder: '雷雨', pop: '降雨機率', asOf: '12月7日時點的預報', live: '最新預報' }
+    zh: { sun: '晴', suncloud: '晴時多雲', cloud: '多雲', fog: '霧', drizzle: '毛毛雨', rain: '雨', snow: '雪', thunder: '雷雨', pop: '降雨機率', asOf: '12月7日時點的預報', live: '最新預報' },
+    'zh-CN': { sun: '晴', suncloud: '晴时多云', cloud: '多云', fog: '雾', drizzle: '毛毛雨', rain: '雨', snow: '雪', thunder: '雷雨', pop: '降雨概率', asOf: '截至12月7日的预报', live: '最新预报' },
   };
   var WD = {
     ja: ['日', '月', '火', '水', '木', '金', '土'],
     en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     ko: ['일', '월', '화', '수', '목', '금', '토'],
-    zh: ['日', '一', '二', '三', '四', '五', '六']
+    zh: ['日', '一', '二', '三', '四', '五', '六'],
+    'zh-CN': ['日', '一', '二', '三', '四', '五', '六'],
   };
   function curLang() {
     var l = document.documentElement.getAttribute('lang') || 'ja';
+    if (l === 'zh-CN' && LBL['zh-CN']) return 'zh-CN';
     if (l.indexOf('zh') === 0) return 'zh';
     return LBL[l] ? l : 'ja';
   }
