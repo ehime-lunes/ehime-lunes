@@ -149,13 +149,15 @@ color: #fff;
 background: var(--navy-deep);
 color: #eaf2fb;
 text-align: center;
-font-size: 0.72rem;
-letter-spacing: 0.02em;
-padding: 6px 8px;
+font-size: clamp(0.52rem, 2.42vw, 0.74rem);
+letter-spacing: 0;
+padding: 7px 6px;
 white-space: nowrap;
 overflow: hidden;
+line-height: 1.5;
 }
-@media (max-width: 420px) { .period-bar { font-size: 0.64rem; letter-spacing: 0; } }
+html[lang="en"] .period-bar { font-size: clamp(0.38rem, 1.88vw, 0.66rem); }
+html[lang="ko"] .period-bar { font-size: clamp(0.42rem, 2.05vw, 0.68rem); }
 .period-bar strong { color: #ffd9a0; font-weight: 700;}
 
 .unofficial-box {
@@ -1280,12 +1282,9 @@ padding: 6px 2px; min-height: 32px;
 </div>
 </div>
 
-<div class="period-bar" data-i18n="periodBar">このページは <strong>期間限定</strong> で公開しています</div>
+<div class="period-bar" data-i18n="periodBar">当ページは個人制作非公式案内サイトです。期間限定で公開しています</div>
 
 <div class="wrap">
-<div class="unofficial-box unofficial-top view-block" data-view="home" role="note">
-<p data-i18n="unofficialTop"><strong></strong>このページはファンが個人で作った非公式のご案内ページです。</p>
-</div>
 
 <header class="hero view-block" data-view="home">
 <div class="hero-brand">
@@ -2285,7 +2284,7 @@ padding: 6px 2px; min-height: 32px;
         langLabel: "Language",
         backBtn: "↑ Back",
         backToToc: "↑ Back to menu",
-        periodBar: "This page is available for a <strong>limited time only</strong>",
+        periodBar: "This is an unofficial, fan-made guide site, published for a limited time only.",
         unofficialTop: "<strong>[Unofficial fan guide]</strong> This page is an unofficial guide made by a fan.",
         heroTitle: "<span class=\"h1-welcome\">Welcome to Ehime!</span><br /><span class=\"h1-sub\">Your guide for concert day</span>",
         heroLead: "Made for the &TEAM concerts in Ehime,<br />brought to you by the LUNÉ EHIME WELCOME PROJECT — a local guide for the day.",
@@ -2726,7 +2725,7 @@ ko: {
 langLabel: "언어 / Language",
         backBtn: "↑ 돌아가기",
         backToToc: "↑ 목차로 돌아가기",
-periodBar: "이 페이지는 <strong>기간 한정</strong>으로 공개하고 있습니다",
+periodBar: "이 페이지는 개인이 제작한 비공식 안내 사이트입니다. 기간 한정으로 공개하고 있습니다",
 unofficialTop: "<strong></strong>이 페이지는 팬이 개인적으로 만든 비공식 안내 페이지입니다.",
 heroTitle: "<span class=\"h1-welcome\">에히메에 오신 것을 환영합니다!</span><br /><span class=\"h1-sub\">공연 당일 안내</span>",
 heroLead: "&TEAM의 에히메 공연에 맞춰,<br />LUNÉ EHIME WELCOME PROJECT가 전해 드리는 현지 안내 페이지입니다.",
@@ -3167,7 +3166,7 @@ zh: {
 langLabel: "語言 / Language",
         backBtn: "↑ 返回",
         backToToc: "↑ 回到目錄",
-periodBar: "本頁面<strong>限時公開</strong>中",
+periodBar: "本頁面為個人製作的非官方資訊網站，期間限定公開中",
 unofficialTop: "<strong></strong>本頁面是由粉絲個人製作的非官方導覽頁面。",
 heroTitle: "<span class=\"h1-welcome\">歡迎來到愛媛！</span><br /><span class=\"h1-sub\">演唱會當天導覽</span>",
 heroLead: "配合 &TEAM 愛媛演唱會，<br />由 LUNÉ EHIME WELCOME PROJECT 提供的在地導覽頁面。",
@@ -3608,7 +3607,7 @@ copyNg: "無法複製。<br />請長按上方標籤手動複製。"
 langLabel: "语言 / Language",
 backBtn: "↑ 返回",
 backToToc: "↑ 回到目录",
-periodBar: "本页面<strong>限时公开</strong>中",
+periodBar: "本页面为个人制作的非官方资讯网站，期间限定公开中",
 unofficialTop: "<strong></strong>本页面是由粉丝个人制作的非官方导览页面。",
 heroTitle: "<span class=\"h1-welcome\">欢迎来到爱媛！</span><br /><span class=\"h1-sub\">演唱会当天导览</span>",
 heroLead: "配合 &TEAM 爱媛演唱会，<br />由 LUNÉ EHIME WELCOME PROJECT 提供的本地导览页面。",
