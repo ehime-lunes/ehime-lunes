@@ -744,6 +744,10 @@ padding: 14px 16px;
 .updates-card h3 { color: var(--burgundy); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
 @media (prefers-color-scheme: dark) { .updates-card h3 { color: var(--pink); } }
 .updates-card h3::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px var(--gold-soft); }
+.updates-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 10px; }
+.updates-head h3 { margin: 0; }
+.updates-last { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--ink-soft); white-space: nowrap; letter-spacing: 0.02em; }
+.updates-last time { font-variant-numeric: tabular-nums; }
 .updates-list { list-style: none; margin: 0; padding: 0; }
 .updates-list li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px dashed var(--line); font-size: 0.92rem; line-height: 1.7; }
 .updates-list li:first-child { border-top: none; padding-top: 2px; }
@@ -1374,7 +1378,7 @@ padding: 6px 2px; min-height: 32px;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<h3 data-i18n="updatesTitle">更新のお知らせ</h3>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-07T14:19">2026.12.07 14:19</time></p></div>
 <div class="updates-scroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
 <li><time class="updates-date" datetime="2026-12-07">2026.12.07</time><span data-i18n="updates5">ホーム画面への追加方法にAndroid版を追加しました</span></li>
@@ -2606,6 +2610,7 @@ padding: 6px 2px; min-height: 32px;
         linkTh: "Official Threads<small>@ehime_lunes</small>",
         copyBtn: "Copy hashtags",
         updatesTitle: "Updates",
+        lastUpdatedLabel: "Last updated",
         updates1: "Corrected the penlight battery info (3 AAA batteries) and added Iyomatsu's tips.",
         updates2: "Added a page explaining how to add this site to your home screen.",
         updates3: "Added Simplified Chinese (简体中文) support.",
@@ -3057,6 +3062,7 @@ linkIg: "공식 Instagram<small>@ehime_lunes</small>",
 linkTh: "공식 Threads<small>@ehime_lunes</small>",
 copyBtn: "해시태그 복사",
 updatesTitle: "업데이트 소식",
+lastUpdatedLabel: "최종 업데이트",
 updates1: "펜라이트 배터리 안내를 정정했습니다 (AAA 배터리 3개).<br />이요마츠의 추천 팁도 추가했습니다.",
 updates2: "「홈 화면에 추가하는 방법」 페이지를 추가했습니다.",
 updates3: "중국어 간체자(简体中文)를 지원합니다.",
@@ -3508,6 +3514,7 @@ linkIg: "官方 Instagram<small>@ehime_lunes</small>",
 linkTh: "官方 Threads<small>@ehime_lunes</small>",
 copyBtn: "複製 Hashtag",
 updatesTitle: "更新公告",
+lastUpdatedLabel: "最後更新",
 updates1: "更正了手燈電池的說明（AAA電池3顆）。<br />也新增了いよまつ的推薦小提示。",
 updates2: "新增了「加入主畫面的方法」頁面。",
 updates3: "已支援簡體中文（简体中文）。",
@@ -3709,6 +3716,7 @@ navEssentials: "必备物品<small>当天携带清单</small>",
 navFood: "美食推荐<small>爱媛美食</small>",
 navApps: "点这里就能看到推荐 App 列表哦！",
 updatesTitle: "更新公告",
+lastUpdatedLabel: "最后更新",
 updates1: "更正了应援棒电池的说明（AAA电池3节）。<br />也新增了いよまつ的推荐小提示。",
 updates2: "新增了「添加到主屏幕的方法」页面。",
 updates3: "已支持简体中文。",
