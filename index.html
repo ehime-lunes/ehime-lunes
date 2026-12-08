@@ -1214,6 +1214,40 @@ html[lang="ja"] .nav-apps-bubble { font-size: clamp(0.8rem, 3.7vw, 0.98rem); }
 .ess-list li.is-done .ess-body { opacity: 0.5; }
 .ess-list li.is-done .ess-body .t { text-decoration: line-through; }
 
+/* 掛け声の確認（公式応援方法リンク集） */
+.fanchant-card .fc-sub { margin: 20px 0 8px; font-size: 1.02rem; font-weight: 800; color: var(--navy); }
+@media (prefers-color-scheme: dark) { .fanchant-card .fc-sub { color: var(--blue); } }
+.fc-sort { margin: 14px 0 2px; }
+.fc-sort button {
+appearance: none;
+border: 1.5px solid var(--line);
+background: var(--surface);
+color: var(--ink);
+border-radius: 999px;
+padding: 10px 16px;
+font: inherit;
+font-weight: 700;
+font-size: 0.92rem;
+cursor: pointer;
+min-height: 44px;
+}
+.fc-sort button[aria-pressed="true"] { background: var(--btn-main); border-color: var(--btn-main); color: #fff; }
+.fc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fc-list a {
+display: flex; justify-content: space-between; align-items: center; gap: 10px;
+background: var(--surface-2);
+border: 1px solid var(--line);
+border-radius: 10px;
+padding: 10px 14px;
+text-decoration: none;
+color: var(--ink);
+font-weight: 700;
+font-size: 0.95rem;
+min-height: 44px;
+}
+.fc-list a .fc-ext { color: var(--accent-ink); flex: none; font-weight: 900; }
+.fc-soon { margin: 16px 0 0; color: var(--ink-soft); font-size: 0.9rem; }
+
 /* ===== リテイク調整2（2026-12-06）：見出し改行・私信組み替え・アプリ名マーカー ===== */
 .info-list .place .h3-sub, .shop .place .h3-sub { display: block; font-size: 0.82em; font-weight: 700; color: var(--ink-soft); margin-top: 1px; }
 .app-name { font-weight: 900; padding: 0 4px; background-image: linear-gradient(transparent 58%, var(--hl-orange) 58%, var(--hl-orange) 94%, transparent 94%); background-repeat: no-repeat; }
@@ -1386,9 +1420,10 @@ padding: 6px 2px; min-height: 32px;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-09T00:09">2026.12.09 00:09</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-09T00:47">2026.12.09 00:47</time></p></div>
 <div class="updates-scroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
+<li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates7">掛け声（応援方法）の確認リンクを追加しました</span></li>
 <li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates6">車の方向けに、会場周辺の駐車場のご案内を追加しました</span></li>
 <li><time class="updates-date" datetime="2026-12-07">2026.12.07</time><span data-i18n="updates5">ホーム画面への追加方法にAndroid版を追加しました</span></li>
 <li><time class="updates-date" datetime="2026-12-07">2026.12.07</time><span data-i18n="updates4">ご利用にあたって（プライバシーポリシー等）を追加しました</span></li>
@@ -2077,6 +2112,66 @@ padding: 6px 2px; min-height: 32px;
 <li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess12" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess12t">ナイロン袋（任意）</span><span class="d" data-i18n="ess12d">荷物を床に置く場合の汚れ防止に。<br />1〜2枚あると便利です。</span></span></label></li>
 </ul>
 
+<div class="card fanchant-card">
+<h3 data-i18n="fcTitle">掛け声の確認</h3>
+<p data-i18n="fcNote1">歌詞や掛け声の内容は掲載できないため、公式の応援方法へのリンクでご案内しています。</p>
+<p data-i18n="fcNote2">この一覧は、公式で公開されている応援方法のすべてです。<br />公演のセットリストを示すものではありません。</p>
+<p data-i18n="fcNote3">このほかに、Weverseで応援方法が案内されている曲もあります。</p>
+<div class="fc-sort"><button type="button" id="fcSortBtn" aria-pressed="false"><span id="fcSortLabel">新しい順に並べ替え</span></button></div>
+<h4 class="fc-sub" data-i18n="fcTextTitle">文字で確認する（公式サイト）</h4>
+<ul class="fc-list" id="fcTextList">
+<li><a href="https://www.andteam-official.jp/fanchant/a32e26f93b99" target="_blank" rel="noopener">Under the skin<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/02a7c0b2737c" target="_blank" rel="noopener">Scent of you<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/e4c07f8d6321" target="_blank" rel="noopener">The Final Countdown<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/2924d3966a53" target="_blank" rel="noopener">FIREWORK<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/be09fe72a2e9" target="_blank" rel="noopener">Road Not Taken<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/b339d9656421" target="_blank" rel="noopener">War Cry<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/65fce0e0f026" target="_blank" rel="noopener">Dropkick<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/9efcf1b4d086" target="_blank" rel="noopener">五月雨 (Samidare)<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/4b5d250c4d25" target="_blank" rel="noopener">Scar to Scar<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/d07b5460cf8d" target="_blank" rel="noopener">青嵐 (Aoarashi)<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/ae80e04bcd9d" target="_blank" rel="noopener">声変わり<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/a26f5c50ab52" target="_blank" rel="noopener">雪明かり (Yukiakari)<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/af665ba80ece" target="_blank" rel="noopener">Deer Hunter<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/2a0061c7120e" target="_blank" rel="noopener">illumination<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/155230fe4811" target="_blank" rel="noopener">Go in Blind (月狼)<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/268c43d4160c" target="_blank" rel="noopener">Run Wild<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/745d03ae457f" target="_blank" rel="noopener">Back to Life<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/11df632ad3a2" target="_blank" rel="noopener">Back to Life (Japanese ver.)<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/d1a916e8441a" target="_blank" rel="noopener">Lunatic<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/408e5d1f624a" target="_blank" rel="noopener">We on Fire<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/9493e271f080" target="_blank" rel="noopener">Bewitched<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/e29a8a553dfc" target="_blank" rel="noopener">Mark on Me<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/ca74849e0eb3" target="_blank" rel="noopener">Good Boy<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/e39d540fe4c2" target="_blank" rel="noopener">Love Jang<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.andteam-official.jp/fanchant/5e11d2aa7e74" target="_blank" rel="noopener">Rush<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+</ul>
+<h4 class="fc-sub" data-i18n="fcVideoTitle">動画で確認する（公式YouTube）</h4>
+<ul class="fc-list" id="fcVideoList">
+<li><a href="https://www.youtube.com/watch?v=R3T9IGfBLkQ" target="_blank" rel="noopener">FIREWORK<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=exoqy30ESmg" target="_blank" rel="noopener">Road Not Taken<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=tsvZKdlEX7o" target="_blank" rel="noopener">War Cry<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=blikHSJ1tjM" target="_blank" rel="noopener">Dropkick<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=n3MR5rQyQQk" target="_blank" rel="noopener">五月雨 (Samidare)<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=NiG0C4u4kJw" target="_blank" rel="noopener">Scar to Scar<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=AqhNd5CFBQQ" target="_blank" rel="noopener">青嵐 (Aoarashi)<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=F7PprLyHa9I" target="_blank" rel="noopener">声変わり<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=SHyzdbwE-hw" target="_blank" rel="noopener">雪明かり (Yukiakari)<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=GY44H9UIxkI" target="_blank" rel="noopener">Deer Hunter<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=NsYFH0Afx2E" target="_blank" rel="noopener">illumination<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=qciyhhDQvmk" target="_blank" rel="noopener">Go in Blind (月狼)<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=dCrAPRttFZM" target="_blank" rel="noopener">Run Wild<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=5aM-BF5keio" target="_blank" rel="noopener">Back to Life<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=UutjBpgqpWI" target="_blank" rel="noopener">Lunatic<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=p1N7cihfRFo" target="_blank" rel="noopener">We on Fire<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=S09OPG7TvmQ" target="_blank" rel="noopener">Bewitched<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=E2Jq7OqCZw0" target="_blank" rel="noopener">Mark on Me<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=a1IdRt_kXUk" target="_blank" rel="noopener">Good Boy<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=ETfR2MjRlvY" target="_blank" rel="noopener">Love Jang<span class="fc-ext" aria-hidden="true">↗</span></a></li>
+</ul>
+<p class="fc-soon" data-i18n="fcSoon">公式ページの印刷方法と、YouTubeプレイリストの作り方は、後日ご案内を追加します。</p>
+</div>
+
 <div class="naisho-block">
 <p class="naisho-title"><span data-i18n="naishoTitle">いよまつのナイショ話</span></p>
 <div class="naisho-head">
@@ -2513,6 +2608,13 @@ padding: 6px 2px; min-height: 32px;
         parkTitle: "Parking",
         parkBody: "The Civic Hall parking has only <strong>40 spaces</strong>.<br />It is <strong>for Matsuyama Civic Hall users only, free of charge, and first-come, first-served</strong> (if it is full, please use a nearby paid parking lot).<br />Shiroyama Park has no dedicated parking.<br />Christmas Night 2026 will also be held in Shiroyama Park that day, with no parking either.<br /><strong>Please come by public transport.</strong>",
         essSaveNote: "Your check marks are saved in this browser.<br />They will not carry over if you delete your browser data, or if you use a different device or browser.",
+        fcTitle: "Check the Fan Chants",
+        fcNote1: "We can't post the lyrics or the chants themselves here, so we're linking to the official fan chant guides instead.",
+        fcNote2: "This list includes every fan chant guide officially published.<br />It does not indicate the concert setlist.",
+        fcNote3: "Some other songs have fan chant guides on Weverse.",
+        fcTextTitle: "Read the guides (official website)",
+        fcVideoTitle: "Watch the guides (official YouTube)",
+        fcSoon: "We'll add a guide to printing the official pages and creating a YouTube playlist at a later date.",
         essPaperNote: "<strong>Tickets are paper tickets only.</strong>",
         essPhoneNote: "You will use your phone to receive your membership (except upgrades) and for merch purchases.<br />Don't forget your phone, too.",
         essIdNote: "<strong>About ID checks</strong>: Upgrade ticket holders will always have their ID checked.<br />General ticket holders may also be checked at random.<br />Please don't forget to bring your ID.",
@@ -2654,6 +2756,7 @@ padding: 6px 2px; min-height: 32px;
         updates4: "Added an \"About This Site\" page (privacy policy, etc.)",
         updates5: "Added Android instructions to the Add to Home Screen guide",
         updates6: "Added a guide to parking near the venue for visitors coming by car",
+        updates7: "Added links to check the fan chants (cheering guides)",
         nearParkTitle: "Nearby parking (paid)",
         nearPark1p: "Iyotetsu City Station West Parking (Iyotetsu Takashimaya)",
         nearPark1d: "Right next to Matsuyama City Station, with the Gintengai big screen right in front of you.<br />About a 10-min walk to the venue; if that's too much, you can also take the city tram (Matsuyama City Station → Minami-Horibata) or a taxi.<br />1,382 spaces / open 24 hours, all year round.<br />Fee: ¥160 per 30 min (max ¥1,000 from 18:00 to 8:00 the next morning).<br />Spend ¥2,000 or more (tax incl.) at Iyotetsu Takashimaya and parking is free for 2 hours (1 hour free with ¥1,000 or more).<br />Cash only — credit cards and barcode payments are not accepted.",
@@ -2976,6 +3079,13 @@ warm3p: "이요테쓰 다카시마야 / 마쓰야마 미쓰코시", warm3d: "휴
 parkTitle: "주차장",
 parkBody: "시민회관 전용 주차장은 <strong>40대뿐</strong>입니다.<br /><strong>마쓰야마 시민회관 이용자 전용 · 무료 · 선착순</strong>입니다 (만차 시에는 주변 유료 주차장을 이용해 주세요).<br />시로야마 공원에는 전용 주차장이 없습니다.<br />당일에는 시로야마 공원에서 ‘크리스마스 나이트 2026’도 열리며 그쪽도 주차장이 없습니다.<br /><strong>대중교통으로 오시기를 추천합니다.</strong>",
 essSaveNote: "체크 상태는 이 브라우저에 저장됩니다.<br />브라우저 데이터를 삭제하거나 다른 기기·브라우저를 이용하면 이어지지 않습니다.",
+fcTitle: "응원법 확인",
+fcNote1: "가사나 응원법 내용은 게재할 수 없어, 공식 응원법 링크로 안내해 드립니다.",
+fcNote2: "이 목록은 공식으로 공개된 응원법의 전부입니다.<br />공연 세트리스트를 나타내는 것은 아닙니다.",
+fcNote3: "이 외에도 Weverse에서 응원법이 안내된 곡이 있습니다.",
+fcTextTitle: "글로 확인하기 (공식 사이트)",
+fcVideoTitle: "영상으로 확인하기 (공식 YouTube)",
+fcSoon: "공식 페이지 인쇄 방법과 YouTube 재생목록 만드는 방법은 추후 안내를 추가하겠습니다.",
 essPaperNote: "<strong>티켓은 종이 티켓만 가능합니다.</strong>",
 essPhoneNote: "멤버십 수령(업그레이드 제외)과 굿즈 구매 시 스마트폰을 사용합니다.<br />스마트폰도 잊지 마세요.",
 essIdNote: "<strong>본인 확인 안내</strong>: 업그레이드 티켓 소지자는 반드시 본인 확인이 있습니다.<br />일반 티켓 소지자도 무작위로 본인 확인이 진행될 수 있습니다.<br />신분증을 잊지 마세요.",
@@ -3117,6 +3227,7 @@ updates3: "중국어 간체자(简体中文)를 지원합니다.",
 updates4: "'이용 안내'(개인정보 처리방침 등) 페이지를 추가했습니다",
 updates5: "홈 화면 추가 방법에 Android 버전을 추가했습니다",
 updates6: "차로 오시는 분을 위해, 회장 주변 주차장 안내를 추가했습니다",
+updates7: "응원법 확인 링크를 추가했습니다",
 nearParkTitle: "주변 주차장 (유료)",
 nearPark1p: "이요테쓰 시에키니시 주차장 (이요테쓰 다카시마야)",
 nearPark1d: "마쓰야마시역 바로 옆에 있고, 긴텐가이 대형 비전도 바로 앞입니다.<br />회장까지는 도보 약 10분, 힘들 때는 시내 전차(마쓰야마시역→미나미호리바타)나 택시도 이용할 수 있습니다.<br />1,382대 / 24시간・연중무휴.<br />요금: 30분 160엔 (18:00~다음 날 8:00는 최대 1,000엔).<br />이요테쓰 다카시마야에서 세금 포함 2,000엔 이상 구매 시 2시간 무료 (1,000엔 이상은 1시간 무료).<br />결제는 현금만 가능합니다 (신용카드・바코드 결제는 사용할 수 없습니다).",
@@ -3439,6 +3550,13 @@ warm3p: "伊予鐵高島屋／松山三越", warm3d: "可在休息區或咖啡�
 parkTitle: "停車場",
 parkBody: "市民會館的專用停車場<strong>只有40個車位</strong>。<br /><strong>僅供松山市民會館使用者使用、免費、先到先得</strong>（若已客滿，請使用周邊的付費停車場）。<br />城山公園也沒有專用停車場。<br />當天城山公園還會舉辦「聖誕之夜2026」，該活動也沒有停車場。<br /><strong>建議搭乘大眾運輸前來。</strong>",
 essSaveNote: "勾選狀態會保存在此瀏覽器中。<br />刪除瀏覽器資料，或使用其他裝置・瀏覽器時，將無法接續使用。",
+fcTitle: "確認應援方法",
+fcNote1: "由於無法刊登歌詞與應援內容，這裡以官方應援方法的連結為大家導覽。",
+fcNote2: "這份清單是官方公開的全部應援方法。<br />並不代表演出的歌單。",
+fcNote3: "此外，也有部分歌曲的應援方法在 Weverse 上公布。",
+fcTextTitle: "以文字確認（官方網站）",
+fcVideoTitle: "以影片確認（官方 YouTube）",
+fcSoon: "官方頁面的列印方式與 YouTube 播放清單的建立方法，將於日後追加說明。",
 essPaperNote: "<strong>門票僅限紙本票。</strong>",
 essPhoneNote: "領取會員資格（升級除外）與購買周邊商品時會用到手機。<br />手機也別忘了帶。",
 essIdNote: "<strong>關於本人確認</strong>：持升級票的觀眾一定會進行本人確認。<br />一般觀眾也可能隨機進行本人確認。<br />請勿忘記攜帶身分證明文件。",
@@ -3580,6 +3698,7 @@ updates3: "已支援簡體中文（简体中文）。",
 updates4: "已新增「使用須知」（隱私權政策等）頁面",
 updates5: "已在主畫面新增方式中加入 Android 版說明",
 updates6: "已為開車前來的朋友新增會場周邊停車場的介紹",
+updates7: "新增了應援方法的確認連結",
 nearParkTitle: "周邊停車場（收費）",
 nearPark1p: "伊予鐵市站西停車場（伊予鐵高島屋）",
 nearPark1d: "就在松山市站旁邊，銀天街的大型螢幕也在眼前。<br />步行到會場約10分鐘，如果覺得累，也可以搭市內電車（松山市站→南堀端）或計程車。<br />1,382個車位／24小時・全年無休。<br />費用：30分鐘160日圓（18:00〜隔日8:00最高1,000日圓）。<br />在伊予鐵高島屋消費含稅滿2,000日圓可免費停車2小時（滿1,000日圓免費1小時）。<br />僅接受現金付款（無法使用信用卡・條碼支付）。",
@@ -3793,6 +3912,7 @@ updates3: "已支持简体中文。",
 updates4: "已新增“使用须知”（隐私政策等）页面",
 updates5: "已在主屏幕添加方式中加入 Android 版说明",
 updates6: "已为开车前来的朋友新增会场周边停车场的介绍",
+updates7: "新增了应援方法的确认链接",
 nearParkTitle: "周边停车场（收费）",
 nearPark1p: "伊予铁市站西停车场（伊予铁高岛屋）",
 nearPark1d: "就在松山市站旁边，银天街的大屏幕也在眼前。<br />步行到会场约10分钟，如果觉得累，也可以乘市内电车（松山市站→南堀端）或出租车。<br />1,382个车位／24小时・全年无休。<br />费用：30分钟160日元（18:00〜次日8:00最高1,000日元）。<br />在伊予铁高岛屋消费含税满2,000日元可免费停车2小时（满1,000日元免费1小时）。<br />仅接受现金付款（无法使用信用卡・条码支付）。",
@@ -4099,6 +4219,13 @@ spot3d: "松山综合公园的展望塔前还有另一个宝可梦井盖。<br /
 ponyoAlt: "拱廊商店街的波妞壁画",
 ponyoCaption: "拱廊商店街的波妞壁画",
 essSaveNote: "勾选状态会保存在此浏览器中。<br />删除浏览器数据，或使用其他设备・浏览器时，将无法延续。",
+fcTitle: "确认应援方法",
+fcNote1: "由于无法刊登歌词与应援内容，这里以官方应援方法的链接为大家导览。",
+fcNote2: "这份清单是官方公开的全部应援方法。<br />并不代表演出的歌单。",
+fcNote3: "此外，也有部分歌曲的应援方法在 Weverse 上公布。",
+fcTextTitle: "以文字确认（官方网站）",
+fcVideoTitle: "以视频确认（官方 YouTube）",
+fcSoon: "官方页面的打印方式与 YouTube 播放列表的创建方法，将于日后追加说明。",
 essPaperNote: "<strong>门票仅限纸质票。</strong>",
 essPhoneNote: "领取会员资格（升级除外）与购买周边商品时会用到手机。<br />手机也别忘了带。",
 essIdNote: "<strong>关于身份确认</strong>：持升级票的观众一定会进行身份确认。<br />一般观众也可能随机进行身份确认。<br />请勿忘记携带身份证件。",
@@ -4652,6 +4779,40 @@ document.body.removeChild(ta);
       }, 60);
     });
   });
+})();
+</script>
+<script>
+(function () {
+var btn = document.getElementById('fcSortBtn');
+var label = document.getElementById('fcSortLabel');
+if (!btn || !label) return;
+var lists = [];
+['fcTextList', 'fcVideoList'].forEach(function (id) {
+var ul = document.getElementById(id);
+if (ul) lists.push({ ul: ul, items: Array.prototype.slice.call(ul.children) });
+});
+var TXT = {
+ja: { toNew: '新しい順に並べ替え', toOld: '古い順に並べ替え' },
+en: { toNew: 'Sort by newest first', toOld: 'Sort by oldest first' },
+ko: { toNew: '최신순으로 정렬', toOld: '오래된 순으로 정렬' },
+zh: { toNew: '依最新順序排列', toOld: '依最舊順序排列' },
+'zh-CN': { toNew: '按最新顺序排列', toOld: '按最旧顺序排列' }
+};
+var lang = 'ja';
+var newest = false;
+function render() {
+lists.forEach(function (o) {
+var arr = newest ? o.items.slice().reverse() : o.items.slice();
+arr.forEach(function (li) { o.ul.appendChild(li); });
+});
+btn.setAttribute('aria-pressed', newest ? 'true' : 'false');
+var t = TXT[lang] || TXT.ja;
+label.textContent = newest ? t.toOld : t.toNew;
+}
+btn.addEventListener('click', function () { newest = !newest; render(); });
+document.querySelectorAll('.lang-bar button[data-lang]').forEach(function (b) {
+b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); render(); });
+});
 })();
 </script>
 <script data-goatcounter="https://ehime-lunes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
