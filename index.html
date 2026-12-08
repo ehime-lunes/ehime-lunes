@@ -1246,7 +1246,7 @@ font-size: 0.95rem;
 min-height: 44px;
 }
 .fc-list a .fc-ext { color: var(--accent-ink); flex: none; font-weight: 900; }
-.fc-soon { margin: 16px 0 0; color: var(--ink-soft); font-size: 0.9rem; }
+.fc-soon { margin: 2px 0 8px; color: var(--ink-soft); font-size: 0.9rem; }
 
 /* ===== リテイク調整2（2026-12-06）：見出し改行・私信組み替え・アプリ名マーカー ===== */
 .info-list .place .h3-sub, .shop .place .h3-sub { display: block; font-size: 0.82em; font-weight: 700; color: var(--ink-soft); margin-top: 1px; }
@@ -1269,9 +1269,8 @@ min-height: 44px;
 
 /* 周辺の駐車場（有料）ブロック */
 .near-park { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line); }
-.near-park-title { margin: 0 0 4px; font-size: 1.05rem; font-weight: 900; color: var(--navy); display: flex; align-items: center; gap: 8px; }
-@media (prefers-color-scheme: dark) { .near-park-title { color: var(--blue); } }
-.near-park-title::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px var(--gold-soft); }
+.near-park-title { margin: 0 0 12px; font-size: 1.05rem; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 8px; background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 55%, #5ea3cf 100%); border-radius: 999px; padding: 12px 22px; box-shadow: 0 3px 8px rgba(46, 110, 158, .35); }
+@media (prefers-color-scheme: dark) { .near-park-title { background: linear-gradient(90deg, var(--navy-deep) 0%, #2e6e9e 55%, #5ea3cf 100%); color: #fff; } }
 .near-park-note { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.7; margin: 12px 0 0; }
 .near-park .naisho-block { margin: 18px 0 2px; }
 
@@ -1420,7 +1419,7 @@ padding: 6px 2px; min-height: 32px;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-09T00:47">2026.12.09 00:47</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-09T00:59">2026.12.09 00:59</time></p></div>
 <div class="updates-scroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
 <li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates7">掛け声（応援方法）の確認リンクを追加しました</span></li>
@@ -2114,6 +2113,7 @@ padding: 6px 2px; min-height: 32px;
 
 <div class="card fanchant-card">
 <h3 data-i18n="fcTitle">掛け声の確認</h3>
+<p class="fc-soon" data-i18n="fcSoon">公式ページの印刷方法と、YouTubeプレイリストの作り方は、後日ご案内を追加します。</p>
 <p data-i18n="fcNote1">歌詞や掛け声の内容は掲載できないため、公式の応援方法へのリンクでご案内しています。</p>
 <p data-i18n="fcNote2">この一覧は、公式で公開されている応援方法のすべてです。<br />公演のセットリストを示すものではありません。</p>
 <p data-i18n="fcNote3">このほかに、Weverseで応援方法が案内されている曲もあります。</p>
@@ -2169,7 +2169,6 @@ padding: 6px 2px; min-height: 32px;
 <li><a href="https://www.youtube.com/watch?v=a1IdRt_kXUk" target="_blank" rel="noopener">Good Boy<span class="fc-ext" aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.youtube.com/watch?v=ETfR2MjRlvY" target="_blank" rel="noopener">Love Jang<span class="fc-ext" aria-hidden="true">↗</span></a></li>
 </ul>
-<p class="fc-soon" data-i18n="fcSoon">公式ページの印刷方法と、YouTubeプレイリストの作り方は、後日ご案内を追加します。</p>
 </div>
 
 <div class="naisho-block">
