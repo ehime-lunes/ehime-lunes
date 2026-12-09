@@ -1217,6 +1217,22 @@ html[lang="ja"] .nav-apps-bubble { font-size: clamp(0.8rem, 3.7vw, 0.98rem); }
 /* 掛け声の確認（公式応援方法リンク集） */
 .fanchant-card .fc-sub { margin: 20px 0 8px; font-size: 1.02rem; font-weight: 800; color: var(--navy); }
 @media (prefers-color-scheme: dark) { .fanchant-card .fc-sub { color: var(--blue); } }
+
+/* ===== H-18 チップ付き小見出し（見本帳H-18を適用） =====
+   太字のみだった小見出し・項目見出しの先頭に、瀬戸ブルーの輪郭チップ（中央にみかん色のドット）を添える */
+.fanchant-card .fc-sub::before, .terms-sub::before, .lv-card .lv-access-title::before,
+.info-list .place::before, .mini-list .k::before, .map-lockers .place::before,
+.lv-facts .k::before, .shop .place::before,
+.card h3::before, .app-card h3::before, .wx-head h3::before,
+.duo-title::before, .park-map-title .pmt::before,
+.iyo-profile .k::before, .ess-body .t::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 26px; height: 16px; margin-right: 9px; border-radius: 999px;
+  border: 1.5px solid var(--blue);
+  background: radial-gradient(circle at 50% 50%, var(--orange) 0 3px, var(--sky-bg) 3px);
+}
+/* プロフィール表はチップの分だけラベル列を広げて桁揃えを保つ */
+.iyo-profile .k { min-width: 8.6em; }
 .fc-sort { margin: 14px 0 2px; }
 .fc-sort button {
 appearance: none;
@@ -1419,7 +1435,7 @@ padding: 6px 2px; min-height: 32px;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-09T07:00">2026.12.09 07:00</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-09T12:39">2026.12.09 12:39</time></p></div>
 <div class="updates-scroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
 <li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates7">掛け声（応援方法）の確認リンクを追加しました</span></li>
