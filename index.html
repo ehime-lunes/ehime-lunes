@@ -1224,13 +1224,16 @@ html[lang="ja"] .nav-apps-bubble { font-size: clamp(0.8rem, 3.7vw, 0.98rem); }
    チップは「小見出し」レベル（カード見出し・節の小見出し・ブロックのタイトル）にだけ添える。
    それより下の細かいラベル（リストの項目名・表のラベル・行頭の太字リード等）には付けず、通常の太字テキスト表示にする */
 .fanchant-card .fc-sub::before, .terms-sub::before, .lv-card .lv-access-title::before,
-.card h3::before, .app-card h3::before, .wx-head h3::before,
-.duo-title::before, .park-map-title .pmt::before {
+.card h3::before, .app-card h3::before,
+.park-map-title .pmt::before {
   content: ""; display: inline-block; vertical-align: middle;
   width: 26px; height: 16px; margin-right: 9px; border-radius: 999px;
   border: 1.5px solid var(--blue);
   background: radial-gradient(circle at 50% 50%, var(--orange) 0 3px, var(--sky-bg) 3px);
 }
+/* 天気の見出し（トップ「松山の天気」・週間天気）にはH-18チップを付けない。
+   .duo-title は上のセレクタから外し済み。週間天気の h3 は汎用 .card h3::before が効くため、ここで打ち消す */
+.wx-card .wx-head h3::before { content: none; }
 .fc-sort { margin: 14px 0 2px; }
 .fc-sort button {
 appearance: none;
@@ -1432,6 +1435,7 @@ padding: 6px 2px; min-height: 32px;
 <p class="wx-mini-weekly"><a class="wx-mini-link" href="#access" data-view-link="access" data-wx-anchor><span data-i18n="wxWeeklyLink">週間天気予報は<span class="nw">こちら</span></span><span aria-hidden="true">›</span></a></p>
 </div>
 </div>
+<p class="jump-row" style="margin-top:12px;margin-bottom:0"><button type="button" class="jump-chip" data-jump="member-bonus"><span data-i18n="memberBonusChip">Membership特典の受け取り</span></button></p>
 <p class="jump-row" style="margin-top:12px"><button type="button" class="jump-chip" data-jump="lv-flow"><span data-i18n="lvCardFlowTitle">12月10日の流れ</span></button></p>
 <nav class="quick-nav" id="toc" aria-label="クイックメニュー">
 <a href="#access" data-view-link="access">
@@ -1466,7 +1470,7 @@ padding: 6px 2px; min-height: 32px;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-09T17:15">2026.12.09 17:15</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-09T17:31">2026.12.09 17:31</time></p></div>
 <div class="updates-scroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
 <li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates10">LUNÉ Membership特典の受け取りには事前予約が必要です。<br />予約は12月16日17:00から始まります。<br />トップページに概要と公式リンクを追加しました。</span></li>
@@ -1493,7 +1497,7 @@ padding: 6px 2px; min-height: 32px;
 <p class="event-official"><a href="https://www.hybejapan-concert.com/statics/andteam_mark_on_you" target="_blank" rel="noopener" data-i18n="eventOfficial">公演公式サイト ↗</a></p>
 </div>
 
-<div class="event-card member-card view-block" data-view="home">
+<div class="event-card member-card view-block" data-view="home" id="member-bonus">
 <h3 class="member-title" data-i18n="memberBonusTitle">LUNÉ Membership特典の受け取りについて</h3>
 <p class="member-body" data-i18n="memberBonusBody">会場限定プレゼント（ソロフォトカード9種のうちランダム1枚）を受け取るには、事前予約が必要です。<br />予約開始は12月16日（水）17:00からです。<br />予約サイトのURLは、開始日時に公式サイトで案内されます。<br />受け取り時間は、12月19日が17:00〜18:30、12月20日が16:00〜17:30です。<br />特典はMEMBERSHIP専用入場レーンでのみ受け取れます。<br />一般入場レーンからは受け取れません。<br />プレミアムシートの方は、事前予約なしで受け取れます。</p>
 <p class="event-official"><a href="https://www.andteam-official.jp/news/ccd814baa122" target="_blank" rel="noopener" data-i18n="memberBonusLink">公式のお知らせはこちら ↗</a></p>
@@ -2662,6 +2666,7 @@ padding: 6px 2px; min-height: 32px;
         memberBonusTitle: "About picking up your LUNÉ Membership bonus",
         memberBonusBody: "To receive the venue-only gift (one random solo photo card out of 9 designs), you need to make a reservation in advance.<br />Reservations open on Wednesday, Dec 16 at 17:00.<br />The reservation site URL will be announced on the official website when reservations open.<br />Pickup times are Dec 19, 17:00–18:30, and Dec 20, 16:00–17:30.<br />The bonus can only be picked up at the MEMBERSHIP-only entry lane.<br />It cannot be picked up at the general entry lane.<br />Premium seat holders can pick up the bonus without a reservation.",
         memberBonusLink: "See the official announcement ↗",
+        memberBonusChip: "Picking up your Membership bonus",
         lvEmiLinkNote: "Here are the Emifull MASAKI official website, its access page, and the cinema's official website.",
         lvEmiSite: "Emifull MASAKI official website ↗",
         lvEmiAccessPage: "Emifull MASAKI access page ↗",
@@ -3177,6 +3182,7 @@ lvCardGoods: "12월 19일에는 상영 극장에서 OFFICIAL MERCHANDISE 일부 
 memberBonusTitle: "LUNÉ Membership 특전 수령 안내",
 memberBonusBody: "회장 한정 선물(솔로 포토카드 9종 중 랜덤 1장)을 받으려면 사전 예약이 필요합니다.<br />예약은 12월 16일(수) 17:00부터 시작합니다.<br />예약 사이트 URL은 시작 일시에 공식 사이트에서 안내됩니다.<br />수령 시간은 12월 19일 17:00~18:30, 12월 20일 16:00~17:30입니다.<br />특전은 MEMBERSHIP 전용 입장 레인에서만 받을 수 있습니다.<br />일반 입장 레인에서는 받을 수 없습니다.<br />프리미엄 시트 분들은 사전 예약 없이 받을 수 있습니다.",
 memberBonusLink: "공식 안내 보기 ↗",
+memberBonusChip: "Membership 특전 수령",
 lvEmiLinkNote: "에미풀 MASAKI 공식 사이트와 오시는 길 페이지, 영화관 공식 사이트는 여기입니다.",
 lvEmiSite: "에미풀 MASAKI 공식 사이트 ↗",
 lvEmiAccessPage: "에미풀 MASAKI 오시는 길 ↗",
@@ -3692,6 +3698,7 @@ lvCardGoods: "12月19日當天，放映影城也將販售部分 OFFICIAL MERCHAN
 memberBonusTitle: "關於領取 LUNÉ Membership 特典",
 memberBonusBody: "領取會場限定禮物（9種單人小卡隨機1張）需要事先預約。<br />預約自12月16日（三）17:00開始。<br />預約網站的網址將於開始時間在官方網站公布。<br />領取時間為12月19日17:00〜18:30、12月20日16:00〜17:30。<br />特典僅可在 MEMBERSHIP 專用入場通道領取。<br />無法從一般入場通道領取。<br />Premium Seat 的觀眾無需事先預約即可領取。",
 memberBonusLink: "官方公告請見此處 ↗",
+memberBonusChip: "領取 Membership 特典",
 lvEmiLinkNote: "Emifull MASAKI 的官方網站與交通頁面、電影院官方網站如下。",
 lvEmiSite: "Emifull MASAKI 官方網站 ↗",
 lvEmiAccessPage: "Emifull MASAKI 交通資訊 ↗",
@@ -4221,6 +4228,7 @@ lvCardGoods: "12月19日当天，放映影院也将销售部分 OFFICIAL MERCHAN
 memberBonusTitle: "关于领取 LUNÉ Membership 特典",
 memberBonusBody: "领取会场限定礼物（9种单人小卡随机1张）需要提前预约。<br />预约自12月16日（三）17:00开始。<br />预约网站的网址将于开始时间在官方网站公布。<br />领取时间为12月19日17:00〜18:30、12月20日16:00〜17:30。<br />特典仅可在 MEMBERSHIP 专用入场通道领取。<br />无法从一般入场通道领取。<br />Premium Seat 的观众无需提前预约即可领取。",
 memberBonusLink: "官方公告请见此处 ↗",
+memberBonusChip: "领取 Membership 特典",
 lvEmiLinkNote: "Emifull MASAKI 的官方网站与交通页面、电影院官方网站如下。",
 lvEmiSite: "Emifull MASAKI 官方网站 ↗",
 lvEmiAccessPage: "Emifull MASAKI 交通信息 ↗",
