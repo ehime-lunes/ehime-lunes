@@ -1382,7 +1382,7 @@ padding: 6px 2px; min-height: 32px;
 </div>
 <div class="duo-card duo-wx">
 <p class="duo-title" data-i18n="wxLinkLabel">松山の天気</p>
-<div class="wx-mini-today"><span class="wx-mini-ic" id="wxMiniIcon" aria-hidden="true"></span><span class="wx-mini-temp" id="wxMiniTemp"></span><span class="wx-mini-label" id="wxMiniLabel"></span><span class="wx-mini-pop" id="wxMiniPop"></span><span class="wx-mini-asof" id="wxMiniAsOf">12月8日時点の予報です</span></div>
+<div class="wx-mini-today"><span class="wx-mini-ic" id="wxMiniIcon" aria-hidden="true"></span><span class="wx-mini-temp" id="wxMiniTemp"></span><span class="wx-mini-label" id="wxMiniLabel"></span><span class="wx-mini-pop" id="wxMiniPop"></span><span class="wx-mini-asof" id="wxMiniAsOf">12月9日時点の予報です</span></div>
 <p class="wx-mini-weekly"><a class="wx-mini-link" href="#access" data-view-link="access" data-wx-anchor><span data-i18n="wxWeeklyLink">週間天気予報は<span class="nw">こちら</span></span><span aria-hidden="true">›</span></a></p>
 </div>
 </div>
@@ -1419,7 +1419,7 @@ padding: 6px 2px; min-height: 32px;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-09T00:59">2026.12.09 00:59</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-09T07:00">2026.12.09 07:00</time></p></div>
 <div class="updates-scroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
 <li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates7">掛け声（応援方法）の確認リンクを追加しました</span></li>
@@ -1596,7 +1596,7 @@ padding: 6px 2px; min-height: 32px;
           <p class="wx-note" data-i18n="wxLead">お出かけ前にチェック。<br />防寒や雨具の準備の目安にしてください。</p>
           <div class="wx-days" id="wxDays"><p class="wx-loading" data-i18n="wxLoading">天気予報を読み込み中…</p></div>
           <p class="wx-fallback" id="wxFallback" hidden><span data-i18n="wxFallbackText">予報を取得できませんでした。<br />最新の天気はこちらでご確認ください：</span><br /><a href="https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=380010&amp;lang=jp" target="_blank" rel="noopener" data-i18n="wxJma">気象庁（愛媛県中予）</a> ／ <a href="https://tenki.jp/lite/forecast/8/41/7310/38201/10days.html" target="_blank" rel="noopener" data-i18n="wxTenki">tenki.jp（松山市）</a></p>
-          <p class="wx-asof" id="wxAsOf">12月8日時点の予報です</p>
+          <p class="wx-asof" id="wxAsOf">12月9日時点の予報です</p>
           <p class="wx-src" data-i18n="wxSrc">出典：Open-Meteo</p>
         </div>
 <p class="back-to-toc"><a href="#toc" data-back-home data-i18n="backToToc">↑ 目次へもどる</a></p>
@@ -4667,11 +4667,11 @@ document.body.removeChild(ta);
     thunder: '<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16.2h10.2a4 4 0 0 0 .9-7.9A5.8 5.8 0 0 0 6.3 9a3.9 3.9 0 0 0 .7 7.2z" fill="#dceffb" stroke="#1d4e79" stroke-width="1.5" stroke-linejoin="round"/><path d="M12.8 15.6l-2.4 3.6h1.9l-1.1 3 3.4-4.2h-2l1.2-2.4z" fill="#f2b33d" stroke="#e8a33d" stroke-width="0.7" stroke-linejoin="round"/></svg>'
   };
   var LBL = {
-    ja: { sun: '晴れ', suncloud: '晴れ時々くもり', cloud: 'くもり', fog: '霧', drizzle: '霧雨', rain: '雨', snow: '雪', thunder: '雷雨', pop: '降水確率', asOf: '12月8日時点の予報です', live: '最新の予報です' },
-    en: { sun: 'Clear', suncloud: 'Partly cloudy', cloud: 'Overcast', fog: 'Fog', drizzle: 'Drizzle', rain: 'Rain', snow: 'Snow', thunder: 'Thunderstorm', pop: 'Rain', asOf: 'Forecast as of Dec 8', live: 'Latest forecast' },
-    ko: { sun: '맑음', suncloud: '구름 조금', cloud: '흐림', fog: '안개', drizzle: '이슬비', rain: '비', snow: '눈', thunder: '뇌우', pop: '강수확률', asOf: '12월 8일 기준 예보입니다', live: '최신 예보입니다' },
-    zh: { sun: '晴', suncloud: '晴時多雲', cloud: '多雲', fog: '霧', drizzle: '毛毛雨', rain: '雨', snow: '雪', thunder: '雷雨', pop: '降雨機率', asOf: '12月8日時點的預報', live: '最新預報' },
-    'zh-CN': { sun: '晴', suncloud: '晴时多云', cloud: '多云', fog: '雾', drizzle: '毛毛雨', rain: '雨', snow: '雪', thunder: '雷雨', pop: '降雨概率', asOf: '截至12月8日的预报', live: '最新预报' },
+    ja: { sun: '晴れ', suncloud: '晴れ時々くもり', cloud: 'くもり', fog: '霧', drizzle: '霧雨', rain: '雨', snow: '雪', thunder: '雷雨', pop: '降水確率', asOf: '12月9日時点の予報です', live: '最新の予報です' },
+    en: { sun: 'Clear', suncloud: 'Partly cloudy', cloud: 'Overcast', fog: 'Fog', drizzle: 'Drizzle', rain: 'Rain', snow: 'Snow', thunder: 'Thunderstorm', pop: 'Rain', asOf: 'Forecast as of Dec 9', live: 'Latest forecast' },
+    ko: { sun: '맑음', suncloud: '구름 조금', cloud: '흐림', fog: '안개', drizzle: '이슬비', rain: '비', snow: '눈', thunder: '뇌우', pop: '강수확률', asOf: '12월 9일 기준 예보입니다', live: '최신 예보입니다' },
+    zh: { sun: '晴', suncloud: '晴時多雲', cloud: '多雲', fog: '霧', drizzle: '毛毛雨', rain: '雨', snow: '雪', thunder: '雷雨', pop: '降雨機率', asOf: '12月9日時點的預報', live: '最新預報' },
+    'zh-CN': { sun: '晴', suncloud: '晴时多云', cloud: '多云', fog: '雾', drizzle: '毛毛雨', rain: '雨', snow: '雪', thunder: '雷雨', pop: '降雨概率', asOf: '截至12月9日的预报', live: '最新预报' },
   };
   var WD = {
     ja: ['日', '月', '火', '水', '木', '金', '土'],
@@ -4697,13 +4697,13 @@ document.body.removeChild(ta);
     if (code >= 95) return 'thunder';
     return 'cloud';
   }
-  // 埋め込み予報（2026-12-08 07:00 JST取得、松山、出典：Open-Meteo）― 公開ページで外部通信がブロックされても即時表示するためのスナップショット
+  // 埋め込み予報（2026-12-09 07:00 JST取得、松山、出典：Open-Meteo）― 公開ページで外部通信がブロックされても即時表示するためのスナップショット
   var SNAPSHOT = {
-    time: ['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-14'],
-    weather_code: [53, 61, 53, 51, 45, 61, 61],
-    temperature_2m_max: [22.2, 16.7, 16.1, 16.4, 14.8, 16.5, 15.3],
-    temperature_2m_min: [16.7, 12.6, 12.1, 11.1, 8.1, 7.2, 9.4],
-    precipitation_probability_max: [100, 41, 50, 51, 6, 43, 80]
+    time: ['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-15'],
+    weather_code: [51, 55, 51, 3, 55, 81, 3],
+    temperature_2m_max: [16.6, 14.5, 16.6, 15.7, 16.4, 15.3, 13.0],
+    temperature_2m_min: [12.2, 11.8, 11.7, 8.9, 8.1, 9.3, 5.0],
+    precipitation_probability_max: [86, 62, 53, 6, 79, 90, 8]
   };
   var data = SNAPSHOT;
   var isSnapshot = true;
