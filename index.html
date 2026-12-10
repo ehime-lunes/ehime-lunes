@@ -1368,6 +1368,26 @@ padding: 6px 2px; min-height: 32px;
 .naisho-bubble { position: relative; background: var(--surface); border: 1.5px solid var(--gold-soft); border-radius: 14px; padding: 12px 14px; }
 .naisho-bubble::before { content: ""; position: absolute; left: 42px; top: -8px; width: 14px; height: 14px; background: var(--surface); border-left: 1.5px solid var(--gold-soft); border-top: 1.5px solid var(--gold-soft); transform: rotate(45deg); }
 .naisho-body { margin: 0; font-size: 0.94rem; line-height: 1.8; }
+
+/* 時刻表ページ */
+#timetable { scroll-margin-top: 14px; }
+.tt-fare { color: var(--ink-soft); font-size: 0.92rem; margin: 2px 0 10px; line-height: 1.85; }
+.tt-dir { font-weight: 800; color: var(--navy); margin: 14px 0 8px; font-size: 0.98rem; }
+@media (prefers-color-scheme: dark) { .tt-dir { color: var(--blue); } }
+.tt-times { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tt-times li { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; font-weight: 700; font-size: 0.92rem; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.5; }
+.tt-times li.last { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+.tt-rows { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 8px; }
+.tt-rows li { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 0.95rem; font-variant-numeric: tabular-nums; line-height: 1.6; }
+.tt-rows li.last { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+.tt-note-sm { font-size: 0.9rem; color: var(--ink-soft); margin: 6px 0 2px; line-height: 1.85; }
+.tt-versus { display: grid; gap: 14px; }
+.tt-box { border-radius: var(--radius); padding: 16px 18px; border: 1.5px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.tt-box h3 { margin: 0 0 8px; font-size: 1.08rem; }
+.tt-box p { margin: 4px 0; font-size: 0.94rem; line-height: 1.85; }
+.tt-box-tight { border-color: var(--burgundy); background: var(--pink-soft); }
+.tt-box-easy { border-color: var(--blue); background: var(--sky-bg); }
+.tt-basis { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 0.9rem; }
 </style>
 </head>
 <body>
@@ -1470,9 +1490,10 @@ padding: 6px 2px; min-height: 32px;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-10T07:00">2026.12.10 07:00</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-10T11:25">2026.12.10 11:25</time></p></div>
 <div class="updates-scroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
+<li><time class="updates-date" datetime="2026-12-10">2026.12.10</time><span data-i18n="updates11">時刻表ページを追加しました。<br />郡中線・市内電車・高浜線・バス・空港リムジンバスの時刻と、終演後のハイタッチ会への行き方の目安を掲載しています。</span></li>
 <li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates10">LUNÉ Membership特典の受け取りには事前予約が必要です。<br />予約は12月16日17:00から始まります。<br />トップページに概要と公式リンクを追加しました。</span></li>
 <li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates9">ライブビューイングの上映劇場に、シネマサンシャインエミフルMASAKIが追加されました</span></li>
 <li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates8">【駐車場情報の訂正とお詫び】<br />「東京第一ホテル松山立体駐車場」としてご案内していた施設は、現在営業していない施設でした。<br />誤った情報を掲載してしまい、申し訳ございません。<br />該当箇所は、現在、正しい駐車場情報に差し替え済みです。</span></li>
@@ -1562,6 +1583,7 @@ padding: 6px 2px; min-height: 32px;
           <button role="tab" aria-selected="false" data-tab="car"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5l1.4-4.6a2 2 0 0 1 1.9-1.4h8.4a2 2 0 0 1 1.9 1.4l1.4 4.6v3.2h-2.4v-1.9H6.9v1.9H4.5z"/><path d="M6.3 13.8h11.4"/><circle cx="8" cy="16.6" r="0.5" fill="currentColor" stroke="none"/><circle cx="16" cy="16.6" r="0.5" fill="currentColor" stroke="none"/></svg><span data-i18n="tabCar">車</span></button>
           <button type="button" class="jump-chip" data-jump="near-park"><span data-i18n="parkTabJump">パーキング</span></button>
           <button type="button" class="jump-chip" data-jump="emifull-masaki"><span data-i18n="emiAccJump">エミフルMASAKI</span></button>
+          <button type="button" class="jump-chip" data-view-link="timetable"><span>時刻表</span></button>
           <button type="button" class="jump-chip jump-chip-sm" data-jump="naisho-taka"><img class="jump-iyo" src="data:image/webp;base64,UklGRpAQAABXRUJQVlA4WAoAAAAQAAAAgAAAqgAAQUxQSAwDAAABJ6GgkaTme6Wpwr8p0BARCVceli+LDBkSHEdGgJZt201r6SiCRLaNX867/528AsHROZ9VI6L/E0D/kW1Tb6Uanu/9uWZ7U0gAYESKLxz6WwKKu0DjhrOjuy7hMLXmqsKG2m0dpivMiJNDS27/iRzOZVz7IFvjcd61E1FMJ8IDV//G2psTxqDWtBJwuB0tuHcbQ6lDtWvE4eT3XOhwf/owoP7ZhsH5zRKN4Dg7N+PK1MRYAUwjmg4NOAgb+RlIO/IbxEHiFqDeINAXblmg78wiJE6sDER+sYoyfWU1yPSH1SoTDCMLoVdGQaoHoyjVP0arVMh8JrE2Pp/FgmEDuQMXL1jmEgRDpx8sCwfRiaWRzXLood4k21/iOMv2lcUk26bfg0WUbWbRy9az6GSD55CEw3LfBOnf93nxiOEi3A8OXjgE/SyDh35fpPMMRukGBk46DO428tIB2d5jMjQMdd2ZDBX3mhRxwkLJX8O5jDO7Fvh57seZN9R8naNvB/EFPfsKe/ANeiaqnUqDHgNV50KCnrHOFKIioe5wUGOl67MWyHXTwaDGjyqPkoee3ysCSh6qhjMOJQtle3NgAawfBm0AUwrAk4goQN+x0ANAT5SgcC58/wD3gsKBimuhg8KZyrZAq0L2qCtQ0scdELmCVcfTWf+BjDKZTrsYiYisKp/oWqdJqvIFGhQJVceTHraqKxkoGmtyyWniKgz0Wal2LGVFbJUpRTU6S5cvSkS606vg6N7Yyxfodiueu4+cfuRFS45YRrH6zhLXTqiO+DrInImxFyoxshC6Z+SlmvWbGNEiVOREo0gd8fZZmlcwxL5LoyQrNZrHZcYsQqaWHdnYXqLmTXO2PbKNBZIwNrWQjENLRgj7bqcjMedWBpLT7G0EEvXRgiVhR3aLJWldYraQxBOrnWSeOHVC0YPPRmIvXHYSfOSxkOgDg2cm4cNtM8nvwj2RVJzuiKTk87qF1Nyv2knR/SKrCS1XvCPp2u1VO+mb51MvTyrPJzIpbcaDgfSeCx1p3mHDSLobMvQ/tQFWUDggXg0AAPA5AJ0BKoEAqwA+YS6SRqQioaEl05tYgAwJZQhwBKgH4ALRlg+zE1PV45ZI4Vs/07bifnkOj/3wCra/Mn4q/lvDPybfAPcvlPNIsf3LR5ZagX5F/Rf9f+XHEogF/Qf7D/zOOvTAaAf6a9Wb/I/9PmP+pfYM/XLrafuT7Ov7Ms4fz8IwSBhVEXSzrLrllOUFPeNCk/EjeMx0xr7vTU6P1EH4+BaY81VDN6fuvBAW42e+ivNIHnhkDCXwyMK9WBWYtEQzqAWidcJIPRaJ5rZxQvtudvV5vCTGl3zS28zFcy/ZHuq+r67oKkH/X7j/obqd0EBnUpi3/zZqmvtNempn1RhtLALs6n/BjZNHU8gq8PYG63dajYqVVplN4Htf6703p09rIMHBWXt7Us8kAsjDjdzV99rMm1/AA5iM/0YzoAUsldF4h1OcyqcBAU9aGNc9ZzbPutxftx42nhZn0tBScGkOL7XpdzA2VV/rvTT7JOy9nQY4vUC9h3imMWkh1YOeSnI0vfnuQbFst9cyJh+lfPYiM+LjANUUT1lnT1JkheYC5dPxQbPxIaFklr+jfik3A90XKSU9Ua/QUmJhPgGBAueCyFj9JFt2Wn9cRv2UhCIfCurY7HY7HQAA/uTdHcc+Zyf8EOZYKZq1eSrMfFdVfr0JDPdcWH0qAB2vtHUbxNeagshkm7WgfHPvyejCdNUrnmrLfa4GySPm0ah2mJXRMT+0Q4LlaMTtySCOjrot2V+uE9QyoXQDKZFgNPA3g0nqWW6VqgdkWNNdcSZlEljsb9wFpWJW0TamL8XYR8fJadJ/A13IE7OFSMlAIkG57qGdYgqKxi/ypGrP9TG5MbFrFaTjqbEBzQ9GajW1YpCb0uRAQmy0PhzdKqLl3pKx3ij/HyKwYQ3qhcMdTU0XzRpa/Bs373NSCtvGju6nk9wdQqDEC9VhdSbSdV/nRhWj2foOi94Tk/E9AmNV3Dkuq+0JUXVW/B87lczI+XAch6tmkaXc68p8zUhTcfyTrCMIn2hthdtsYMx9PVwp9gxPl8lDD8TuUeQhypy5jf9svaxMqgN0IHLYLkWpmBw3vCt44Uy73EH+PdzeZk+tNJuIJL2YcKTZs7Ceq1FO2qWeQb5d77zAYTArPhn7icqX0ozWvnmav/GeYywujgkasZFOaj/rTNOj55KR7r7NpSMzDCd+w/qJSNISCW57Vo2k3feAqBAzYki5tMM6JHcepTrl79Ox9ybokJOv2sTstO1bpydj4TAobvP71EVhtrKKMiFRddjP1Bbv0kb2JtZSfCSSD50ROFceT/4aRaRh3bIAV9wORgsHxM8RSwuQ9fE8Vzyty97+XFsFgxEpAhwxjhjXY/G+/1alAEszu92O29LDyS4W+21I1hplMx6bWUu7HkOIvvxex7i8GGPuaPnYUpwrrmqebPYo0RA4co/WttBcdvKNW6N0vqcgdFP/rOQrYDlSbpn9kmJU7HmlgXm+dXqd6Vsuer1c2yMQu62bIZDD6QeQ6WTCAGXKf38CGNXBbNuwY8EG+vX45Wn5nPDLuOKfkMlDbjHo9ggwIS82sKItL4AM1vRfaP+CReZghO9xnLo4behm9d5JiDC/KpvLk4t+vAVdrxAU9cl9+nJXA2xJ0hRwmte9Bc+bTT97P523W3+povu55B925DdI111ZCYL+ZZUf9RaEJhwcVxU9s1TDIpULi790bCNv4oGvLV1bHDOaBd6VM+5+NyoHHJcNQobHTvrLtqoJmfl9itIuhkvWHbcJkWPZ3t7SBdyQ3WhkzqUCXdu3v8nOz8YNofXP5feb74QUzzHfLxTIdXKBg0po5gnLqoi4aR6ZZ0cuNtEGrMq7OC9w0eBCbAoAdwUoDiNszwFC4HrW+YOw0RT1Q0oZihGhlUfaGlz66CacOTdn5ZOLQkb32N0FBJlU+x38bak1q+J/ugP9iXUvOGOzi8bPFW/YMh40FoTSSR5tZ1X4a59EaGu1q6t8Wxyf/0u+gPqqKEFdf/KGYNE9+j/+X0G2o3Odce/exbBBs4S/maUUYNErFAEvFPKaOBRGVoQqMh3OvsvSHPms6OTJ80iSxXVNSl8fsNziqpHXqhSbBcMeqKqkPLcv4CDYSvGjCgFBPZvR4MINy5O7cNOUm47HHHYJsxbJfGBJm4ElTSuWYbVX1YJBevstnyWtkyeSD/CPaIbmdtCN52NM7c3+3OnQPySKWEcfcbI069H694/1dCpVGt6UeAGwtX/Buvv/jfbA0CzFMAv63C5F7+JPpMM3n2H8Wof8C3gIs2ntZDh7c169vT0VEaL5jjhW+omOfPDpu+TnItwTNgvRbt9Q8IcJ3erwgaZSeUFcyvRZhhX8iu8Eb6f5wkBsxOedXpeigZOdvxDiv/YAU4eU37LDO6zBaArZXEGuvI0/mhQ8Du6qpJC22knNuroCpGgeq7SWGAtgJVSakZ9V+Q7n6sym30jDu27IPNnopHZagEsF1GQQZHNKfhNMHFaZVlv6+MmKG4drNwGBQzvDciedTe3VndB8J24yGtePN+nmKnsk0gdUbPSeR9jaMVlHmXv8wBHXs/LN2qmkki1bHwiGQfEkWocceXUFz5kopS3si2eyFuwoNMok8/dBCxV5QA/kkHP9Csb/Fwb5kfku7TGkV9e2GiiMrmUCOBP+28yq7iD06+uo+fhFzoal3Y2WCes40hjr8gz9X2F8X10d8FGZjhzC5mSacw3D/8gpCHWxZoGEeFd7pmnGyPdVSXG5TlGyGiQ/M+GJvW/Z2xJzVEYTp8YRFLvTquHlROMc+FxrytmdPy/PUEbQB3OYny4obI7V+BrFDCqLi7Z8lzlvbH/XfEjXRbP2FWzhHqQJ6imSt2iVADxwwBhTc9v+fmtfW/XoMqfCUXmXtVRotqqGRfDxlYzTP5s2jBYsglV58KVZeww6ERUgbTxZavSXsMJaFJrg6RnO2rd9HNetAjG4iP70VPV7c2aggbpneNlfiLVR21EYpxssx2ey1dCrPpaJuQu+qoUB1fKVhF9O2npeA1pMysoMKWnT4ZJ+gk3lht+q7EpmrjCZnvmunsm4nX3rrVNM0/J+jdcprnM2ufX9o7KJDRA3EK70+yeLTKw1kdCPDnsowH0V7KFjRKFsfRCFtRtS3fsCL1TNSS4b04bB+pHq+yAqi+hlvCsH1koG/NtR9jvTn42k+9aY4kk2X9i31FikJOLsCHsSHmumMGTuGEoKuKe/uN7wguL5tEXHQeW5lruY30yXjCshE9dJ/JE5sHFgbhPs2+X1181Of9HSdk5UXz+hUd45A81bfDlQDIfK0o1uXwFCF+Tn19trEvet3E8pqDQYWb0RuFukrKKNZFmpMpGFQNiil90cf1/30ja3mo7Rk69uaJT9hl3mpDy/Oypz8E34g6k4wqdfXqezjLy+PqzA/3bxnIekiql4tgY4XEvuMbmCzjdCKJdQ9+8R9mni2LzoPmSESg0sds/Lx2dKWlr5VHu9yPTj+++96bUf+nKGZDi5Gel9MbnwjrtNF8KwEoYZhs+v23PwFWlez4SJx+GJsu8+maSZY1Xbz/qQS0+j/9Ha6aTRDkvG5uh11VV570jRQwYdAZdRu9Yuf8KfL8b63M/r3m2kpQlu3L56Bsce5tgIx/ygkBMQ1PdudlY+c7kls3KcPm0vuTWHtH+dA3/7213gN//vTyPuPu/n/+9fmj/q5+Z3AdM18L5MxyZGabeLcveQkYcCnXaoAGF69Lq+aKSds+C9venBYDS+35M93Hr8kbIlF2f9nrlY6oxaUL5pB6yQ5U0VddczfMUGokGT72vcn5i8TyxLv823/HT64OAKsKVJoOyR4A9UAUfFl1WXonJ/k/oX67Pzjw5ldCOIekRWOQJd77EAR/pDL+3c4CX9qKoHftB5/L0Rqwj4SCqgROci3m8COA36q8qZ+RimEmfsd0JPTu9OmbLqOrPFkA7hcUCcudY/lii0lMk9vufpTnW6Y5Zp4nLXLksYuG+j9LIZJPrEjeA6bjSNwBooW8QqI3tUG1Pqnl6uUkS5DIRaQ9mqvwb7/Z/btDLcwE7k/o+xJzTu2vpeLcXQiqw10yn3ueUEYvz0tDdYSR0kYejQHf9qliMhSSU6CxOAykyBIL4cLgatMjBaeIXs/0M8alHmaU2XHjh5b2LuIoKtmo01lZCyRnb4eZfjY7BLAVUnrRjDQBQOWnJhCbfO7gpSu8zSu2c5x2q0/EuUqwVgsYCiSbbim01aC7Y1bFtdcIx7P8LVm66bvqeakv8UqQ8jiBo55mAWo47cqcHo0+lc4PWXMTW2B9oTHSh6Eb4zdQFzlsHTz+AHntCkdPzsdVUzNwNhEhG5XnDcNp0GrjN9EW/juTkc0WBgugYLo/9EF0FrE7GvRL2uT1JS3tSJzOXqmqF4mCApOboCV78aPCP3cjl+a8Xht27fCIjkmUowGQEkDggdFJD6PKATIwrzOCbqGmBWTaI36E5d93oG6c21veuEgL5ysdqzAHvnLri+3xiOwYYecVbTO2bywNS7YCTOfEl7zKbW/S6ggZYXp0TAaCiG8ldL8AAAAAAA" alt="" aria-hidden="true" /><span data-i18n="naishoJump">いよまつのナイショ話</span></button>
         </div>
 
@@ -1714,6 +1736,98 @@ padding: 6px 2px; min-height: 32px;
           <p class="wx-fallback" id="wxFallback" hidden><span data-i18n="wxFallbackText">予報を取得できませんでした。<br />最新の天気はこちらでご確認ください：</span><br /><a href="https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=380010&amp;lang=jp" target="_blank" rel="noopener" data-i18n="wxJma">気象庁（愛媛県中予）</a> ／ <a href="https://tenki.jp/lite/forecast/8/41/7310/38201/10days.html" target="_blank" rel="noopener" data-i18n="wxTenki">tenki.jp（松山市）</a></p>
           <p class="wx-asof" id="wxAsOf">12月10日時点の予報です</p>
           <p class="wx-src" data-i18n="wxSrc">出典：Open-Meteo</p>
+        </div>
+<p class="back-to-toc"><a href="#toc" data-back-home data-i18n="backToToc">↑ 目次へもどる</a></p>
+      </section>
+
+      <!-- 時刻表 -->
+      <div class="view-block view-head" data-view="timetable" hidden><button type="button" class="back-btn" data-back-home data-i18n="viewBack">← もどる</button></div>
+<section id="timetable" class="view-block" data-view="timetable" hidden>
+        <div class="sec-head"><span class="num n2">時</span><h2>時刻表（12月19日・20日／土日祝ダイヤ）</h2></div>
+
+        <div class="note-box">
+          <p>時刻・運賃は2026年12月10日時点の公式時刻表にもとづくものです。<br />ダイヤ改正や臨時ダイヤの場合がありますので、必ずご自身で伊予鉄公式の時刻表等をご確認ください。</p>
+          <p>各表の<strong>最終便はバーガンディ色</strong>で表示し、「最終」と明記しています。</p>
+        </div>
+        <p class="official-links"><a href="https://www.iyotetsu.co.jp/railbus/iyotetsu/" target="_blank" rel="noopener">伊予鉄 運賃・時刻・乗継検索 ↗</a></p>
+
+        <div class="card">
+          <h3>郡中線（松山市駅⇔古泉／エミフルMASAKI方面）</h3>
+          <p class="tt-fare">所要14分。<br />大人運賃はキャッシュレス380円／現金400円です。<br />古泉駅からエミフルMASAKIまでは徒歩約4〜6分です。</p>
+          <p class="tt-dir">松山市駅 → 古泉（9:00〜17:00・20分間隔）</p>
+          <ul class="tt-times">
+            <li>9:00 → 9:14</li><li>9:20 → 9:34</li><li>9:40 → 9:54</li><li>10:00 → 10:14</li><li>10:20 → 10:34</li><li>10:40 → 10:54</li><li>11:00 → 11:14</li><li>11:20 → 11:34</li><li>11:40 → 11:54</li><li>12:00 → 12:14</li><li>12:20 → 12:34</li><li>12:40 → 12:54</li><li>13:00 → 13:14</li><li>13:20 → 13:34</li><li>13:40 → 13:54</li><li>14:00 → 14:14</li><li>14:20 → 14:34</li><li>14:40 → 14:54</li><li>15:00 → 15:14</li><li>15:20 → 15:34</li><li>15:40 → 15:54</li><li>16:00 → 16:14</li><li>16:20 → 16:34</li><li>16:40 → 16:54</li><li>17:00 → 17:14</li>
+          </ul>
+          <p class="tt-dir">古泉 → 松山市駅（夕方〜最終）</p>
+          <ul class="tt-times">
+            <li>19:19 → 19:33</li><li>19:39 → 19:53</li><li>19:59 → 20:13</li><li>20:24 → 20:38</li><li>20:39 → 20:53</li><li>21:09 → 21:23</li><li>21:39 → 21:53</li><li>22:09 → 22:23</li><li class="last">22:39 → 22:53（最終）</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>市内電車（松山市駅⇔南堀端／会場最寄り）</h3>
+          <p class="tt-fare">大人運賃はキャッシュレス230円／現金250円です。<br />日中は約3〜5分間隔で運行しています。<br />南堀端から会場までは北へ徒歩約3分です。<br />環状線には遠回りする便もあるため、乗車前に行き先表示をご確認ください。</p>
+          <p class="tt-dir">松山市駅 → 南堀端</p>
+          <p class="tt-note-sm">所要2分です。<br />夕方以降も数分間隔で多数運行しています。</p>
+          <ul class="tt-times">
+            <li class="last">22:27 → 22:29（最終）</li>
+          </ul>
+          <p class="tt-dir">南堀端 → 松山市駅（直行便）</p>
+          <ul class="tt-times">
+            <li>22:07 → 22:10</li><li>22:13 → 22:16</li><li class="last">22:19 → 22:23（最終）</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>高浜線（松山市駅⇔衣山／シネマサンシャイン衣山方面）</h3>
+          <p class="tt-fare">大人運賃はキャッシュレス280円／現金300円です。<br />衣山駅からシネマサンシャイン衣山までは徒歩約3分です。</p>
+          <p class="tt-dir">松山市駅 → 衣山（午前・15分間隔）</p>
+          <ul class="tt-times">
+            <li>9:00 → 9:07</li><li>9:15 → 9:22</li><li>9:30 → 9:37</li><li>9:45 → 9:52</li><li>10:00 → 10:07</li>
+          </ul>
+          <p class="tt-dir">衣山 → 松山市駅（夜〜最終）</p>
+          <ul class="tt-times">
+            <li>20:11 → 20:19</li><li>20:26 → 20:34</li><li>20:41 → 20:49</li><li>20:56 → 21:04</li><li>21:18 → 21:26</li><li>21:48 → 21:56</li><li>22:13 → 22:21</li><li class="last">22:43 → 22:51（最終）</li>
+          </ul>
+          <p class="tt-note-sm">21時台は間隔が開きますので、ご注意ください。</p>
+        </div>
+
+        <div class="card">
+          <h3>バス（松山市駅⇔伊予松前）</h3>
+          <p class="tt-fare">八幡浜・三崎特急線です。<br />所要19分。<br />大人運賃はキャッシュレス650円／現金670円です。</p>
+          <p class="tt-dir">松山市駅 → 伊予松前</p>
+          <ul class="tt-times">
+            <li>11:50 → 12:09（1日1本のみ）</li>
+          </ul>
+          <p class="tt-dir">伊予松前 → 松山市駅</p>
+          <ul class="tt-times">
+            <li class="last">9:27 → 9:46（1日1本のみ・最終）</li>
+          </ul>
+          <div class="cashless-alert">
+            <p><strong>夕方以降に帰る場合、バスは使えません。<br />郡中線の電車をご利用ください。</strong></p>
+          </div>
+          <p class="tt-dir">郡中線 松前 → 松山市駅（夕方以降）</p>
+          <ul class="tt-times">
+            <li>17:05 → 17:22</li><li>17:25 → 17:42</li><li>17:45 → 18:02</li><li>18:05 → 18:22</li><li>18:25 → 18:42</li><li>18:45 → 19:02</li><li>19:05 → 19:22</li><li>19:25 → 19:42</li><li>19:45 → 20:02</li><li>20:05 → 20:22</li><li>20:25 → 20:42</li><li>20:45 → 21:02</li><li>21:05 → 21:22</li><li>21:25 → 21:42</li><li>21:45 → 22:02</li><li>22:05 → 22:22</li><li>22:25 → 22:42</li><li class="last">22:45 → 23:02（最終）</li>
+          </ul>
+          <p class="tt-note-sm">松山市駅⇔松前は郡中線で所要17分です。<br />大人運賃はキャッシュレス440円／現金460円です。</p>
+        </div>
+
+        <div class="sec-head"><span class="num n4">!</span><h2>終演後のハイタッチ会への行き方</h2></div>
+        <div class="note-box">
+          <p>公演は18:00開演です。<br />終演時刻は未確定のため、目安として20:30〜21:00としています。<br />ライブビューイングの終了時刻は終演と同時です。<br />ハイタッチ会は終演の約45分後（目安21:15〜21:45）に始まります。</p>
+        </div>
+        <div class="tt-versus">
+          <div class="tt-box tt-box-tight">
+            <h3>エミフルMASAKIから（ライブビューイング）</h3>
+            <p>タクシー予約・自家用車で間に合うかもしれないが、かなり厳しい状況です。<br />電車でも接続がうまくいけば間に合う可能性はありますが、夜の郡中線は約30分間隔のため、1本逃すとハイタッチ会の開始に遅れる可能性が高くなります。<br />バスでの帰路はありません。<br />どれを選ぶかはご本人次第です。<br />必ず事前に時刻表等をご確認ください。</p>
+            <p class="tt-basis">電車の場合：古泉駅まで徒歩約5分＋郡中線14分＋乗り換え約5分＋市内電車2分＋徒歩約3分で、待ち時間を除き約29分です。<br />車の場合：平常時約14〜28分（目安）ですが、エミフルの駐車場からの出庫や会場周辺の混雑・駐車場の空き状況に左右されます。</p>
+          </div>
+          <div class="tt-box tt-box-easy">
+            <h3>シネマサンシャイン衣山から（ライブビューイング）</h3>
+            <p>衣山からは、電車でも余裕をもって間に合う見込みです。</p>
+            <p class="tt-basis">衣山駅まで徒歩約3分＋高浜線8分＋乗り換え約5分＋市内電車2分＋徒歩約3分で、待ち時間を除き約21分です。</p>
+          </div>
         </div>
 <p class="back-to-toc"><a href="#toc" data-back-home data-i18n="backToToc">↑ 目次へもどる</a></p>
       </section>
@@ -2903,6 +3017,7 @@ padding: 6px 2px; min-height: 32px;
         updates8: "[Correction and apology: parking information]<br />The facility we listed as the 'Tokyo Dai-ichi Hotel Matsuyama Multi-Story Parking' is no longer in operation.<br />We sincerely apologize for posting incorrect information.<br />That section has now been replaced with the correct parking information.",
         updates9: "Cinema Sunshine Emifull MASAKI has been added as a Live Viewing cinema",
         updates10: "Picking up the LUNÉ Membership bonus requires an advance reservation.<br />Reservations open on Dec 16 at 17:00.<br />An overview and the official link have been added to the top page.",
+        updates11: "Added a Timetable page.<br />It lists Gunchu Line, city tram, Takahama Line, bus and airport limousine bus times, plus guidance on getting to the post-show high-touch event.<br />The timetable page is available in Japanese only.",
         nearParkTitle: "Nearby parking (paid)",
         parkJump: "Parking information",
         naishoJump: "Iyomatsu's Secret Tip",
@@ -3419,6 +3534,7 @@ updates7: "응원법 확인 링크를 추가했습니다",
 updates8: "【주차장 정보 정정 및 사과】<br />「도쿄 다이이치 호텔 마쓰야마 입체 주차장」으로 안내해 드렸던 시설은 현재 영업하지 않는 시설이었습니다.<br />잘못된 정보를 게재하게 되어 죄송합니다.<br />해당 부분은 현재 올바른 주차장 정보로 교체되었습니다.",
 updates9: "라이브 뷰잉 상영 극장에 시네마 선샤인 에미풀 MASAKI가 추가되었습니다",
 updates10: "LUNÉ Membership 특전 수령에는 사전 예약이 필요합니다.<br />예약은 12월 16일 17:00부터 시작합니다.<br />톱 페이지에 개요와 공식 링크를 추가했습니다.",
+updates11: "시간표 페이지를 추가했습니다.<br />군추선・시내 전차・다카하마선・버스・공항 리무진 버스의 시각과, 공연 종료 후 하이터치회로 가는 방법의 기준을 게재했습니다.<br />시간표 페이지는 일본어로만 제공됩니다.",
 nearParkTitle: "주변 주차장 (유료)",
 parkJump: "주차장 안내 보기",
 naishoJump: "이요마쓰의 비밀 이야기",
@@ -3935,6 +4051,7 @@ updates7: "新增了應援方法的確認連結",
 updates8: "【停車場資訊更正與致歉】<br />我們先前以「東京第一飯店松山立體停車場」之名介紹的設施，目前已停止營業。<br />對於刊登錯誤資訊，我們深感抱歉。<br />該處目前已更換為正確的停車場資訊。",
 updates9: "Live Viewing 放映影城新增了 Cinema Sunshine Emifull MASAKI",
 updates10: "領取 LUNÉ Membership 特典需要事先預約。<br />預約自12月16日17:00開始。<br />已在首頁新增概要與官方連結。",
+updates11: "新增了時刻表頁面。<br />刊登了郡中線・市內電車・高濱線・巴士・機場接送巴士的時刻，以及演出結束後前往擊掌會的參考資訊。<br />時刻表頁面僅提供日文版。",
 nearParkTitle: "周邊停車場（收費）",
 parkJump: "停車場資訊",
 naishoJump: "いよまつ的小秘密",
@@ -4170,6 +4287,7 @@ updates7: "新增了应援方法的确认链接",
 updates8: "【停车场信息更正与致歉】<br />我们先前以「东京第一酒店松山立体停车场」之名介绍的设施，目前已停止营业。<br />对于刊登错误信息，我们深感抱歉。<br />该处目前已更换为正确的停车场信息。",
 updates9: "Live Viewing 放映影院新增了 Cinema Sunshine Emifull MASAKI",
 updates10: "领取 LUNÉ Membership 特典需要提前预约。<br />预约自12月16日17:00开始。<br />已在首页新增概要与官方链接。",
+updates11: "新增了时刻表页面。<br />刊登了郡中线・市内电车・高滨线・巴士・机场大巴的时刻，以及演出结束后前往击掌会的参考信息。<br />时刻表页面仅提供日文版。",
 nearParkTitle: "周边停车场（收费）",
 parkJump: "停车场信息",
 naishoJump: "伊予松的小秘密",
@@ -4835,7 +4953,7 @@ document.body.removeChild(ta);
     window.addEventListener('resize', updateBack);
   }
   var h = (location.hash || '').replace('#', '');
-  var known = { access: 1, useful: 1, vision: 1, around: 1, essentials: 1, food: 1, howto: 1, terms: 1 };
+  var known = { access: 1, useful: 1, vision: 1, around: 1, essentials: 1, food: 1, howto: 1, terms: 1, timetable: 1 };
   if (known[h]) showView(h); else showView('home');
 })();
 </script>
