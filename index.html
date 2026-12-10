@@ -1383,7 +1383,9 @@ padding: 6px 2px; min-height: 32px;
 .tt-note-sm { font-size: 0.9rem; color: var(--ink-soft); margin: 6px 0 2px; line-height: 1.85; }
 .tt-versus { display: grid; gap: 14px; }
 .tt-box { border-radius: var(--radius); padding: 16px 18px; border: 1.5px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
-.tt-box h3 { margin: 0 0 8px; font-size: 1.08rem; }
+.tt-box h3 { margin: 0 0 8px; font-size: clamp(0.72rem, 3.3vw, 0.95rem); }
+html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
+#timetable .cashless-alert p { font-size: clamp(0.78rem, 3.6vw, 0.9rem); }
 .tt-box p { margin: 4px 0; font-size: 0.94rem; line-height: 1.85; }
 .tt-box-tight { border-color: var(--burgundy); background: var(--pink-soft); }
 .tt-box-easy { border-color: var(--blue); background: var(--sky-bg); }
@@ -1490,10 +1492,10 @@ padding: 6px 2px; min-height: 32px;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-10T11:40">2026.12.10 11:40</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-10T11:59">2026.12.10 11:59</time></p></div>
 <div class="updates-scroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
-<li><time class="updates-date" datetime="2026-12-10">2026.12.10</time><span data-i18n="updates11">時刻表ページを追加しました。<br />郡中線・市内電車・高浜線・バスの時刻と、終演後のハイタッチ会への行き方の目安を掲載しています。</span></li>
+<li><time class="updates-date" datetime="2026-12-10">2026.12.10</time><span data-i18n="updates11">「会場へのアクセス」ページから開ける時刻表ページを追加しました。<br />郡中線・市内電車・高浜線・バスの時刻と、終演後のハイタッチ会への行き方の目安を掲載しています。</span></li>
 <li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates10">LUNÉ Membership特典の受け取りには事前予約が必要です。<br />予約は12月16日17:00から始まります。<br />トップページに概要と公式リンクを追加しました。</span></li>
 <li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates9">ライブビューイングの上映劇場に、シネマサンシャインエミフルMASAKIが追加されました</span></li>
 <li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates8">【駐車場情報の訂正とお詫び】<br />「東京第一ホテル松山立体駐車場」としてご案内していた施設は、現在営業していない施設でした。<br />誤った情報を掲載してしまい、申し訳ございません。<br />該当箇所は、現在、正しい駐車場情報に差し替え済みです。</span></li>
@@ -1820,7 +1822,7 @@ padding: 6px 2px; min-height: 32px;
         <div class="tt-versus">
           <div class="tt-box tt-box-tight">
             <h3 data-i18n="ttHi1Title">エミフルMASAKIから（ライブビューイング）</h3>
-            <p data-i18n="ttHi1Body">タクシー予約・自家用車で間に合うかもしれないが、かなり厳しい状況です。<br />電車でも接続がうまくいけば間に合う可能性はありますが、夜の郡中線は約30分間隔のため、1本逃すとハイタッチ会の開始に遅れる可能性が高くなります。<br />バスでの帰路はありません。<br />どれを選ぶかはご本人次第です。<br />必ず事前に時刻表等をご確認ください。</p>
+            <p data-i18n="ttHi1Body">⚠️タクシー予約・自家用車で間に合うかもしれないが、かなり厳しい状況です。<br />電車でも接続がうまくいけば間に合う可能性はありますが、夜の郡中線は約30分間隔のため、1本逃すとハイタッチ会の開始に遅れる可能性が高くなります。<br />バスでの帰路はありません。<br />どれを選ぶかはご本人次第です。<br />必ず事前に公式の時刻表でご確認ください。</p>
             <p class="tt-basis" data-i18n="ttHi1Basis">電車の場合：古泉駅まで徒歩約5分＋郡中線14分＋乗り換え約5分＋市内電車2分＋徒歩約3分で、待ち時間を除き約29分です。<br />車の場合：平常時約14〜28分（目安）ですが、エミフルの駐車場からの出庫や会場周辺の混雑・駐車場の空き状況に左右されます。</p>
           </div>
           <div class="tt-box tt-box-easy">
@@ -3017,7 +3019,7 @@ padding: 6px 2px; min-height: 32px;
         updates8: "[Correction and apology: parking information]<br />The facility we listed as the 'Tokyo Dai-ichi Hotel Matsuyama Multi-Story Parking' is no longer in operation.<br />We sincerely apologize for posting incorrect information.<br />That section has now been replaced with the correct parking information.",
         updates9: "Cinema Sunshine Emifull MASAKI has been added as a Live Viewing cinema",
         updates10: "Picking up the LUNÉ Membership bonus requires an advance reservation.<br />Reservations open on Dec 16 at 17:00.<br />An overview and the official link have been added to the top page.",
-        updates11: "Added a Timetable page.<br />It lists Gunchu Line, city tram, Takahama Line and bus times, plus guidance on getting to the post-show high-touch event.",
+        updates11: "Added a Timetable page, which you can open from the \"Getting to the venue\" page.<br />It lists Gunchu Line, city tram, Takahama Line and bus times, plus guidance on getting to the post-show high-touch event.",
         ttChip: "Timetable",
         ttTitle: "Timetable (Dec 19 &amp; 20 / Weekend &amp; Holiday Schedule)",
         ttNote1: "Times and fares are based on the official timetables as of December 10, 2026.<br />Schedules may change due to timetable revisions or special schedules, so please be sure to check the official Iyotetsu timetable yourself.",
@@ -3054,7 +3056,7 @@ padding: 6px 2px; min-height: 32px;
         ttHiTitle: "Getting to the Post-Show Hi-Touch Event",
         ttHiNote: "The concert starts at 18:00.<br />The ending time is not fixed; as a guide, it is expected to end between 20:30 and 21:00.<br />The live viewing ends at the same time as the concert.<br />The hi-touch event starts about 45 minutes after the concert ends (around 21:15–21:45).",
         ttHi1Title: "From Emifull MASAKI (live viewing)",
-        ttHi1Body: "You might make it by reserved taxi or by car, but it will be very tight.<br />By train, you may make it if connections go well, but Gunchu Line trains run only about every 30 minutes at night, so missing one train makes it very likely you will be late for the start.<br />There is no bus for the return trip.<br />The choice is up to you.<br />Please check the timetables in advance.",
+        ttHi1Body: "⚠️You might make it by reserved taxi or by car, but it will be very tight.<br />By train, you may make it if connections go well, but Gunchu Line trains run only about every 30 minutes at night, so missing one train makes it very likely you will be late for the start.<br />There is no bus for the return trip.<br />The choice is up to you.<br />Please be sure to check the official timetables in advance.",
         ttHi1Basis: "By train: about a 5-minute walk to Koizumi Station + 14 min on the Gunchu Line + about 5 min to transfer + 2 min on the city tram + about a 3-minute walk — about 29 minutes, excluding waiting time.<br />By car: about 14–28 minutes under normal conditions, but this depends on congestion leaving the Emifull parking lot, traffic near the venue, and parking availability.",
         ttHi2Title: "From Cinema Sunshine Kinuyama (live viewing)",
         ttHi2Body: "From Kinuyama, you should be able to make it comfortably by train.",
@@ -3575,7 +3577,7 @@ updates7: "응원법 확인 링크를 추가했습니다",
 updates8: "【주차장 정보 정정 및 사과】<br />「도쿄 다이이치 호텔 마쓰야마 입체 주차장」으로 안내해 드렸던 시설은 현재 영업하지 않는 시설이었습니다.<br />잘못된 정보를 게재하게 되어 죄송합니다.<br />해당 부분은 현재 올바른 주차장 정보로 교체되었습니다.",
 updates9: "라이브 뷰잉 상영 극장에 시네마 선샤인 에미풀 MASAKI가 추가되었습니다",
 updates10: "LUNÉ Membership 특전 수령에는 사전 예약이 필요합니다.<br />예약은 12월 16일 17:00부터 시작합니다.<br />톱 페이지에 개요와 공식 링크를 추가했습니다.",
-updates11: "시간표 페이지를 추가했습니다.<br />군추선・시내 전차・다카하마선・버스의 시각과, 공연 종료 후 하이터치회로 가는 방법의 기준을 게재했습니다.",
+updates11: "「공연장 가는 방법」 페이지에서 열 수 있는 시간표 페이지를 추가했습니다.<br />군추선・시내 전차・다카하마선・버스의 시각과, 공연 종료 후 하이터치회로 가는 방법의 기준을 게재했습니다.",
 ttChip: "시간표",
 ttTitle: "시간표 (12월 19일·20일 / 토·일·공휴일 다이어)",
 ttNote1: "시각과 운임은 2026년 12월 10일 시점의 공식 시간표 기준입니다.<br />다이어 개정이나 임시 다이어가 있을 수 있으니, 반드시 직접 이요테쓰 공식 시간표 등을 확인해 주세요.",
@@ -3612,7 +3614,7 @@ tt4Note: "마쓰야마시역 → 마쓰마에 17분.<br />어른: 캐시리스 4
 ttHiTitle: "종연 후 하이터치회 가는 법",
 ttHiNote: "공연은 18:00 시작입니다.<br />종연 시각은 확정되지 않아, 대략 20:30~21:00를 기준으로 안내합니다.<br />라이브 뷰잉의 종료 시각은 공연 종연과 같습니다.<br />하이터치회는 종연 약 45분 후 (대략 21:15~21:45) 시작합니다.",
 ttHi1Title: "에미풀 MASAKI에서 (라이브 뷰잉)",
-ttHi1Body: "예약 택시나 자가용이라면 도착할 수 있을지도 모르지만, 상당히 빠듯한 상황입니다.<br />전철로는 환승이 잘 맞으면 도착할 가능성이 있지만, 밤의 군추선은 약 30분 간격이라 한 대를 놓치면 시작 시간에 늦을 가능성이 높습니다.<br />돌아가는 버스는 없습니다.<br />선택은 본인의 판단에 달려 있습니다.<br />반드시 사전에 시간표 등을 확인해 주세요.",
+ttHi1Body: "⚠️예약 택시나 자가용이라면 도착할 수 있을지도 모르지만, 상당히 빠듯한 상황입니다.<br />전철로는 환승이 잘 맞으면 도착할 가능성이 있지만, 밤의 군추선은 약 30분 간격이라 한 대를 놓치면 시작 시간에 늦을 가능성이 높습니다.<br />돌아가는 버스는 없습니다.<br />선택은 본인의 판단에 달려 있습니다.<br />반드시 사전에 공식 시간표로 확인해 주세요.",
 ttHi1Basis: "전철: 고이즈미역까지 도보 약 5분 + 군추선 14분 + 환승 약 5분 + 시내전차 2분 + 도보 약 3분으로, 대기 시간을 제외하고 약 29분.<br />자동차: 평소 약 14~28분 (기준)이지만, 에미풀 주차장 출차 혼잡과 공연장 주변 혼잡·주차 상황에 좌우됩니다.",
 ttHi2Title: "시네마 선샤인 기누야마에서 (라이브 뷰잉)",
 ttHi2Body: "기누야마에서는 전철로도 여유 있게 도착할 수 있을 전망입니다.",
@@ -4133,7 +4135,7 @@ updates7: "新增了應援方法的確認連結",
 updates8: "【停車場資訊更正與致歉】<br />我們先前以「東京第一飯店松山立體停車場」之名介紹的設施，目前已停止營業。<br />對於刊登錯誤資訊，我們深感抱歉。<br />該處目前已更換為正確的停車場資訊。",
 updates9: "Live Viewing 放映影城新增了 Cinema Sunshine Emifull MASAKI",
 updates10: "領取 LUNÉ Membership 特典需要事先預約。<br />預約自12月16日17:00開始。<br />已在首頁新增概要與官方連結。",
-updates11: "新增了時刻表頁面。<br />刊登了郡中線・市內電車・高濱線・巴士的時刻，以及演出結束後前往擊掌會的參考資訊。",
+updates11: "新增了可從「前往會場」頁面開啟的時刻表頁面。<br />刊登了郡中線・市內電車・高濱線・巴士的時刻，以及演出結束後前往擊掌會的參考資訊。",
 ttChip: "時刻表",
 ttTitle: "時刻表（12月19日・20日／週六日及國定假日班表）",
 ttNote1: "時刻與票價依據2026年12月10日時點的官方時刻表。<br />班表可能因改點或臨時班表而變更，請務必自行確認伊予鐵官方時刻表等資訊。",
@@ -4170,7 +4172,7 @@ tt4Note: "松山市站→松前 17分鐘。<br />大人：無現金支付440日�
 ttHiTitle: "演出結束後的前往擊掌會方式",
 ttHiNote: "演出於18:00開始。<br />結束時間尚未確定，約為20:30〜21:00。<br />直播（LIVE VIEWING）的結束時間與演出結束同時。<br />擊掌會於演出結束約45分鐘後（約21:15〜21:45）開始。",
 ttHi1Title: "從Emifull MASAKI（直播）",
-ttHi1Body: "預約計程車或自駕或許趕得上，但情況相當緊迫。<br />搭電車若轉乘順利也有可能趕上，但夜間的郡中線約30分鐘一班，錯過一班就很可能趕不上擊掌會的開始。<br />沒有回程巴士。<br />如何選擇由本人決定。<br />請務必事先確認時刻表等資訊。",
+ttHi1Body: "⚠️預約計程車或自駕或許趕得上，但情況相當緊迫。<br />搭電車若轉乘順利也有可能趕上，但夜間的郡中線約30分鐘一班，錯過一班就很可能趕不上擊掌會的開始。<br />沒有回程巴士。<br />如何選擇由本人決定。<br />請務必事先以官方時刻表確認。",
 ttHi1Basis: "電車：步行約5分鐘至古泉站＋郡中線14分鐘＋轉乘約5分鐘＋市內電車2分鐘＋步行約3分鐘，不含等候時間約29分鐘。<br />開車：平常約14〜28分鐘（參考），但會受Emifull停車場出場壅塞、會場周邊壅塞及停車位狀況影響。",
 ttHi2Title: "從Cinema Sunshine衣山（直播）",
 ttHi2Body: "從衣山出發，搭電車也能從容趕上。",
@@ -4410,7 +4412,7 @@ updates7: "新增了应援方法的确认链接",
 updates8: "【停车场信息更正与致歉】<br />我们先前以「东京第一酒店松山立体停车场」之名介绍的设施，目前已停止营业。<br />对于刊登错误信息，我们深感抱歉。<br />该处目前已更换为正确的停车场信息。",
 updates9: "Live Viewing 放映影院新增了 Cinema Sunshine Emifull MASAKI",
 updates10: "领取 LUNÉ Membership 特典需要提前预约。<br />预约自12月16日17:00开始。<br />已在首页新增概要与官方链接。",
-updates11: "新增了时刻表页面。<br />刊登了郡中线・市内电车・高滨线・巴士的时刻，以及演出结束后前往击掌会的参考信息。",
+updates11: "新增了可从「前往会场」页面打开的时刻表页面。<br />刊登了郡中线・市内电车・高滨线・巴士的时刻，以及演出结束后前往击掌会的参考信息。",
 ttChip: "时刻表",
 ttTitle: "时刻表（12月19日・20日／周六日及节假日班次）",
 ttNote1: "时刻和票价依据2026年12月10日的官方时刻表。<br />班次可能因调图或临时班次变更，请务必自行确认伊予铁官方时刻表等信息。",
@@ -4447,7 +4449,7 @@ tt4Note: "松山市站→松前 17分钟。<br />成人：非现金支付440日�
 ttHiTitle: "演出结束后的前往击掌会方式",
 ttHiNote: "演出于18:00开始。<br />结束时间尚未确定，约为20:30〜21:00。<br />直播（LIVE VIEWING）的结束时间与演出结束同时。<br />击掌会于演出结束约45分钟后（约21:15〜21:45）开始。",
 ttHi1Title: "从Emifull MASAKI（直播）",
-ttHi1Body: "预约出租车或自驾或许赶得上，但情况相当紧迫。<br />乘电车若换乘顺利也有可能赶上，但夜间郡中线约30分钟一班，错过一班就很可能赶不上击掌会的开始。<br />没有返程巴士。<br />如何选择由本人决定。<br />请务必事先确认时刻表等信息。",
+ttHi1Body: "⚠️预约出租车或自驾或许赶得上，但情况相当紧迫。<br />乘电车若换乘顺利也有可能赶上，但夜间郡中线约30分钟一班，错过一班就很可能赶不上击掌会的开始。<br />没有返程巴士。<br />如何选择由本人决定。<br />请务必事先以官方时刻表确认。",
 ttHi1Basis: "电车：步行约5分钟至古泉站＋郡中线14分钟＋换乘约5分钟＋市内电车2分钟＋步行约3分钟，不含等候时间约29分钟。<br />开车：平时约14〜28分钟（参考），但会受Emifull停车场出场拥堵、会场周边拥堵及停车位状况影响。",
 ttHi2Title: "从Cinema Sunshine衣山（直播）",
 ttHi2Body: "从衣山出发，乘电车也能从容赶上。",
