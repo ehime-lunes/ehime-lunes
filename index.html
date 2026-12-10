@@ -763,7 +763,6 @@ padding: 14px 16px;
 
 .updates-card h3 { color: var(--burgundy); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
 @media (prefers-color-scheme: dark) { .updates-card h3 { color: var(--pink); } }
-.updates-card h3::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px var(--gold-soft); }
 .updates-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 10px; }
 .updates-head h3 { margin: 0; }
 .updates-last { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--ink-soft); white-space: nowrap; letter-spacing: 0.02em; }
@@ -1216,8 +1215,7 @@ html[lang="ja"] .nav-apps-bubble { font-size: clamp(0.8rem, 3.7vw, 0.98rem); }
 /* H-10 タグ風見出し（入れておくと便利なアプリ） */
 .sec-head.sec-head-tag { padding-bottom: 4px; }
 .sec-head.sec-head-tag::after, .sec-head.sec-head-tag::before { display: none; }
-.h10-tag { position: relative; display: inline-block; background: var(--orange); padding: 9px 20px 9px 30px; border-radius: 6px 12px 12px 6px; transform: rotate(-1.5deg); box-shadow: 0 3px 6px rgba(240, 140, 30, 0.35); }
-.h10-tag::before { content: ""; position: absolute; left: 11px; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); transform: translateY(-50%); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12); }
+.h10-tag { position: relative; display: inline-block; background: var(--orange); padding: 9px 20px; border-radius: 6px 12px 12px 6px; transform: rotate(-1.5deg); box-shadow: 0 3px 6px rgba(240, 140, 30, 0.35); }
 .h10-tag h2 { color: #fff; font-size: 1.12rem; font-family: "Zen Kaku Gothic New", "Noto Sans KR", "Noto Sans TC", sans-serif; font-weight: 900; }
 /* H-07 左縦ライン＋大きな番号（会場周辺の実用情報ページ） */
 .sec-head.h07 { padding-bottom: 4px; }
@@ -1244,20 +1242,6 @@ html[lang="ja"] .nav-apps-bubble { font-size: clamp(0.8rem, 3.7vw, 0.98rem); }
 .fanchant-card .fc-sub { margin: 20px 0 8px; font-size: 1.02rem; font-weight: 800; color: var(--navy); }
 @media (prefers-color-scheme: dark) { .fanchant-card .fc-sub { color: var(--blue); } }
 
-/* ===== H-18 チップ付き小見出し（見本帳H-18を適用） =====
-   チップは「小見出し」レベル（カード見出し・節の小見出し・ブロックのタイトル）にだけ添える。
-   それより下の細かいラベル（リストの項目名・表のラベル・行頭の太字リード等）には付けず、通常の太字テキスト表示にする */
-.fanchant-card .fc-sub::before, .terms-sub::before, .lv-card .lv-access-title::before,
-.card h3::before,
-.park-map-title .pmt::before {
-  content: ""; display: inline-block; vertical-align: middle;
-  width: 26px; height: 16px; margin-right: 9px; border-radius: 999px;
-  border: 1.5px solid var(--blue);
-  background: radial-gradient(circle at 50% 50%, var(--orange) 0 3px, var(--sky-bg) 3px);
-}
-/* 天気の見出し（トップ「松山の天気」・週間天気）にはH-18チップを付けない。
-   .duo-title は上のセレクタから外し済み。週間天気の h3 は汎用 .card h3::before が効くため、ここで打ち消す */
-.wx-card .wx-head h3::before { content: none; }
 .fc-sort { margin: 14px 0 2px; }
 .fc-sort button {
 appearance: none;
@@ -1369,7 +1353,6 @@ padding: 6px 2px; min-height: 32px;
 .howto-jump-btn { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 10px 6px; border: 2px solid var(--btn-main); border-radius: 999px; background: var(--btn-main); color: #fff; font: inherit; font-weight: 800; font-size: 0.92rem; line-height: 1.3; cursor: pointer; }
 .howto-jump-btn-jand { background: var(--surface); color: var(--btn-main); }
 .howto-subhead { scroll-margin-top: 16px; display: flex; align-items: center; gap: 8px; margin: 30px 0 12px; font-size: 1.12rem; font-weight: 900; line-height: 1.4; color: var(--navy); }
-.howto-subhead::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px var(--gold-soft); }
 .howto-jump + .howto-subhead { margin-top: 0; }
 @media (prefers-color-scheme: dark) { .howto-subhead { color: var(--blue); } }
 
@@ -1384,7 +1367,6 @@ padding: 6px 2px; min-height: 32px;
 .naisho-block { margin: 2px 0 18px; }
 .naisho-title { margin: 0 0 10px; font-weight: 900; color: var(--burgundy); font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
 @media (prefers-color-scheme: dark) { .naisho-title { color: var(--pink); } }
-.naisho-title::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px var(--gold-soft); }
 .naisho-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .naisho-face { flex: none; width: 72px; height: auto; }
 .naisho-to { margin: 0; font-weight: 900; font-size: 1.08rem; color: var(--navy); }
@@ -1516,7 +1498,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-10T19:42">2026.12.10 19:42</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-10T23:51">2026.12.10 23:51</time></p></div>
 <div class="updates-scroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
 <li><time class="updates-date" datetime="2026-12-10">2026.12.10</time><span data-i18n="updates13">ライブ当日の必要物品ページのチェックリストに「LUNÉ Membership 会員証」を追加しました。本人確認で会員証の表示が必要です。</span></li>
