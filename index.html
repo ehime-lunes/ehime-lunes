@@ -238,6 +238,17 @@ text-shadow: 0 -1px 0 rgba(255, 246, 214, 0.35), 0 1px 2px rgba(26, 3, 9, 0.85),
 .event-card .event-official a { display: inline-block; border: 1.5px solid #f2cf82; color: #f2cf82; font-weight: 800; text-decoration: none; padding: 8px 18px; border-radius: 999px; text-shadow: 0 1px 2px rgba(26, 3, 9, 0.7); }
 .event-card .member-title { font-family: "Shippori Mincho B1", serif; font-size: 1.12rem; font-weight: 800; color: #f2cf82; margin: 0 0 8px; text-shadow: 0 -1px 0 rgba(255, 246, 214, 0.35), 0 1px 2px rgba(26, 3, 9, 0.85), 0 4px 10px rgba(0, 0, 0, 0.35); }
 .event-card .member-body { line-height: 1.75; }
+.winner-card { background: linear-gradient(135deg, #1d4e79 0%, #12314f 100%); color: #f4f8fc; }
+.winner-card .winner-title { border: 3px double #f2cf82; outline: 1px solid rgba(242, 207, 130, 0.85); outline-offset: 4px; padding: 12px 14px; text-align: center; margin: 4px 4px 16px; color: #f6d9a0; line-height: 1.5; }
+.winner-card .winner-sub { font-family: "Shippori Mincho B1", serif; font-size: 1.05rem; font-weight: 800; color: #f6d9a0; margin: 14px 0 4px; letter-spacing: 0.03em; }
+.winner-card .winner-hr { border: none; border-top: 1px solid rgba(244, 248, 252, 0.4); margin: 16px 0 2px; }
+.winner-card .fc-acc { margin-top: 10px; }
+.winner-card .fc-acc .fc-sub { margin: 0; }
+.winner-card .fc-acc-btn { background: rgba(244, 248, 252, 0.10); border-color: rgba(242, 207, 130, 0.55); color: #fdf6e3; }
+.winner-card .fc-acc-chev { border-color: #f2cf82; }
+.winner-card .winner-acc-body { margin: 0; padding: 10px 4px 2px; font-size: 0.95rem; line-height: 1.75; }
+.winner-card .winner-note { background: #fdf3d8; color: #4a3510; font-weight: 700; border-radius: 10px; padding: 12px 14px; margin-top: 16px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+.winner-card .winner-id { margin-top: 14px; }
 .fan-letter-card { padding: 14px 18px; font-size: 0.92rem; }
 .fan-letter-card p { margin: 2px 0; }
 .fan-letter-card .fan-letter-link { margin-top: 8px; }
@@ -1615,7 +1626,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-11T20:57">2026.12.11 20:57</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-11T21:13">2026.12.11 21:13</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
@@ -1661,8 +1672,27 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 </div>
 
 <div class="event-card winner-card view-block" data-view="home" id="winner-events">
-<h3 class="member-title" data-i18n="winnerEventTitle">サウンドチェック／ハイタッチ会（当選者向け）</h3>
-<p class="member-body" data-i18n="winnerEventBody">12月20日（日）の時間です。<br />サウンドチェック：受付14:30〜14:55（メインエントランス）、15:00開始予定。<br />受付時間に遅れると参加できません。<br />受付後は再入場できず、会場内のトイレも使えないため、事前にお済ませください。<br />ハイタッチ会：受付は公演参加の方15:15〜15:50、公演不参加の方19:00〜19:25（メインエントランス）。<br />終演後20分以内にメインエントランスへ集合し、終演後30〜45分ごろ開始予定です。<br />サウンドチェックとハイタッチ会の両方に当選している方は、受付時間の重なり方にご注意ください。<br />本人確認には、電子チケットと顔写真付き指定身分証明書の原本が必要です。</p>
+<h3 class="member-title winner-title" data-i18n="winnerEventTitle">サウンドチェック・<br />公演後ハイタッチ（当選者向け）</h3>
+<p class="member-body" data-i18n="winnerEventLead">12月20日（日）の時間です。</p>
+<h4 class="winner-sub" data-i18n="winnerScTitle">サウンドチェック</h4>
+<p class="member-body" data-i18n="winnerScBody">受付14:30〜14:55（メインエントランス）、15:00開始予定です。<br />所要時間は約15〜20分の見込みです。<br />受付時間に遅れると参加できません。<br />受付後は再入場できず、会場内のトイレも使えないため、事前にお済ませください。</p>
+<hr class="winner-hr" />
+<h4 class="winner-sub" data-i18n="winnerHtTitle">公演後ハイタッチ会</h4>
+<p class="member-body" data-i18n="winnerHtBody">終演後20分以内にメインエントランスへ集合し、終演後30〜45分ごろ開始予定です。</p>
+<div class="fc-acc" id="winnerWithAcc">
+<h4 class="fc-sub"><button type="button" class="fc-acc-btn" aria-expanded="false" aria-controls="winnerWithPanel"><span data-i18n="winnerAccWithTitle">当日チケットをお持ちの方</span><span class="fc-acc-chev" aria-hidden="true"></span></button></h4>
+<div class="fc-acc-panel" id="winnerWithPanel"><div class="fc-acc-inner">
+<p class="winner-acc-body" data-i18n="winnerAccWithBody">サウンドチェック当選の方：受付14:30〜14:55（メインエントランス）。<br />ハイタッチ会当選の方：受付15:15〜15:50（メインエントランス）。<br />終演後は20分以内にメインエントランスへ集合してください。</p>
+</div></div>
+</div>
+<div class="fc-acc" id="winnerWithoutAcc">
+<h4 class="fc-sub"><button type="button" class="fc-acc-btn" aria-expanded="false" aria-controls="winnerWithoutPanel"><span data-i18n="winnerAccWithoutTitle">当日チケットをお持ちでない方</span><span class="fc-acc-chev" aria-hidden="true"></span></button></h4>
+<div class="fc-acc-panel" id="winnerWithoutPanel"><div class="fc-acc-inner">
+<p class="winner-acc-body" data-i18n="winnerAccWithoutBody">サウンドチェック当選の方：受付14:30〜14:55（メインエントランス）。<br />ハイタッチ会当選の方：受付19:00〜19:25（メインエントランス）。<br />終演後は20分以内にメインエントランスへ集合してください。</p>
+</div></div>
+</div>
+<p class="winner-note" data-i18n="winnerBothNote">サウンドチェックとハイタッチ会の両方に当選している方は、受付時間の重なり方にご注意ください。</p>
+<p class="member-body winner-id" data-i18n="winnerIdBody">本人確認には、電子チケットと顔写真付き指定身分証明書の原本が必要です。</p>
 <p class="event-official"><a href="https://www.universal-music.co.jp/andteam/honnin-kakunin/" target="_blank" rel="noopener" data-i18n="winnerEventLink">本人確認の詳細（公式） ↗</a></p>
 <p class="inquiry" data-i18n="winnerEventNote19">12月19日のハイタッチ会の時間は確認中です。</p>
 </div>
@@ -2956,8 +2986,18 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
         memberBonusChip: "Picking up your Membership bonus",
         fanLetterBody: "Fan letters are also accepted at the venue.<br />Please keep them within a standard envelope size (114mm × 162mm).<br />Please write the name of the member you are addressing on the envelope.<br />Your letter will be delivered to the members with care.",
         fanLetterLink: "See the official announcement ↗",
-        winnerEventTitle: "Soundcheck / High-Touch Event (for winners)",
-        winnerEventBody: "These are the times for Sunday, Dec 20.<br />Soundcheck: check-in 14:30–14:55 (main entrance), scheduled to start at 15:00.<br />If you are late for check-in, you cannot take part.<br />After check-in, you cannot re-enter, and restrooms inside the venue cannot be used, so please use them beforehand.<br />High-touch event: check-in is 15:15–15:50 if you are attending the concert, and 19:00–19:25 if you are not attending the concert (main entrance).<br />Please gather at the main entrance within 20 minutes after the concert ends; the event is scheduled to start about 30–45 minutes after the concert ends.<br />If you have won both the soundcheck and the high-touch event, please pay attention to how the check-in times overlap.<br />For identity verification, you will need your e-ticket and the original of a designated photo ID.",
+        winnerEventTitle: "Soundcheck &amp;<br />Post-Concert High-Touch Event (for winners)",
+        winnerEventLead: "These are the times for Sunday, Dec 20.",
+        winnerScTitle: "Soundcheck",
+        winnerScBody: "Check-in 14:30–14:55 (main entrance), scheduled to start at 15:00.<br />It is expected to last about 15–20 minutes.<br />If you are late for check-in, you cannot take part.<br />After check-in, you cannot re-enter, and restrooms inside the venue cannot be used, so please use them beforehand.",
+        winnerHtTitle: "Post-Concert High-Touch Event",
+        winnerHtBody: "Please gather at the main entrance within 20 minutes after the concert ends; the event is scheduled to start about 30–45 minutes after the concert ends.",
+        winnerAccWithTitle: "If you have a ticket for the day",
+        winnerAccWithBody: "Soundcheck winners: check-in 14:30–14:55 (main entrance).<br />High-touch winners: check-in 15:15–15:50 (main entrance).<br />After the concert, please gather at the main entrance within 20 minutes.",
+        winnerAccWithoutTitle: "If you do not have a ticket for the day",
+        winnerAccWithoutBody: "Soundcheck winners: check-in 14:30–14:55 (main entrance).<br />High-touch winners: check-in 19:00–19:25 (main entrance).<br />After the concert, please gather at the main entrance within 20 minutes.",
+        winnerBothNote: "If you have won both the soundcheck and the high-touch event, please pay attention to how the check-in times overlap.",
+        winnerIdBody: "For identity verification, you will need your e-ticket and the original of a designated photo ID.",
         winnerEventLink: "Identity verification details (official) ↗",
         winnerEventNote19: "The high-touch event time for Dec 19 is being confirmed.",
         lvEmiLinkNote: "Here are the Emifull MASAKI official website, its access page, and the cinema's official website.",
@@ -3532,8 +3572,18 @@ memberBonusLink: "공식 안내 보기 ↗",
 memberBonusChip: "Membership 특전 수령",
 fanLetterBody: "팬레터 접수도 있습니다.<br />크기는 일반 봉투 사이즈(114mm×162mm) 이내입니다.<br />봉투에는 받는 멤버의 이름을 써 주세요.<br />팬레터는 소중히 멤버들에게 전달됩니다.",
 fanLetterLink: "공식 안내 보기 ↗",
-winnerEventTitle: "사운드체크 / 하이터치회 (당첨자 대상)",
-winnerEventBody: "12월 20일(일)의 시간입니다.<br />사운드체크: 접수 14:30~14:55(메인 입구), 15:00 시작 예정입니다.<br />접수 시간에 늦으면 참가할 수 없습니다.<br />접수 후에는 재입장할 수 없고, 회장 내 화장실도 사용할 수 없으므로 사전에 이용해 주세요.<br />하이터치회: 접수는 공연 참가자 15:15~15:50, 공연 불참가자 19:00~19:25(메인 입구)입니다.<br />공연 종료 후 20분 이내에 메인 입구에 집합하며, 공연 종료 후 30~45분경 시작 예정입니다.<br />사운드체크와 하이터치회 모두에 당첨되신 분은 접수 시간이 겹치는 방식에 주의해 주세요.<br />본인 확인에는 전자 티켓과 사진이 있는 지정 신분증 원본이 필요합니다.",
+winnerEventTitle: "사운드체크 ·<br />공연 후 하이터치회 (당첨자 대상)",
+winnerEventLead: "12월 20일(일)의 시간입니다.",
+winnerScTitle: "사운드체크",
+winnerScBody: "접수 14:30~14:55(메인 입구), 15:00 시작 예정입니다.<br />소요 시간은 약 15~20분으로 예상됩니다.<br />접수 시간에 늦으면 참가할 수 없습니다.<br />접수 후에는 재입장할 수 없고, 회장 내 화장실도 사용할 수 없으므로 사전에 이용해 주세요.",
+winnerHtTitle: "공연 후 하이터치회",
+winnerHtBody: "공연 종료 후 20분 이내에 메인 입구에 집합하며, 공연 종료 후 30~45분경 시작 예정입니다.",
+winnerAccWithTitle: "당일 티켓을 가지고 계신 분",
+winnerAccWithBody: "사운드체크 당첨자: 접수 14:30~14:55(메인 입구).<br />하이터치회 당첨자: 접수 15:15~15:50(메인 입구).<br />공연 종료 후에는 20분 이내에 메인 입구에 집합해 주세요.",
+winnerAccWithoutTitle: "당일 티켓을 가지고 계시지 않은 분",
+winnerAccWithoutBody: "사운드체크 당첨자: 접수 14:30~14:55(메인 입구).<br />하이터치회 당첨자: 접수 19:00~19:25(메인 입구).<br />공연 종료 후에는 20분 이내에 메인 입구에 집합해 주세요.",
+winnerBothNote: "사운드체크와 하이터치회 모두에 당첨되신 분은 접수 시간이 겹치는 방식에 주의해 주세요.",
+winnerIdBody: "본인 확인에는 전자 티켓과 사진이 있는 지정 신분증 원본이 필요합니다.",
 winnerEventLink: "본인 확인 상세 (공식) ↗",
 winnerEventNote19: "12월 19일 하이터치회 시간은 확인 중입니다.",
 lvEmiLinkNote: "에미풀 MASAKI 공식 사이트와 오시는 길 페이지, 영화관 공식 사이트는 여기입니다.",
@@ -4108,8 +4158,18 @@ memberBonusLink: "官方公告請見此處 ↗",
 memberBonusChip: "領取 Membership 特典",
 fanLetterBody: "現場也有受理粉絲信。<br />尺寸請在一般信封大小（114mm×162mm）以內。<br />請在信封上寫上收件成員的名字。<br />粉絲信將會珍重地交到成員手中。",
 fanLetterLink: "官方公告請見此處 ↗",
-winnerEventTitle: "試音 / 擊掌會（中獎者適用）",
-winnerEventBody: "以下為12月20日（日）的時間。<br />試音：報到時間14:30〜14:55（主要入口），預定15:00開始。<br />若報到遲到，將無法參加。<br />報到後無法再次入場，會場內的洗手間也無法使用，請事先使用。<br />擊掌會：參加演出者報到時間為15:15〜15:50，不參加演出者為19:00〜19:25（主要入口）。<br />請於演出結束後20分鐘內至主要入口集合，預定於演出結束後約30〜45分鐘開始。<br />同時中獎試音與擊掌會的觀眾，請注意報到時間的重疊情形。<br />本人確認需要電子票券與附照片的指定身分證明文件正本。",
+winnerEventTitle: "試音・<br />演出後擊掌會（中獎者適用）",
+winnerEventLead: "以下為12月20日（日）的時間。",
+winnerScTitle: "試音",
+winnerScBody: "報到時間14:30〜14:55（主要入口），預定15:00開始。<br />預計所需時間約15〜20分鐘。<br />若報到遲到，將無法參加。<br />報到後無法再次入場，會場內的洗手間也無法使用，請事先使用。",
+winnerHtTitle: "演出後擊掌會",
+winnerHtBody: "請於演出結束後20分鐘內至主要入口集合，預定於演出結束後約30〜45分鐘開始。",
+winnerAccWithTitle: "持有當日票券的觀眾",
+winnerAccWithBody: "試音中獎者：報到時間14:30〜14:55（主要入口）。<br />擊掌會中獎者：報到時間15:15〜15:50（主要入口）。<br />演出結束後，請於20分鐘內至主要入口集合。",
+winnerAccWithoutTitle: "未持有當日票券的觀眾",
+winnerAccWithoutBody: "試音中獎者：報到時間14:30〜14:55（主要入口）。<br />擊掌會中獎者：報到時間19:00〜19:25（主要入口）。<br />演出結束後，請於20分鐘內至主要入口集合。",
+winnerBothNote: "同時中獎試音與擊掌會的觀眾，請注意報到時間的重疊情形。",
+winnerIdBody: "本人確認需要電子票券與附照片的指定身分證明文件正本。",
 winnerEventLink: "本人確認詳細資訊（官方） ↗",
 winnerEventNote19: "12月19日擊掌會的時間正在確認中。",
 lvEmiLinkNote: "Emifull MASAKI 的官方網站與交通頁面、電影院官方網站如下。",
@@ -4748,8 +4808,18 @@ memberBonusLink: "官方公告请见此处 ↗",
 memberBonusChip: "领取 Membership 特典",
 fanLetterBody: "现场也受理粉丝信。<br />尺寸请在一般信封大小（114mm×162mm）以内。<br />请在信封上写上收件成员的名字。<br />粉丝信将会珍重地交到成员手中。",
 fanLetterLink: "官方公告请见此处 ↗",
-winnerEventTitle: "试音 / 击掌会（中奖者适用）",
-winnerEventBody: "以下为12月20日（日）的时间。<br />试音：报到时间14:30〜14:55（主入口），预定15:00开始。<br />如果报到迟到，将无法参加。<br />报到后无法再次入场，会场内的洗手间也无法使用，请事先使用。<br />击掌会：参加演出者报到时间为15:15〜15:50，不参加演出者为19:00〜19:25（主入口）。<br />请于演出结束后20分钟内到主入口集合，预定于演出结束后约30〜45分钟开始。<br />同时中奖试音与击掌会的观众，请注意报到时间的重叠情况。<br />本人确认需要电子票和带照片的指定身份证明原件。",
+winnerEventTitle: "试音・<br />演出后击掌会（中奖者适用）",
+winnerEventLead: "以下为12月20日（日）的时间。",
+winnerScTitle: "试音",
+winnerScBody: "报到时间14:30〜14:55（主入口），预定15:00开始。<br />预计所需时间约15〜20分钟。<br />如果报到迟到，将无法参加。<br />报到后无法再次入场，会场内的洗手间也无法使用，请事先使用。",
+winnerHtTitle: "演出后击掌会",
+winnerHtBody: "请于演出结束后20分钟内到主入口集合，预定于演出结束后约30〜45分钟开始。",
+winnerAccWithTitle: "持有当日票的观众",
+winnerAccWithBody: "试音中奖者：报到时间14:30〜14:55（主入口）。<br />击掌会中奖者：报到时间15:15〜15:50（主入口）。<br />演出结束后，请于20分钟内到主入口集合。",
+winnerAccWithoutTitle: "未持有当日票的观众",
+winnerAccWithoutBody: "试音中奖者：报到时间14:30〜14:55（主入口）。<br />击掌会中奖者：报到时间19:00〜19:25（主入口）。<br />演出结束后，请于20分钟内到主入口集合。",
+winnerBothNote: "同时中奖试音与击掌会的观众，请注意报到时间的重叠情况。",
+winnerIdBody: "本人确认需要电子票和带照片的指定身份证明原件。",
 winnerEventLink: "本人确认详细信息（官方） ↗",
 winnerEventNote19: "12月19日击掌会的时间正在确认中。",
 lvEmiLinkNote: "Emifull MASAKI 的官方网站与交通页面、电影院官方网站如下。",
