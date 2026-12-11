@@ -1126,6 +1126,7 @@ box-shadow: var(--shadow);
 .wx-asof { color: var(--ink-soft); font-size: 0.75rem; margin: 6px 0 0; }
 .wx-mini-asof { font-size: 0.72rem; font-weight: 500; line-height: 1.4; color: var(--ink-soft); }
 .wx-mini-asof:empty { display: none; }
+.wx-mini-upd { font-size: 0.68rem; font-weight: 500; line-height: 1.4; color: var(--ink-soft); }
 .gmap-link-card { margin-top: 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
 .lv-card .gmap-link-card { background: rgba(253, 243, 238, 0.12); border-color: rgba(253, 243, 238, 0.35); }
 .gmap-link-card p { margin: 0 0 10px; font-size: 0.9rem; }
@@ -1577,7 +1578,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 </div>
 <div class="duo-card duo-wx">
 <p class="duo-title" data-i18n="wxLinkLabel">松山の天気</p>
-<div class="wx-mini-today"><span class="wx-mini-ic" id="wxMiniIcon" aria-hidden="true"></span><span class="wx-mini-temp" id="wxMiniTemp"></span><span class="wx-mini-label" id="wxMiniLabel"></span><span class="wx-mini-pop" id="wxMiniPop"></span><span class="wx-mini-asof" id="wxMiniAsOf">12月11日時点の予報です</span></div>
+<div class="wx-mini-today"><span class="wx-mini-ic" id="wxMiniIcon" aria-hidden="true"></span><span class="wx-mini-temp" id="wxMiniTemp"></span><span class="wx-mini-label" id="wxMiniLabel"></span><span class="wx-mini-pop" id="wxMiniPop"></span><span class="wx-mini-asof" id="wxMiniAsOf">12月11日時点の予報です</span><span class="wx-mini-upd" data-i18n="wxUpdNote">毎日6時・18時更新</span></div>
 <p class="wx-mini-weekly"><a class="wx-mini-link" href="#access" data-view-link="access" data-wx-anchor><span data-i18n="wxWeeklyLink">週間天気予報は<span class="nw">こちら</span></span><span aria-hidden="true">›</span></a></p>
 </div>
 </div>
@@ -1615,7 +1616,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-11T11:19">2026.12.11 11:19</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-11T11:46">2026.12.11 11:46</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
@@ -2460,7 +2461,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 <section id="essentials" class="view-block" data-view="essentials" hidden>
 <div class="sec-head"><span class="num n5">05</span><h2 data-i18n="secEssentialsTitle">ライブ当日の必要物品</h2></div>
 <p class="sec-lead" data-i18n="secEssentialsLead">出発前にチェックしておきたい持ち物リストです。<br />12月の松山の夜は冷えることと、キッチンカーがキャッシュレスのみなこと、この2つは特に忘れずに。</p>
-<p class="jump-row"><button type="button" class="jump-chip" data-jump="ess-checklist"><span data-i18n="checklistJump">チェックリスト</span></button> <button type="button" class="jump-chip jump-chip-sm" data-jump="naisho-ess"><img class="jump-iyo" src="data:image/webp;base64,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" alt="" aria-hidden="true" /><span data-i18n="naishoJump">いよまつのナイショ話</span></button></p>
+<p class="jump-row"><button type="button" class="jump-chip" data-jump="ess-checklist"><span data-i18n="checklistJump">チェックリスト</span></button> <button type="button" class="jump-chip" data-jump="ess-fanchant"><span data-i18n="fcJump">掛け声の確認</span></button> <button type="button" class="jump-chip jump-chip-sm" data-jump="naisho-ess"><img class="jump-iyo" src="data:image/webp;base64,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" alt="" aria-hidden="true" /><span data-i18n="naishoJump">いよまつのナイショ話</span></button></p>
 <div class="note-box">
 <p data-i18n="essPaperNote"><strong>チケットは紙チケットのみです。</strong></p>
 <p data-i18n="essPhoneNote">メンバーシップの受け取り（アップグレード以外）や物販ではスマホを使います。<br />スマホも忘れずに。</p>
@@ -2490,7 +2491,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 <p data-i18n="essCaseNote">フォトカードやコースターを持ち帰る硬質ケースがあると安心です。</p>
 </div>
 
-<div class="card fanchant-card">
+<div class="card fanchant-card" id="ess-fanchant">
 <h3 data-i18n="fcTitle">掛け声の確認</h3>
 <p class="fc-soon" data-i18n="fcSoon">公式ページの印刷方法と、YouTubeプレイリストの作り方は、後日ご案内を追加します。</p>
 <p data-i18n="fcNote1">歌詞や掛け声の内容は掲載できないため、公式の応援方法へのリンクでご案内しています。</p>
@@ -3249,6 +3250,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
         emiAccInfoP: "Facility info",
         emiAccInfoD: "850 Tsutsui, Masaki Town, Iyo District.<br />Cinema Sunshine is on the 2nd floor of the Emi-Amuse building.<br />Specialty shops are open 10:00–21:00, every day of the year",
         checklistJump: "Checklist",
+        fcJump: "Check the Fan Chants",
         nearPark1p: "Iyotetsu City Station West Parking (Iyotetsu Takashimaya)",
         nearPark1d: "Right next to Matsuyama City Station, with the Gintengai big screen right in front of you.<br />About a 10-min walk to the venue; if that's too much, you can also take the city tram (Matsuyama City Station → Minami-Horibata) or a taxi.<br />1,382 spaces / open 24 hours, all year round.<br />Fee: ¥160 per 30 min (max ¥1,000 from 18:00 to 8:00 the next morning).<br />Spend ¥2,000 or more (tax incl.) at Iyotetsu Takashimaya and parking is free for 2 hours (1 hour free with ¥1,000 or more).<br />Cash only — credit cards and barcode payments are not accepted.",
         nearPark2p: "Repark Matsuyama Minami-Horibata",
@@ -3360,6 +3362,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
         wxTenki: "tenki.jp (Matsuyama)",
         wxLinkLabel: "Matsuyama weather",
         wxWeeklyLink: "See the weekly forecast <span class='nw'>here</span>",
+        wxUpdNote: "Updated daily at 6:00 & 18:00",
         ess1t: "Ticket", ess1d: "Paper tickets only — don't forget to bring yours on the day.",
         ess2t: "Phone &amp; power bank", ess2d: "You will take photos and open this page, so bring more battery than you think you need.",
         ess3t: "Photo ID", ess3d: "A license or similar ID, just in case identity checks are needed.",
@@ -3818,6 +3821,7 @@ emiAccCarD: "마쓰야마 시내에서 약 20분 (국도 56호선).<br />무료 
 emiAccInfoP: "시설 정보",
 emiAccInfoD: "이요군 마사키초 쓰쓰이 850번.<br />시네마 선샤인은 에미 어뮤즈동 2F.<br />전문점가는 10:00~21:00·연중무휴",
 checklistJump: "체크리스트",
+fcJump: "응원법 확인",
 nearPark1p: "이요테쓰 시에키니시 주차장 (이요테쓰 다카시마야)",
 nearPark1d: "마쓰야마시역 바로 옆에 있고, 긴텐가이 대형 비전도 바로 앞입니다.<br />회장까지는 도보 약 10분, 힘들 때는 시내 전차(마쓰야마시역→미나미호리바타)나 택시도 이용할 수 있습니다.<br />1,382대 / 24시간・연중무휴.<br />요금: 30분 160엔 (18:00~다음 날 8:00는 최대 1,000엔).<br />이요테쓰 다카시마야에서 세금 포함 2,000엔 이상 구매 시 2시간 무료 (1,000엔 이상은 1시간 무료).<br />결제는 현금만 가능합니다 (신용카드・바코드 결제는 사용할 수 없습니다).",
 nearPark2p: "리파크 마쓰야마 미나미호리바타",
@@ -3929,6 +3933,7 @@ wxJma: "기상청 (에히메현 주요)",
 wxTenki: "tenki.jp (마쓰야마시)",
 wxLinkLabel: "마쓰야마 날씨",
 wxWeeklyLink: "주간 날씨 예보는 <span class='nw'>여기</span>",
+wxUpdNote: "매일 6시・18시 업데이트",
 ess1t: "티켓", ess1d: "종이 티켓만 가능합니다.<br />당일 잊지 말고 지참하세요.",
 ess2t: "스마트폰 + 보조배터리", ess2d: "사진도 찍고 이 페이지도 열 테니 배터리는 넉넉히 준비하면 안심입니다.",
 ess3t: "신분증", ess3d: "본인 확인이 있을 경우를 대비해 운전면허증이나 마이넘버 카드 등을 지참하세요.",
@@ -4387,6 +4392,7 @@ emiAccCarD: "從松山市區約20分鐘（國道56號線）。<br />免費停車
 emiAccInfoP: "設施資訊",
 emiAccInfoD: "伊予郡松前町筒井850番。<br />Cinema Sunshine 位於 Emi-Amuse 棟2F。<br />專門店街10:00〜21:00，全年無休",
 checklistJump: "攜帶清單",
+fcJump: "確認應援方法",
 nearPark1p: "伊予鐵市站西停車場（伊予鐵高島屋）",
 nearPark1d: "就在松山市站旁邊，銀天街的大型螢幕也在眼前。<br />步行到會場約10分鐘，如果覺得累，也可以搭市內電車（松山市站→南堀端）或計程車。<br />1,382個車位／24小時・全年無休。<br />費用：30分鐘160日圓（18:00〜隔日8:00最高1,000日圓）。<br />在伊予鐵高島屋消費含稅滿2,000日圓可免費停車2小時（滿1,000日圓免費1小時）。<br />僅接受現金付款（無法使用信用卡・條碼支付）。",
 nearPark2p: "Repark松山南堀端",
@@ -4498,6 +4504,7 @@ wxJma: "日本氣象廳（愛媛縣中予）",
 wxTenki: "tenki.jp（松山市）",
 wxLinkLabel: "松山天氣",
 wxWeeklyLink: "一週天氣預報請看<span class='nw'>這裡</span>",
+wxUpdNote: "每日6時・18時更新",
 ess1t: "門票", ess1d: "僅限紙本票，當天請記得攜帶。",
 ess2t: "手機＋行動電源", ess2d: "要拍照也會打開這個頁面，電量多準備一些更安心。",
 ess3t: "身分證件", ess3d: "以防需要本人確認，請帶駕照或身分證等證件。",
@@ -4584,6 +4591,7 @@ iyoSleepAlt: "头上顶着蜜柑的伊予松背影",
 appIconAlt: "主屏幕图标预览：头顶橘子微笑的伊予松与松山城，下方橙色带上有 EHIME info 字样",
 wxLinkLabel: "松山天气",
 wxWeeklyLink: "一周天气预报请看<span class='nw'>这里</span>",
+wxUpdNote: "每日6时・18时更新",
 wxTitle: "松山一周天气",
 wxLead: "出门前先确认。<br />作为保暖与雨具准备的参考。",
 wxLoading: "正在加载天气预报…",
@@ -4673,6 +4681,7 @@ emiAccCarD: "从松山市区约20分钟（国道56号线）。<br />免费停车
 emiAccInfoP: "设施信息",
 emiAccInfoD: "伊予郡松前町筒井850番。<br />Cinema Sunshine 位于 Emi-Amuse 栋2F。<br />专门店街10:00〜21:00，全年无休",
 checklistJump: "携带清单",
+fcJump: "确认应援方法",
 nearPark1p: "伊予铁市站西停车场（伊予铁高岛屋）",
 nearPark1d: "就在松山市站旁边，银天街的大屏幕也在眼前。<br />步行到会场约10分钟，如果觉得累，也可以乘市内电车（松山市站→南堀端）或出租车。<br />1,382个车位／24小时・全年无休。<br />费用：30分钟160日元（18:00〜次日8:00最高1,000日元）。<br />在伊予铁高岛屋消费含税满2,000日元可免费停车2小时（满1,000日元免费1小时）。<br />仅接受现金付款（无法使用信用卡・条码支付）。",
 nearPark2p: "Repark松山南堀端",
