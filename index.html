@@ -247,12 +247,15 @@ text-shadow: 0 -1px 0 rgba(255, 246, 214, 0.35), 0 1px 2px rgba(26, 3, 9, 0.85),
 .winner-card .fc-acc-btn { background: rgba(244, 248, 252, 0.10); border-color: rgba(242, 207, 130, 0.55); color: #fdf6e3; }
 .winner-card .fc-acc-chev { border-color: #f2cf82; }
 .winner-card .winner-acc-body { margin: 0; padding: 10px 4px 2px; font-size: 0.95rem; line-height: 1.75; }
+.winner-card .winner-acc-sub { display: block; font-weight: 900; color: #f6d9a0; margin-top: 12px; }
+.winner-card .winner-acc-sub:first-child { margin-top: 0; }
+.winner-card .fc-acc-panel .winner-note { margin: 14px 0 6px; }
 .winner-card .winner-note { background: #fdf3d8; color: #4a3510; font-weight: 700; border-radius: 10px; padding: 12px 14px; margin-top: 16px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
 .winner-card .winner-id { margin-top: 14px; }
-.fan-letter-card { padding: 14px 18px; font-size: 0.92rem; }
+.card.fan-letter-card { background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-deep) 100%); color: #fdf3ee; border-color: rgba(242, 207, 130, 0.5); box-shadow: var(--shadow), inset 0 0 0 1px rgba(242, 207, 130, 0.5), inset 0 0 0 5px rgba(242, 207, 130, 0.07), inset 0 1px 0 rgba(255, 242, 214, 0.28); padding: 14px 18px; font-size: 0.92rem; }
 .fan-letter-card p { margin: 2px 0; }
 .fan-letter-card .fan-letter-link { margin-top: 8px; }
-.fan-letter-card .fan-letter-link a { font-weight: 700; text-underline-offset: 3px; }
+.fan-letter-card .fan-letter-link a { color: #f2cf82; font-weight: 700; text-underline-offset: 3px; text-shadow: 0 1px 2px rgba(26, 3, 9, 0.7); }
 .lv-card .lv-heading { font-family: "Shippori Mincho B1", serif; font-size: 1.35rem; font-weight: 800; margin: 0 0 4px; }
 .lv-card .lv-heading .gold { color: #f2cf82; text-shadow: 0 -1px 0 rgba(255, 246, 214, 0.35), 0 1px 2px rgba(26, 3, 9, 0.85), 0 4px 10px rgba(0, 0, 0, 0.35); }
 .lv-facts { list-style: none; margin: 8px 0 0; padding: 0; font-size: 0.95rem; }
@@ -1434,6 +1437,7 @@ transform: translateY(0);
 /* ページ内ジャンプリンク（チップ型：既存のタブチップと同系の様式） */
 .jump-row { margin: 0 0 16px; }
 .jump-row.in-card { margin: 12px 0 4px; }
+.jump-row.hero-jump { margin: 14px 0 0; }
 .jump-chip {
 appearance: none;
 border: 1.5px solid var(--btn-main);
@@ -1459,7 +1463,7 @@ box-shadow: var(--shadow);
 /* タブ列の中では .tabs button の様式より jump-chip の様式を優先する */
 .tabs .jump-chip { border-color: var(--btn-main); color: var(--btn-main); font-weight: 800; padding: 9px 18px; box-shadow: var(--shadow); }
 .tabs .jump-chip-sm { font-size: 0.8rem; padding: 6px 13px; min-height: 38px; }
-#near-park, #naisho-taka, #naisho-ess, #ess-checklist, #emifull-masaki { scroll-margin-top: 14px; }
+#near-park, #naisho-taka, #naisho-ess, #ess-checklist, #emifull-masaki, #winner-events { scroll-margin-top: 14px; }
 
 /* ホーム画面への追加方法（子ページ）＋ステッチ枠内のリンク行 */
 .hero-home-howto { margin: 2px 0 0; }
@@ -1593,6 +1597,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 <p class="wx-mini-weekly"><a class="wx-mini-link" href="#access" data-view-link="access" data-wx-anchor><span data-i18n="wxWeeklyLink">週間天気予報は<span class="nw">こちら</span></span><span aria-hidden="true">›</span></a></p>
 </div>
 </div>
+<p class="jump-row hero-jump"><button type="button" class="jump-chip" data-jump="winner-events"><span data-i18n="winnerJumpChip">サウンドチェック・ハイタッチ会</span></button></p>
 <nav class="quick-nav" id="toc" aria-label="クイックメニュー">
 <a href="#access" data-view-link="access">
 <span class="ic" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" /></span>
@@ -1626,7 +1631,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-11T21:13">2026.12.11 21:13</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-11T21:30">2026.12.11 21:30</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
@@ -1682,16 +1687,16 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 <div class="fc-acc" id="winnerWithAcc">
 <h4 class="fc-sub"><button type="button" class="fc-acc-btn" aria-expanded="false" aria-controls="winnerWithPanel"><span data-i18n="winnerAccWithTitle">当日チケットをお持ちの方</span><span class="fc-acc-chev" aria-hidden="true"></span></button></h4>
 <div class="fc-acc-panel" id="winnerWithPanel"><div class="fc-acc-inner">
-<p class="winner-acc-body" data-i18n="winnerAccWithBody">サウンドチェック当選の方：受付14:30〜14:55（メインエントランス）。<br />ハイタッチ会当選の方：受付15:15〜15:50（メインエントランス）。<br />終演後は20分以内にメインエントランスへ集合してください。</p>
+<p class="winner-acc-body" data-i18n="winnerAccWithBody"><strong class="winner-acc-sub">サウンドチェック当選の方</strong>受付14:30〜14:55（メインエントランス）。<br /><strong class="winner-acc-sub">ハイタッチ会当選の方</strong>受付15:15〜15:50（メインエントランス）。<br />終演後は20分以内にメインエントランスへ集合してください。</p>
+<p class="winner-note" data-i18n="winnerBothNote">当日チケットをお持ちで、サウンドチェックとハイタッチ会の両方に当選している方へ。<br />ハイタッチ会の受付は、サウンドチェック開始後に始まります。<br />サウンドチェックは約15〜20分（長くても30分未満）の見込みのため、現在のご案内では、サウンドチェック終了後の受付になるかと思われます。</p>
 </div></div>
 </div>
 <div class="fc-acc" id="winnerWithoutAcc">
 <h4 class="fc-sub"><button type="button" class="fc-acc-btn" aria-expanded="false" aria-controls="winnerWithoutPanel"><span data-i18n="winnerAccWithoutTitle">当日チケットをお持ちでない方</span><span class="fc-acc-chev" aria-hidden="true"></span></button></h4>
 <div class="fc-acc-panel" id="winnerWithoutPanel"><div class="fc-acc-inner">
-<p class="winner-acc-body" data-i18n="winnerAccWithoutBody">サウンドチェック当選の方：受付14:30〜14:55（メインエントランス）。<br />ハイタッチ会当選の方：受付19:00〜19:25（メインエントランス）。<br />終演後は20分以内にメインエントランスへ集合してください。</p>
+<p class="winner-acc-body" data-i18n="winnerAccWithoutBody"><strong class="winner-acc-sub">サウンドチェック当選の方</strong>受付14:30〜14:55（メインエントランス）。<br /><strong class="winner-acc-sub">ハイタッチ会当選の方</strong>受付19:00〜19:25（メインエントランス）。<br />終演後は20分以内にメインエントランスへ集合してください。</p>
 </div></div>
 </div>
-<p class="winner-note" data-i18n="winnerBothNote">サウンドチェックとハイタッチ会の両方に当選している方は、受付時間の重なり方にご注意ください。</p>
 <p class="member-body winner-id" data-i18n="winnerIdBody">本人確認には、電子チケットと顔写真付き指定身分証明書の原本が必要です。</p>
 <p class="event-official"><a href="https://www.universal-music.co.jp/andteam/honnin-kakunin/" target="_blank" rel="noopener" data-i18n="winnerEventLink">本人確認の詳細（公式） ↗</a></p>
 <p class="inquiry" data-i18n="winnerEventNote19">12月19日のハイタッチ会の時間は確認中です。</p>
@@ -2984,6 +2989,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
         memberBonusBody: "To receive the venue-only gift (one random solo photo card out of 9 designs), you need to make a reservation in advance.<br />Reservations open on Wednesday, Dec 16 at 17:00.<br />The reservation site URL will be announced on the official website when reservations open.<br />Pickup times are Dec 19, 17:00–18:30, and Dec 20, 16:00–17:30.<br />The bonus can only be picked up at the MEMBERSHIP-only entry lane.<br />It cannot be picked up at the general entry lane.<br />Premium seat holders can pick up the bonus without a reservation.<br />Companions also need a reservation (booking requires an issued concert ticket; companions enter the barcode number on their ticket).<br />Screenshots of the pickup QR code cannot be used. Please show the reservation site screen in person on the day.<br />Pickup by someone else on your behalf is not allowed (the member must pick it up in person).<br />Pickup is not available after you have entered the venue.",
         memberBonusLink: "See the official announcement ↗",
         memberBonusChip: "Picking up your Membership bonus",
+        winnerJumpChip: "Soundcheck &amp; High-Touch Event",
         fanLetterBody: "Fan letters are also accepted at the venue.<br />Please keep them within a standard envelope size (114mm × 162mm).<br />Please write the name of the member you are addressing on the envelope.<br />Your letter will be delivered to the members with care.",
         fanLetterLink: "See the official announcement ↗",
         winnerEventTitle: "Soundcheck &amp;<br />Post-Concert High-Touch Event (for winners)",
@@ -2993,10 +2999,10 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
         winnerHtTitle: "Post-Concert High-Touch Event",
         winnerHtBody: "Please gather at the main entrance within 20 minutes after the concert ends; the event is scheduled to start about 30–45 minutes after the concert ends.",
         winnerAccWithTitle: "If you have a ticket for the day",
-        winnerAccWithBody: "Soundcheck winners: check-in 14:30–14:55 (main entrance).<br />High-touch winners: check-in 15:15–15:50 (main entrance).<br />After the concert, please gather at the main entrance within 20 minutes.",
+        winnerAccWithBody: "<strong class=\"winner-acc-sub\">Soundcheck winners</strong>Check-in 14:30–14:55 (main entrance).<br /><strong class=\"winner-acc-sub\">High-touch winners</strong>Check-in 15:15–15:50 (main entrance).<br />After the concert, please gather at the main entrance within 20 minutes.",
         winnerAccWithoutTitle: "If you do not have a ticket for the day",
-        winnerAccWithoutBody: "Soundcheck winners: check-in 14:30–14:55 (main entrance).<br />High-touch winners: check-in 19:00–19:25 (main entrance).<br />After the concert, please gather at the main entrance within 20 minutes.",
-        winnerBothNote: "If you have won both the soundcheck and the high-touch event, please pay attention to how the check-in times overlap.",
+        winnerAccWithoutBody: "<strong class=\"winner-acc-sub\">Soundcheck winners</strong>Check-in 14:30–14:55 (main entrance).<br /><strong class=\"winner-acc-sub\">High-touch winners</strong>Check-in 19:00–19:25 (main entrance).<br />After the concert, please gather at the main entrance within 20 minutes.",
+        winnerBothNote: "For those who have a ticket for the day and have won both the soundcheck and the high-touch event.<br />Check-in for the high-touch event begins after the soundcheck starts.<br />The soundcheck is expected to last about 15–20 minutes (under 30 minutes at most), so based on the current guidance, check-in is likely to take place after the soundcheck ends.",
         winnerIdBody: "For identity verification, you will need your e-ticket and the original of a designated photo ID.",
         winnerEventLink: "Identity verification details (official) ↗",
         winnerEventNote19: "The high-touch event time for Dec 19 is being confirmed.",
@@ -3570,6 +3576,7 @@ memberBonusTitle: "LUNÉ Membership 특전 수령 안내",
 memberBonusBody: "회장 한정 선물(솔로 포토카드 9종 중 랜덤 1장)을 받으려면 사전 예약이 필요합니다.<br />예약은 12월 16일(수) 17:00부터 시작합니다.<br />예약 사이트 URL은 시작 일시에 공식 사이트에서 안내됩니다.<br />수령 시간은 12월 19일 17:00~18:30, 12월 20일 16:00~17:30입니다.<br />특전은 MEMBERSHIP 전용 입장 레인에서만 받을 수 있습니다.<br />일반 입장 레인에서는 받을 수 없습니다.<br />프리미엄 시트 분들은 사전 예약 없이 받을 수 있습니다.<br />동행자분도 예약이 필요합니다(예약에는 발권한 공연 티켓이 필요하며, 동행자는 티켓의 바코드 번호를 입력합니다).<br />수령용 QR 코드는 스크린샷으로 사용할 수 없습니다. 예약 사이트 화면을 본인이 현장에서 직접 제시해 주세요.<br />대리 수령은 불가능합니다(반드시 회원 본인이 수령해 주세요).<br />입장 후에는 수령할 수 없습니다.",
 memberBonusLink: "공식 안내 보기 ↗",
 memberBonusChip: "Membership 특전 수령",
+winnerJumpChip: "사운드체크 · 하이터치회",
 fanLetterBody: "팬레터 접수도 있습니다.<br />크기는 일반 봉투 사이즈(114mm×162mm) 이내입니다.<br />봉투에는 받는 멤버의 이름을 써 주세요.<br />팬레터는 소중히 멤버들에게 전달됩니다.",
 fanLetterLink: "공식 안내 보기 ↗",
 winnerEventTitle: "사운드체크 ·<br />공연 후 하이터치회 (당첨자 대상)",
@@ -3579,10 +3586,10 @@ winnerScBody: "접수 14:30~14:55(메인 입구), 15:00 시작 예정입니다.<
 winnerHtTitle: "공연 후 하이터치회",
 winnerHtBody: "공연 종료 후 20분 이내에 메인 입구에 집합하며, 공연 종료 후 30~45분경 시작 예정입니다.",
 winnerAccWithTitle: "당일 티켓을 가지고 계신 분",
-winnerAccWithBody: "사운드체크 당첨자: 접수 14:30~14:55(메인 입구).<br />하이터치회 당첨자: 접수 15:15~15:50(메인 입구).<br />공연 종료 후에는 20분 이내에 메인 입구에 집합해 주세요.",
+winnerAccWithBody: "<strong class=\"winner-acc-sub\">사운드체크 당첨자</strong>접수 14:30~14:55(메인 입구).<br /><strong class=\"winner-acc-sub\">하이터치회 당첨자</strong>접수 15:15~15:50(메인 입구).<br />공연 종료 후에는 20분 이내에 메인 입구에 집합해 주세요.",
 winnerAccWithoutTitle: "당일 티켓을 가지고 계시지 않은 분",
-winnerAccWithoutBody: "사운드체크 당첨자: 접수 14:30~14:55(메인 입구).<br />하이터치회 당첨자: 접수 19:00~19:25(메인 입구).<br />공연 종료 후에는 20분 이내에 메인 입구에 집합해 주세요.",
-winnerBothNote: "사운드체크와 하이터치회 모두에 당첨되신 분은 접수 시간이 겹치는 방식에 주의해 주세요.",
+winnerAccWithoutBody: "<strong class=\"winner-acc-sub\">사운드체크 당첨자</strong>접수 14:30~14:55(메인 입구).<br /><strong class=\"winner-acc-sub\">하이터치회 당첨자</strong>접수 19:00~19:25(메인 입구).<br />공연 종료 후에는 20분 이내에 메인 입구에 집합해 주세요.",
+winnerBothNote: "당일 티켓을 가지고 계시며 사운드체크와 하이터치회 모두에 당첨되신 분께 안내드립니다.<br />하이터치회 접수는 사운드체크 시작 후에 시작됩니다.<br />사운드체크는 약 15~20분(길어도 30분 미만)으로 예상되므로, 현재 안내 기준으로는 사운드체크 종료 후 접수가 될 것으로 보입니다.",
 winnerIdBody: "본인 확인에는 전자 티켓과 사진이 있는 지정 신분증 원본이 필요합니다.",
 winnerEventLink: "본인 확인 상세 (공식) ↗",
 winnerEventNote19: "12월 19일 하이터치회 시간은 확인 중입니다.",
@@ -4156,6 +4163,7 @@ memberBonusTitle: "關於領取 LUNÉ Membership 特典",
 memberBonusBody: "領取會場限定禮物（9種單人小卡隨機1張）需要事先預約。<br />預約自12月16日（三）17:00開始。<br />預約網站的網址將於開始時間在官方網站公布。<br />領取時間為12月19日17:00〜18:30、12月20日16:00〜17:30。<br />特典僅可在 MEMBERSHIP 專用入場通道領取。<br />無法從一般入場通道領取。<br />Premium Seat 的觀眾無需事先預約即可領取。<br />同行者也需要預約（預約需要已取票的演出門票，同行者需輸入門票上的條碼編號）。<br />領取用 QR Code 不可使用截圖，請本人於現場出示預約網站的畫面。<br />不可由他人代領（必須由會員本人領取）。<br />入場後無法領取。",
 memberBonusLink: "官方公告請見此處 ↗",
 memberBonusChip: "領取 Membership 特典",
+winnerJumpChip: "試音・擊掌會",
 fanLetterBody: "現場也有受理粉絲信。<br />尺寸請在一般信封大小（114mm×162mm）以內。<br />請在信封上寫上收件成員的名字。<br />粉絲信將會珍重地交到成員手中。",
 fanLetterLink: "官方公告請見此處 ↗",
 winnerEventTitle: "試音・<br />演出後擊掌會（中獎者適用）",
@@ -4165,10 +4173,10 @@ winnerScBody: "報到時間14:30〜14:55（主要入口），預定15:00開始�
 winnerHtTitle: "演出後擊掌會",
 winnerHtBody: "請於演出結束後20分鐘內至主要入口集合，預定於演出結束後約30〜45分鐘開始。",
 winnerAccWithTitle: "持有當日票券的觀眾",
-winnerAccWithBody: "試音中獎者：報到時間14:30〜14:55（主要入口）。<br />擊掌會中獎者：報到時間15:15〜15:50（主要入口）。<br />演出結束後，請於20分鐘內至主要入口集合。",
+winnerAccWithBody: "<strong class=\"winner-acc-sub\">試音中獎者</strong>報到時間14:30〜14:55（主要入口）。<br /><strong class=\"winner-acc-sub\">擊掌會中獎者</strong>報到時間15:15〜15:50（主要入口）。<br />演出結束後，請於20分鐘內至主要入口集合。",
 winnerAccWithoutTitle: "未持有當日票券的觀眾",
-winnerAccWithoutBody: "試音中獎者：報到時間14:30〜14:55（主要入口）。<br />擊掌會中獎者：報到時間19:00〜19:25（主要入口）。<br />演出結束後，請於20分鐘內至主要入口集合。",
-winnerBothNote: "同時中獎試音與擊掌會的觀眾，請注意報到時間的重疊情形。",
+winnerAccWithoutBody: "<strong class=\"winner-acc-sub\">試音中獎者</strong>報到時間14:30〜14:55（主要入口）。<br /><strong class=\"winner-acc-sub\">擊掌會中獎者</strong>報到時間19:00〜19:25（主要入口）。<br />演出結束後，請於20分鐘內至主要入口集合。",
+winnerBothNote: "致持有當日門票，且同時中獎試音與擊掌會的觀眾。<br />擊掌會的報到將於試音開始後開始。<br />試音預計約15〜20分鐘（最長未滿30分鐘），因此依目前的說明，報到應該會在試音結束後進行。",
 winnerIdBody: "本人確認需要電子票券與附照片的指定身分證明文件正本。",
 winnerEventLink: "本人確認詳細資訊（官方） ↗",
 winnerEventNote19: "12月19日擊掌會的時間正在確認中。",
@@ -4806,6 +4814,7 @@ memberBonusTitle: "关于领取 LUNÉ Membership 特典",
 memberBonusBody: "领取会场限定礼物（9种单人小卡随机1张）需要提前预约。<br />预约自12月16日（三）17:00开始。<br />预约网站的网址将于开始时间在官方网站公布。<br />领取时间为12月19日17:00〜18:30、12月20日16:00〜17:30。<br />特典仅可在 MEMBERSHIP 专用入场通道领取。<br />无法从一般入场通道领取。<br />Premium Seat 的观众无需提前预约即可领取。<br />同行者也需要预约（预约需要已取票的演出门票，同行者需输入门票上的条形码编号）。<br />领取用 QR Code 不可使用截图，请本人于现场出示预约网站的画面。<br />不可由他人代领（必须由会员本人领取）。<br />入场后无法领取。",
 memberBonusLink: "官方公告请见此处 ↗",
 memberBonusChip: "领取 Membership 特典",
+winnerJumpChip: "试音・击掌会",
 fanLetterBody: "现场也受理粉丝信。<br />尺寸请在一般信封大小（114mm×162mm）以内。<br />请在信封上写上收件成员的名字。<br />粉丝信将会珍重地交到成员手中。",
 fanLetterLink: "官方公告请见此处 ↗",
 winnerEventTitle: "试音・<br />演出后击掌会（中奖者适用）",
@@ -4815,10 +4824,10 @@ winnerScBody: "报到时间14:30〜14:55（主入口），预定15:00开始。<b
 winnerHtTitle: "演出后击掌会",
 winnerHtBody: "请于演出结束后20分钟内到主入口集合，预定于演出结束后约30〜45分钟开始。",
 winnerAccWithTitle: "持有当日票的观众",
-winnerAccWithBody: "试音中奖者：报到时间14:30〜14:55（主入口）。<br />击掌会中奖者：报到时间15:15〜15:50（主入口）。<br />演出结束后，请于20分钟内到主入口集合。",
+winnerAccWithBody: "<strong class=\"winner-acc-sub\">试音中奖者</strong>报到时间14:30〜14:55（主入口）。<br /><strong class=\"winner-acc-sub\">击掌会中奖者</strong>报到时间15:15〜15:50（主入口）。<br />演出结束后，请于20分钟内到主入口集合。",
 winnerAccWithoutTitle: "未持有当日票的观众",
-winnerAccWithoutBody: "试音中奖者：报到时间14:30〜14:55（主入口）。<br />击掌会中奖者：报到时间19:00〜19:25（主入口）。<br />演出结束后，请于20分钟内到主入口集合。",
-winnerBothNote: "同时中奖试音与击掌会的观众，请注意报到时间的重叠情况。",
+winnerAccWithoutBody: "<strong class=\"winner-acc-sub\">试音中奖者</strong>报到时间14:30〜14:55（主入口）。<br /><strong class=\"winner-acc-sub\">击掌会中奖者</strong>报到时间19:00〜19:25（主入口）。<br />演出结束后，请于20分钟内到主入口集合。",
+winnerBothNote: "致持有当日门票，且同时中奖试音与击掌会的观众。<br />击掌会的报到将于试音开始后开始。<br />试音预计约15〜20分钟（最长未满30分钟），因此根据目前的说明，报到应该会在试音结束后进行。",
 winnerIdBody: "本人确认需要电子票和带照片的指定身份证明原件。",
 winnerEventLink: "本人确认详细信息（官方） ↗",
 winnerEventNote19: "12月19日击掌会的时间正在确认中。",
