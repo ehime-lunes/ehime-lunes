@@ -1273,6 +1273,90 @@ min-height: 44px;
 .fc-list a .fc-ext { color: var(--accent-ink); flex: none; font-weight: 900; }
 .fc-soon { margin: 2px 0 8px; color: var(--ink-soft); font-size: 0.9rem; }
 
+/* M-02 アコーディオンの滑らかな開閉（掛け声リンク：公式テキスト／YouTube） */
+.fc-acc { margin-top: 14px; }
+.fanchant-card .fc-acc .fc-sub { margin: 0; }
+.fc-acc-btn {
+appearance: none;
+width: 100%;
+display: flex; align-items: center; justify-content: space-between; gap: 12px;
+background: var(--surface-2);
+border: 1.5px solid var(--line);
+border-radius: 12px;
+padding: 12px 16px;
+font: inherit;
+font-size: 1.02rem;
+font-weight: 800;
+color: var(--navy);
+text-align: left;
+cursor: pointer;
+min-height: 52px;
+}
+@media (prefers-color-scheme: dark) { .fc-acc-btn { color: var(--blue); } }
+.fc-acc-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.fc-acc-chev {
+flex: none;
+width: 10px; height: 10px;
+border-right: 2.5px solid var(--orange-ink);
+border-bottom: 2.5px solid var(--orange-ink);
+transform: rotate(45deg);
+transition: transform 0.35s ease;
+margin-right: 4px;
+}
+.fc-acc.open .fc-acc-chev { transform: rotate(225deg); }
+.fc-acc-panel {
+display: grid;
+grid-template-rows: 0fr;
+visibility: hidden;
+transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
+}
+.fc-acc.open .fc-acc-panel {
+grid-template-rows: 1fr;
+visibility: visible;
+transition: grid-template-rows 0.35s ease, visibility 0s;
+}
+.fc-acc-inner { overflow: hidden; min-height: 0; }
+.fc-acc-panel .fc-list { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) {
+.fc-acc-panel, .fc-acc.open .fc-acc-panel, .fc-acc-chev { transition: none; }
+}
+
+/* P-05 更新のお知らせ：ボックス内トップへ戻るボタン */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.updates-scroll-wrap { position: relative; }
+.updates-top-btn {
+position: absolute;
+right: 14px;
+bottom: 10px;
+z-index: 2;
+width: 40px; height: 40px;
+min-height: 40px;
+display: grid; place-items: center;
+background: var(--btn-main);
+color: #fff;
+border: none;
+border-radius: 50%;
+font: inherit;
+font-weight: 900;
+font-size: 1.05rem;
+line-height: 1;
+cursor: pointer;
+box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+opacity: 0;
+visibility: hidden;
+pointer-events: none;
+transform: translateY(6px);
+transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+}
+.updates-top-btn.visible {
+opacity: 1;
+visibility: visible;
+pointer-events: auto;
+transform: translateY(0);
+}
+.updates-top-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .updates-top-btn { transition: none; } }
+
 /* ===== リテイク調整2（2026-12-06）：見出し改行・私信組み替え・アプリ名マーカー ===== */
 .info-list .place .h3-sub, .shop .place .h3-sub { display: block; font-size: 0.82em; font-weight: 700; color: var(--ink-soft); margin-top: 1px; }
 .app-name { font-weight: 900; padding: 0 4px; background-image: linear-gradient(transparent 58%, var(--hl-orange) 58%, var(--hl-orange) 94%, transparent 94%); background-repeat: no-repeat; }
@@ -1497,8 +1581,9 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-11T07:00">2026.12.11 07:00</time></p></div>
-<div class="updates-scroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-11T11:15">2026.12.11 11:15</time></p></div>
+<div class="updates-scroll-wrap">
+<div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
 <li><time class="updates-date" datetime="2026-12-10">2026.12.10</time><span data-i18n="updates13">ライブ当日の必要物品ページのチェックリストに「LUNÉ Membership 会員証」を追加しました。本人確認で会員証の表示が必要です。</span></li>
 <li><time class="updates-date" datetime="2026-12-10">2026.12.10</time><span data-i18n="updates12">アクセスページの駐車場のご案内に「松山市役所前地下駐車場」を追加しました。</span></li>
@@ -1514,6 +1599,8 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 <li><time class="updates-date" datetime="2026-12-06">2026.12.06</time><span data-i18n="updates1">ペンライトの電池のご案内を訂正しました（単4電池3本）。<br />いよまつのおすすめも追加しました。</span></li>
 <li><time class="updates-date" datetime="2026-12-06">2026.12.06</time><span data-i18n="updates2">「ホーム画面への追加方法」のページを追加しました。</span></li>
 </ul>
+</div>
+<button type="button" class="updates-top-btn" id="updatesTopBtn"><span aria-hidden="true">↑</span><span class="visually-hidden" data-i18n="updatesBackTop">更新のお知らせの先頭へ戻る</span></button>
 </div>
 </div>
 
@@ -2376,7 +2463,9 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 <p data-i18n="fcNote2">この一覧は、公式で公開されている応援方法のすべてです。<br />公演のセットリストを示すものではありません。</p>
 <p data-i18n="fcNote3">このほかに、Weverseで応援方法が案内されている曲もあります。</p>
 <div class="fc-sort"><button type="button" id="fcSortBtn" aria-pressed="false"><span id="fcSortLabel">新しい順に並べ替え</span></button></div>
-<h4 class="fc-sub" data-i18n="fcTextTitle">文字で確認する（公式サイト）</h4>
+<div class="fc-acc" id="fcTextAcc">
+<h4 class="fc-sub"><button type="button" class="fc-acc-btn" aria-expanded="false" aria-controls="fcTextPanel"><span data-i18n="fcTextTitle">文字で確認する（公式サイト）（25曲）</span><span class="fc-acc-chev" aria-hidden="true"></span></button></h4>
+<div class="fc-acc-panel" id="fcTextPanel"><div class="fc-acc-inner">
 <ul class="fc-list" id="fcTextList">
 <li><a href="https://www.andteam-official.jp/fanchant/a32e26f93b99" target="_blank" rel="noopener">Under the skin<span class="fc-ext" aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.andteam-official.jp/fanchant/02a7c0b2737c" target="_blank" rel="noopener">Scent of you<span class="fc-ext" aria-hidden="true">↗</span></a></li>
@@ -2404,7 +2493,11 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 <li><a href="https://www.andteam-official.jp/fanchant/e39d540fe4c2" target="_blank" rel="noopener">Love Jang<span class="fc-ext" aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.andteam-official.jp/fanchant/5e11d2aa7e74" target="_blank" rel="noopener">Rush<span class="fc-ext" aria-hidden="true">↗</span></a></li>
 </ul>
-<h4 class="fc-sub" data-i18n="fcVideoTitle">動画で確認する（公式YouTube）</h4>
+</div></div>
+</div>
+<div class="fc-acc" id="fcVideoAcc">
+<h4 class="fc-sub"><button type="button" class="fc-acc-btn" aria-expanded="false" aria-controls="fcVideoPanel"><span data-i18n="fcVideoTitle">動画で確認する（公式YouTube）（20曲）</span><span class="fc-acc-chev" aria-hidden="true"></span></button></h4>
+<div class="fc-acc-panel" id="fcVideoPanel"><div class="fc-acc-inner">
 <ul class="fc-list" id="fcVideoList">
 <li><a href="https://www.youtube.com/watch?v=R3T9IGfBLkQ" target="_blank" rel="noopener">FIREWORK<span class="fc-ext" aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.youtube.com/watch?v=exoqy30ESmg" target="_blank" rel="noopener">Road Not Taken<span class="fc-ext" aria-hidden="true">↗</span></a></li>
@@ -2427,6 +2520,8 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 <li><a href="https://www.youtube.com/watch?v=a1IdRt_kXUk" target="_blank" rel="noopener">Good Boy<span class="fc-ext" aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.youtube.com/watch?v=ETfR2MjRlvY" target="_blank" rel="noopener">Love Jang<span class="fc-ext" aria-hidden="true">↗</span></a></li>
 </ul>
+</div></div>
+</div>
 </div>
 
 <div class="naisho-block" id="naisho-ess">
@@ -2907,8 +3002,8 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
         fcNote1: "We can't post the lyrics or the chants themselves here, so we're linking to the official fan chant guides instead.",
         fcNote2: "This list includes every fan chant guide officially published.<br />It does not indicate the concert setlist.",
         fcNote3: "Some other songs have fan chant guides on Weverse.",
-        fcTextTitle: "Read the guides (official website)",
-        fcVideoTitle: "Watch the guides (official YouTube)",
+        fcTextTitle: "Read the guides (official website) (25 songs)",
+        fcVideoTitle: "Watch the guides (official YouTube) (20 songs)",
         fcSoon: "We'll add a guide to printing the official pages and creating a YouTube playlist at a later date.",
         essPaperNote: "<strong>Tickets are paper tickets only.</strong>",
         essPhoneNote: "You will use your phone to receive your membership (except upgrades) and for merch purchases.<br />Don't forget your phone, too.",
@@ -3046,6 +3141,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
         linkTh: "Official Threads<small>@ehime_lunes</small>",
         copyBtn: "Copy hashtags",
         updatesTitle: "Updates",
+        updatesBackTop: "Back to the top of the updates",
         lastUpdatedLabel: "Last updated",
         updates1: "Corrected the penlight battery info (3 AAA batteries) and added Iyomatsu's tips.",
         updates2: "Added a page explaining how to add this site to your home screen.",
@@ -3475,8 +3571,8 @@ fcTitle: "응원법 확인",
 fcNote1: "가사나 응원법 내용은 게재할 수 없어, 공식 응원법 링크로 안내해 드립니다.",
 fcNote2: "이 목록은 공식으로 공개된 응원법의 전부입니다.<br />공연 세트리스트를 나타내는 것은 아닙니다.",
 fcNote3: "이 외에도 Weverse에서 응원법이 안내된 곡이 있습니다.",
-fcTextTitle: "글로 확인하기 (공식 사이트)",
-fcVideoTitle: "영상으로 확인하기 (공식 YouTube)",
+fcTextTitle: "글로 확인하기 (공식 사이트) (25곡)",
+fcVideoTitle: "영상으로 확인하기 (공식 YouTube) (20곡)",
 fcSoon: "공식 페이지 인쇄 방법과 YouTube 재생목록 만드는 방법은 추후 안내를 추가하겠습니다.",
 essPaperNote: "<strong>티켓은 종이 티켓만 가능합니다.</strong>",
 essPhoneNote: "멤버십 수령(업그레이드 제외)과 굿즈 구매 시 스마트폰을 사용합니다.<br />스마트폰도 잊지 마세요.",
@@ -3614,6 +3710,7 @@ linkIg: "공식 Instagram<small>@ehime_lunes</small>",
 linkTh: "공식 Threads<small>@ehime_lunes</small>",
 copyBtn: "해시태그 복사",
 updatesTitle: "업데이트 소식",
+updatesBackTop: "업데이트 소식 맨 위로 돌아가기",
 lastUpdatedLabel: "최종 업데이트",
 updates1: "펜라이트 배터리 안내를 정정했습니다 (AAA 배터리 3개).<br />이요마츠의 추천 팁도 추가했습니다.",
 updates2: "「홈 화면에 추가하는 방법」 페이지를 추가했습니다.",
@@ -4043,8 +4140,8 @@ fcTitle: "確認應援方法",
 fcNote1: "由於無法刊登歌詞與應援內容，這裡以官方應援方法的連結為大家導覽。",
 fcNote2: "這份清單是官方公開的全部應援方法。<br />並不代表演出的歌單。",
 fcNote3: "此外，也有部分歌曲的應援方法在 Weverse 上公布。",
-fcTextTitle: "以文字確認（官方網站）",
-fcVideoTitle: "以影片確認（官方 YouTube）",
+fcTextTitle: "以文字確認（官方網站）（25首）",
+fcVideoTitle: "以影片確認（官方 YouTube）（20首）",
 fcSoon: "官方頁面的列印方式與 YouTube 播放清單的建立方法，將於日後追加說明。",
 essPaperNote: "<strong>門票僅限紙本票。</strong>",
 essPhoneNote: "領取會員資格（升級除外）與購買周邊商品時會用到手機。<br />手機也別忘了帶。",
@@ -4182,6 +4279,7 @@ linkIg: "官方 Instagram<small>@ehime_lunes</small>",
 linkTh: "官方 Threads<small>@ehime_lunes</small>",
 copyBtn: "複製 Hashtag",
 updatesTitle: "更新公告",
+updatesBackTop: "回到更新公告最上方",
 lastUpdatedLabel: "最後更新",
 updates1: "更正了手燈電池的說明（AAA電池3顆）。<br />也新增了いよまつ的推薦小提示。",
 updates2: "新增了「加入主畫面的方法」頁面。",
@@ -4467,6 +4565,7 @@ navEssentials: "必备物品<small>当天携带清单</small>",
 navFood: "美食推荐<small>爱媛美食</small>",
 navApps: "点这里就能看到推荐 App 列表哦！",
 updatesTitle: "更新公告",
+updatesBackTop: "回到更新公告最上方",
 lastUpdatedLabel: "最后更新",
 updates1: "更正了应援棒电池的说明（AAA电池3节）。<br />也新增了いよまつ的推荐小提示。",
 updates2: "新增了「添加到主屏幕的方法」页面。",
@@ -4879,8 +4978,8 @@ fcTitle: "确认应援方法",
 fcNote1: "由于无法刊登歌词与应援内容，这里以官方应援方法的链接为大家导览。",
 fcNote2: "这份清单是官方公开的全部应援方法。<br />并不代表演出的歌单。",
 fcNote3: "此外，也有部分歌曲的应援方法在 Weverse 上公布。",
-fcTextTitle: "以文字确认（官方网站）",
-fcVideoTitle: "以视频确认（官方 YouTube）",
+fcTextTitle: "以文字确认（官方网站）（25首）",
+fcVideoTitle: "以视频确认（官方 YouTube）（20首）",
 fcSoon: "官方页面的打印方式与 YouTube 播放列表的创建方法，将于日后追加说明。",
 essPaperNote: "<strong>门票仅限纸质票。</strong>",
 essPhoneNote: "领取会员资格（升级除外）与购买周边商品时会用到手机。<br />手机也别忘了带。",
@@ -5481,6 +5580,33 @@ btn.addEventListener('click', function () { newest = !newest; render(); });
 document.querySelectorAll('.lang-bar button[data-lang]').forEach(function (b) {
 b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); render(); });
 });
+})();
+</script>
+<script>
+(function () {
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // M-02 アコーディオンの滑らかな開閉（掛け声リンク：公式テキスト／YouTubeを独立に開閉）
+  document.querySelectorAll('.fc-acc').forEach(function (acc) {
+    var btn = acc.querySelector('.fc-acc-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var open = acc.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  // P-05 更新のお知らせ：ボックス内トップへ戻るボタン
+  var box = document.getElementById('updatesScroll');
+  var topBtn = document.getElementById('updatesTopBtn');
+  if (box && topBtn) {
+    function updateTopBtn() {
+      topBtn.classList.toggle('visible', box.scrollTop > 40);
+    }
+    box.addEventListener('scroll', updateTopBtn, { passive: true });
+    topBtn.addEventListener('click', function () {
+      box.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    updateTopBtn();
+  }
 })();
 </script>
 <script data-goatcounter="https://ehime-lunes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
