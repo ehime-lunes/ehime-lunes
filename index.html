@@ -487,6 +487,40 @@ font-weight: 700;
 margin-top: 4px;
 }
 .route-total span { color: var(--accent-ink);}
+/* P-07 ステップ表示: アクセス手順を番号付きステップ＋接続線に */
+.route .route-steps { counter-reset: route-step; margin-top: 14px;}
+.route .route-steps li { counter-increment: route-step; padding: 2px 0 20px 46px;}
+.route .route-steps li:last-child { padding-bottom: 6px;}
+.route .route-steps li::before {
+left: 13px; top: 35px; bottom: 4px;
+width: 3px;
+border-radius: 999px;
+background: var(--orange);
+opacity: 0.4;
+}
+.route .route-steps .dot {
+top: 0;
+width: 29px; height: 29px;
+border: none;
+background: var(--orange);
+display: grid;
+place-items: center;
+box-shadow: 0 0 0 4px color-mix(in srgb, var(--orange) 18%, transparent);
+}
+.route .route-steps .dot::before {
+content: counter(route-step);
+font-size: 0.92rem;
+font-weight: 800;
+line-height: 1;
+color: #40260a;
+}
+.route .route-steps li.goal .dot {
+background: var(--btn-main);
+box-shadow: 0 0 0 4px color-mix(in srgb, var(--btn-main) 20%, transparent);
+}
+.route .route-steps li.goal .dot::before { color: #fff;}
+.route .route-steps .where { font-size: 1.02rem; line-height: 1.5;}
+.route .route-steps .how { margin-top: 2px; line-height: 1.7;}
 
 .note-box {
 background: var(--warn-bg);
@@ -1581,7 +1615,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-11T11:15">2026.12.11 11:15</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-11T11:19">2026.12.11 11:19</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
