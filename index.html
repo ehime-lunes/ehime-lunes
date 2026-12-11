@@ -1615,7 +1615,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-11T11:52">2026.12.11 11:52</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-11T18:00">2026.12.11 18:00</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
@@ -5509,13 +5509,13 @@ document.body.removeChild(ta);
     if (code >= 95) return 'thunder';
     return 'cloud';
   }
-  // 埋め込み予報（2026-12-11 07:00 JST取得、松山、出典：Open-Meteo）― 公開ページで外部通信がブロックされても即時表示するためのスナップショット
+  // 埋め込み予報（2026-12-11 18:00 JST取得、松山、出典：Open-Meteo）― 公開ページで外部通信がブロックされても即時表示するためのスナップショット
   var SNAPSHOT = {
     time: ['2026-12-11', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17'],
-    weather_code: [51, 3, 55, 63, 2, 3, 53],
-    temperature_2m_max: [15.8, 14.7, 16.3, 14.3, 10.8, 13.4, 15.8],
-    temperature_2m_min: [11.6, 9.0, 8.9, 10.9, 7.1, 6.4, 9.6],
-    precipitation_probability_max: [98, 4, 93, 100, 12, 37, 88]
+    weather_code: [51, 2, 63, 63, 2, 51, 51],
+    temperature_2m_max: [15.4, 14.5, 15.3, 14.9, 12.0, 12.5, 16.9],
+    temperature_2m_min: [11.8, 8.7, 8.5, 10.7, 7.9, 7.9, 10.2],
+    precipitation_probability_max: [100, 0, 95, 97, 10, 56, 95]
   };
   var data = SNAPSHOT;
   var isSnapshot = true;
