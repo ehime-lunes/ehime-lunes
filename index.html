@@ -1530,6 +1530,107 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 .tt-box-tight { border-color: var(--burgundy); background: var(--pink-soft); }
 .tt-box-easy { border-color: var(--blue); background: var(--sky-bg); }
 .tt-basis { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 0.9rem; }
+
+/* ===== 動きUI M-01／M-03／M-04（2026-12-13）場所ごとに反応は1種類だけ ===== */
+/* M-03 セグメント切り替え：交通手段タブの選択中ピルがスライドする（静止時の見た目は従来どおり） */
+.tabs { position: relative; }
+.tabs-indicator {
+position: absolute; left: 0; top: 0; z-index: 0;
+border-radius: 999px;
+background: var(--btn-main);
+opacity: 0;
+pointer-events: none;
+}
+.tabs.seg-ready .tabs-indicator {
+opacity: 1;
+transition: transform 0.28s ease, width 0.28s ease, height 0.28s ease;
+}
+.tabs.seg-instant .tabs-indicator { transition: none; }
+.tabs button { position: relative; z-index: 1; }
+.tabs [role="tab"] { transition: background-color 0.28s ease, color 0.18s ease, border-color 0.28s ease; }
+.tabs [role="tab"][aria-selected="true"] { transition: background-color 0.28s ease, color 0.18s ease 0.1s, border-color 0.28s ease; }
+.tabs.seg-ready [role="tab"][aria-selected="true"] { background: transparent; }
+
+/* M-01 ボタン押下の沈み込み：画面が変わる主要ボタンと外部リンクボタンだけ（チップ・ジャンプ・アコーディオンには付けない） */
+.quick-nav a:not(.nav-apps),
+.quick-nav a.nav-apps .nav-apps-bubble,
+.back-btn,
+.cal-btn,
+.store-links a,
+.link-list a,
+.fc-list a,
+.feedback-btn,
+.gmap-open-btn,
+.event-official a {
+transition: transform 0.12s ease;
+}
+.quick-nav a:not(.nav-apps):active,
+.quick-nav a.nav-apps:active .nav-apps-bubble,
+.back-btn:active,
+.cal-btn:active,
+.store-links a:active,
+.link-list a:active,
+.fc-list a:active,
+.feedback-btn:active,
+.gmap-open-btn:active,
+.event-official a:active {
+transform: translateY(1px) scale(0.98);
+}
+
+/* M-04 チェック反応：持ち物チェックリストだけ、チェックマークが描かれる */
+.ess-cb + .ess-check {
+position: relative;
+color: transparent;
+transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.ess-cb:checked + .ess-check { color: transparent; }
+.ess-cb + .ess-check::after {
+content: "";
+position: absolute;
+left: 50%; top: 50%;
+width: 11px; height: 6px;
+border-left: 2.6px solid #fff;
+border-bottom: 2.6px solid #fff;
+border-bottom-left-radius: 1px;
+transform: translate(-50%, -64%) rotate(-45deg);
+clip-path: inset(0 100% 0 0);
+opacity: 0;
+transition: opacity 0.12s ease;
+}
+.ess-cb:checked + .ess-check::after {
+clip-path: inset(0 0 0 0);
+opacity: 1;
+transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+.tabs.seg-ready .tabs-indicator,
+.tabs [role="tab"],
+.tabs [role="tab"][aria-selected="true"],
+.quick-nav a:not(.nav-apps),
+.quick-nav a.nav-apps .nav-apps-bubble,
+.back-btn,
+.cal-btn,
+.store-links a,
+.link-list a,
+.fc-list a,
+.feedback-btn,
+.gmap-open-btn,
+.event-official a,
+.ess-cb + .ess-check,
+.ess-cb + .ess-check::after,
+.ess-cb:checked + .ess-check::after { transition: none; }
+.quick-nav a:not(.nav-apps):active,
+.quick-nav a.nav-apps:active .nav-apps-bubble,
+.back-btn:active,
+.cal-btn:active,
+.store-links a:active,
+.link-list a:active,
+.fc-list a:active,
+.feedback-btn:active,
+.gmap-open-btn:active,
+.event-official a:active { transform: none; }
+}
 </style>
 </head>
 <body>
@@ -1631,7 +1732,7 @@ html[lang="en"] .tt-box h3 { font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-13T05:30">2026.12.13 05:30</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-13T12:29">2026.12.13 12:29</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
@@ -5779,6 +5880,52 @@ b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); re
     });
     updateTopBtn();
   }
+})();
+</script>
+<script>
+(function () {
+  // M-03 セグメント切り替え：交通手段タブの選択中インジケーターをスライドさせる（タブの開閉動作は従来どおり）
+  var tabsEl = document.querySelector('.tabs');
+  if (!tabsEl) return;
+  var ind = document.createElement('span');
+  ind.className = 'tabs-indicator';
+  ind.setAttribute('aria-hidden', 'true');
+  tabsEl.insertBefore(ind, tabsEl.firstChild);
+  function place(animate) {
+    var sel = tabsEl.querySelector('[role="tab"][aria-selected="true"]');
+    if (!sel || !sel.offsetWidth || !sel.offsetHeight) return;
+    if (!animate) tabsEl.classList.add('seg-instant');
+    ind.style.width = sel.offsetWidth + 'px';
+    ind.style.height = sel.offsetHeight + 'px';
+    ind.style.transform = 'translate(' + sel.offsetLeft + 'px,' + sel.offsetTop + 'px)';
+    if (!tabsEl.classList.contains('seg-ready')) {
+      void ind.offsetWidth;
+      tabsEl.classList.add('seg-ready');
+    }
+    if (!animate) {
+      void ind.offsetWidth;
+      tabsEl.classList.remove('seg-instant');
+    }
+  }
+  tabsEl.querySelectorAll('[role="tab"]').forEach(function (tab) {
+    tab.addEventListener('click', function () { place(true); });
+  });
+  // 言語切替でタブ幅が変わる／ビュー表示で寸法が取れるようになる場面では、スライドなしで合わせ直す
+  document.querySelectorAll('.lang-bar button[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { requestAnimationFrame(function () { place(false); }); });
+  });
+  var accessEl = document.getElementById('access');
+  if (accessEl && window.MutationObserver) {
+    new MutationObserver(function () { place(false); }).observe(accessEl, { attributes: true, attributeFilter: ['hidden'] });
+  }
+  var resizeQueued = false;
+  window.addEventListener('resize', function () {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(function () { resizeQueued = false; place(false); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(false); });
+  place(false);
 })();
 </script>
 <script data-goatcounter="https://ehime-lunes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
