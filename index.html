@@ -1509,6 +1509,7 @@ transition: grid-template-rows 0.35s ease, visibility 0s;
 }
 .fc-acc-inner { overflow: hidden; min-height: 0; }
 .fc-acc-panel .fc-list { margin-top: 8px; }
+.fc-acc-panel .fc-howto { margin: 10px 4px 2px; }
 @media (prefers-reduced-motion: reduce) {
 .fc-acc-panel, .fc-acc.open .fc-acc-panel, .fc-acc-chev { transition: none; }
 }
@@ -1910,10 +1911,11 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T18:37">2026.12.14 18:37</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T18:50">2026.12.14 18:50</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
+<li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><span data-i18n="updates22">掛け声の印刷方法とYouTubeマイリストの作り方を追加しました。</span></li>
 <li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><a class="updates-link" href="#seat-map" data-i18n="updates21">公演情報の下に座席表（目安）を追加しました。</a></li>
 <li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><span data-i18n="updates20">街頭ビジョン広告の放映が決定しました。</span></li>
 <li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><span data-i18n="updates19">GLOBAL会員先行チケットの引換案内を追加しました。</span></li>
@@ -2896,7 +2898,6 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 
 <div class="card fanchant-card" id="ess-fanchant">
 <h3 data-i18n="fcTitle">掛け声の確認</h3>
-<p class="fc-soon" data-i18n="fcSoon">公式ページの印刷方法と、YouTubeプレイリストの作り方は、後日ご案内を追加します。</p>
 <p data-i18n="fcNote1">歌詞や掛け声の内容は掲載できないため、公式の応援方法へのリンクでご案内しています。</p>
 <p data-i18n="fcNote2">この一覧は、公式で公開されている応援方法のすべてです。<br />公演のセットリストを示すものではありません。</p>
 <p data-i18n="fcNote3">このほかに、Weverseで応援方法が案内されている曲もあります。</p>
@@ -2958,6 +2959,18 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 <li><a href="https://www.youtube.com/watch?v=a1IdRt_kXUk" target="_blank" rel="noopener">Good Boy<span class="fc-ext" aria-hidden="true">↗</span></a></li>
 <li><a href="https://www.youtube.com/watch?v=ETfR2MjRlvY" target="_blank" rel="noopener">Love Jang<span class="fc-ext" aria-hidden="true">↗</span></a></li>
 </ul>
+</div></div>
+</div>
+<div class="fc-acc" id="fcPrintAcc">
+<h4 class="fc-sub"><button type="button" class="fc-acc-btn" aria-expanded="false" aria-controls="fcPrintPanel"><span data-i18n="fcPrintTitle">公式テキストの印刷方法（個人利用のみ）</span><span class="fc-acc-chev" aria-hidden="true"></span></button></h4>
+<div class="fc-acc-panel" id="fcPrintPanel"><div class="fc-acc-inner">
+<p class="fc-howto" data-i18n="fcPrintBody">公式テキストは、個人で楽しむ範囲でのみ印刷してください。<br />印刷したものを配ったり、SNS等に載せたりしないでください。<br />1. 上の公式テキストリンクを開きます。<br />2. スマートフォンでPDFとして保存します（保存方法は「iPhone Webページ PDF 保存」「Android Webページ PDF 保存」で検索してください）。<br />3. コンビニ印刷アプリにPDFを登録します（セブン-イレブンは「かんたんnetprint」、ローソン・ファミリーマートは「ネットワークプリント」）。<br />4. 店頭のマルチコピー機で印刷します。</p>
+</div></div>
+</div>
+<div class="fc-acc" id="fcPlaylistAcc">
+<h4 class="fc-sub"><button type="button" class="fc-acc-btn" aria-expanded="false" aria-controls="fcPlaylistPanel"><span data-i18n="fcPlaylistTitle">YouTubeマイリストの作り方</span><span class="fc-acc-chev" aria-hidden="true"></span></button></h4>
+<div class="fc-acc-panel" id="fcPlaylistPanel"><div class="fc-acc-inner">
+<p class="fc-howto" data-i18n="fcPlaylistBody">1. 上のYouTubeリンクを開きます。<br />2. 動画の下の「保存」から、新しい再生リストを作って追加します。<br />3. 掛け声を確認したい曲を、同じ再生リストに追加していきます。<br />オフライン保存はYouTube Premium会員のみの機能です。<br />Premiumの方は、事前にダウンロードしておくと会場周辺でも安心です。<br />無料の方は、再生リストを保存しておき、電波の良い場所で開いてください。</p>
 </div></div>
 </div>
 </div>
@@ -3475,6 +3488,10 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         fcTextTitle: "Read the guides (official website) (25 songs)",
         fcVideoTitle: "Watch the guides (official YouTube) (20 songs)",
         fcSoon: "We'll add a guide to printing the official pages and creating a YouTube playlist at a later date.",
+        fcPrintTitle: "How to print the official text (personal use only)",
+        fcPrintBody: "Please print the official text only for your own personal enjoyment.<br />Do not hand out printed copies or post them on social media or elsewhere.<br />1. Open one of the official text links above.<br />2. Save it as a PDF on your smartphone (search for \"iPhone save webpage as PDF\" or \"Android save webpage as PDF\" to see how).<br />3. Register the PDF in a convenience-store printing app (\"かんたんnetprint\" for 7-Eleven; \"ネットワークプリント\" for Lawson and FamilyMart).<br />4. Print it at the multi-copy machine in the store.",
+        fcPlaylistTitle: "How to make a YouTube playlist",
+        fcPlaylistBody: "1. Open one of the YouTube links above.<br />2. Tap \"Save\" below the video, create a new playlist, and add the video to it.<br />3. Keep adding the songs whose fan chants you want to check to the same playlist.<br />Offline saving is available only to YouTube Premium members.<br />If you have Premium, downloading in advance will give you peace of mind around the venue.<br />If you use the free version, save the playlist and open it where you have a good signal.",
         essPaperNote: "<strong>Tickets are paper tickets only.</strong>",
         essPhoneNote: "You will use your phone to receive your membership (except upgrades) and for merch purchases.<br />Don't forget your phone, too.",
         essIdNote: "<strong>About ID checks</strong>: Upgrade ticket holders will always have their ID checked.<br />General ticket holders may also be checked at random.<br />Please don't forget to bring your ID.",
@@ -3672,6 +3689,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         updates17: "Added photos of the venue exterior.",
         updates18: "Added an introduction to the Matsuyama Castle hospitality event.",
         seatMapTitle: "Seating chart (approximate)",
+        updates22: "Added how to print the fan chant guides and how to make a YouTube playlist.",
         updates21: "Added a seating chart (approximate) below the concert information.",
         updates20: "The street vision ad screenings have been confirmed.",
         updates19: "Added information on picking up GLOBAL Membership presale tickets.",
@@ -4131,6 +4149,10 @@ fcNote3: "이 외에도 Weverse에서 응원법이 안내된 곡이 있습니다
 fcTextTitle: "글로 확인하기 (공식 사이트) (25곡)",
 fcVideoTitle: "영상으로 확인하기 (공식 YouTube) (20곡)",
 fcSoon: "공식 페이지 인쇄 방법과 YouTube 재생목록 만드는 방법은 추후 안내를 추가하겠습니다.",
+fcPrintTitle: "공식 텍스트 인쇄 방법 (개인 이용만 가능)",
+fcPrintBody: "공식 텍스트는 개인적으로 즐기는 범위 내에서만 인쇄해 주세요.<br />인쇄한 것을 나눠주거나 SNS 등에 올리지 말아 주세요.<br />1. 위의 공식 텍스트 링크를 엽니다.<br />2. 스마트폰에서 PDF로 저장합니다 (저장 방법은 \"iPhone 웹페이지 PDF 저장\", \"Android 웹페이지 PDF 저장\"으로 검색해 주세요).<br />3. 편의점 인쇄 앱에 PDF를 등록합니다 (세븐일레븐은 「かんたんnetprint」, 로손·패밀리마트는 「ネットワークプリント」).<br />4. 매장의 멀티복사기에서 인쇄합니다.",
+fcPlaylistTitle: "YouTube 재생목록 만드는 방법",
+fcPlaylistBody: "1. 위의 YouTube 링크를 엽니다.<br />2. 동영상 아래의 「저장」에서 새 재생목록을 만들어 추가합니다.<br />3. 응원법을 확인하고 싶은 곡을 같은 재생목록에 계속 추가합니다.<br />오프라인 저장은 YouTube Premium 회원만 이용할 수 있는 기능입니다.<br />Premium 회원은 미리 다운로드해 두면 공연장 주변에서도 안심할 수 있습니다.<br />무료 이용자는 재생목록을 저장해 두고, 신호가 좋은 장소에서 열어 주세요.",
 essPaperNote: "<strong>티켓은 종이 티켓만 가능합니다.</strong>",
 essPhoneNote: "멤버십 수령(업그레이드 제외)과 굿즈 구매 시 스마트폰을 사용합니다.<br />스마트폰도 잊지 마세요.",
 essIdNote: "<strong>본인 확인 안내</strong>: 업그레이드 티켓 소지자는 반드시 본인 확인이 있습니다.<br />일반 티켓 소지자도 무작위로 본인 확인이 진행될 수 있습니다.<br />신분증을 잊지 마세요.",
@@ -4328,6 +4350,7 @@ updates16: "시간표 페이지의 하이터치회 검증을, 접수 시간 확�
 updates17: "공연장 외관 사진을 추가했습니다.",
 updates18: "마쓰야마성 환대 이벤트 소개를 추가했습니다.",
 seatMapTitle: "좌석표 (대략적인 배치)",
+updates22: "응원법 인쇄 방법과 YouTube 재생목록 만드는 방법을 추가했습니다.",
 updates21: "공연 정보 아래에 좌석표(대략적인 배치)를 추가했습니다.",
 updates20: "거리 비전 광고 상영이 확정되었습니다.",
 updates19: "GLOBAL 회원 선행 티켓 교환 안내를 추가했습니다.",
@@ -4787,6 +4810,10 @@ fcNote3: "此外，也有部分歌曲的應援方法在 Weverse 上公布。",
 fcTextTitle: "以文字確認（官方網站）（25首）",
 fcVideoTitle: "以影片確認（官方 YouTube）（20首）",
 fcSoon: "官方頁面的列印方式與 YouTube 播放清單的建立方法，將於日後追加說明。",
+fcPrintTitle: "官方文字的列印方式（僅限個人使用）",
+fcPrintBody: "官方文字僅供個人欣賞範圍內列印。<br />請勿發放列印品，或將其刊載於 SNS 等處。<br />1. 開啟上方的官方文字連結。<br />2. 在智慧型手機上儲存為 PDF（儲存方式請搜尋「iPhone 網頁 PDF 儲存」「Android 網頁 PDF 儲存」）。<br />3. 將 PDF 登錄至便利商店列印 App（7-Eleven 為「かんたんnetprint」，Lawson・FamilyMart 為「ネットワークプリント」）。<br />4. 在店內的多功能影印機列印。",
+fcPlaylistTitle: "YouTube 播放清單的建立方法",
+fcPlaylistBody: "1. 開啟上方的 YouTube 連結。<br />2. 從影片下方的「儲存」建立新的播放清單並加入。<br />3. 將想確認應援方法的歌曲，陸續加入同一個播放清單。<br />離線儲存是 YouTube Premium 會員專屬功能。<br />Premium 會員事先下載好，在會場周邊也能安心。<br />免費版使用者請先儲存播放清單，並在訊號良好的地方開啟。",
 essPaperNote: "<strong>門票僅限紙本票。</strong>",
 essPhoneNote: "領取會員資格（升級除外）與購買周邊商品時會用到手機。<br />手機也別忘了帶。",
 essIdNote: "<strong>關於本人確認</strong>：持升級票的觀眾一定會進行本人確認。<br />一般觀眾也可能隨機進行本人確認。<br />請勿忘記攜帶身分證明文件。",
@@ -4984,6 +5011,7 @@ updates16: "已配合報到時間的確定，更新時刻表頁面的擊掌會�
 updates17: "已新增會場外觀照片。",
 updates18: "已新增松山城迎賓活動的介紹。",
 seatMapTitle: "座位表（示意圖）",
+updates22: "新增了應援方法的列印方式與 YouTube 播放清單的建立方法。",
 updates21: "已在公演資訊下方新增座位表（示意圖）。",
 updates20: "街頭螢幕廣告播出已確定。",
 updates19: "已新增 GLOBAL 會員先行門票兌換的說明。",
@@ -5290,6 +5318,7 @@ updates16: "已配合报到时间的确定，更新时刻表页面的击掌会�
 updates17: "已新增会场外观照片。",
 updates18: "已新增松山城迎宾活动的介绍。",
 seatMapTitle: "座位表（示意图）",
+updates22: "新增了应援方法的打印方法与 YouTube 播放列表的创建方法。",
 updates21: "已在公演信息下方新增座位表（示意图）。",
 updates20: "街头大屏广告播出已确定。",
 updates19: "已新增 GLOBAL 会员先行门票兑换的说明。",
@@ -5761,6 +5790,10 @@ fcNote3: "此外，也有部分歌曲的应援方法在 Weverse 上公布。",
 fcTextTitle: "以文字确认（官方网站）（25首）",
 fcVideoTitle: "以视频确认（官方 YouTube）（20首）",
 fcSoon: "官方页面的打印方式与 YouTube 播放列表的创建方法，将于日后追加说明。",
+fcPrintTitle: "官方文字的打印方法（仅限个人使用）",
+fcPrintBody: "官方文字仅可在个人欣赏范围内打印。<br />请勿分发打印品，或将其发布到 SNS 等平台。<br />1. 打开上方的官方文字链接。<br />2. 在智能手机上保存为 PDF（保存方法请搜索「iPhone 网页 PDF 保存」「Android 网页 PDF 保存」）。<br />3. 将 PDF 注册到便利店打印 App（7-Eleven 为「かんたんnetprint」，Lawson・FamilyMart 为「ネットワークプリント」）。<br />4. 在店内的多功能复印机上打印。",
+fcPlaylistTitle: "YouTube 播放列表的创建方法",
+fcPlaylistBody: "1. 打开上方的 YouTube 链接。<br />2. 从视频下方的「保存」创建新的播放列表并添加。<br />3. 将想确认应援方法的歌曲，陆续添加到同一个播放列表中。<br />离线保存是 YouTube Premium 会员专属功能。<br />Premium 会员提前下载好，在会场周边也能安心。<br />免费版用户请先保存播放列表，并在信号良好的地方打开。",
 essPaperNote: "<strong>门票仅限纸质票。</strong>",
 essPhoneNote: "领取会员资格（升级除外）与购买周边商品时会用到手机。<br />手机也别忘了带。",
 essIdNote: "<strong>关于身份确认</strong>：持升级票的观众一定会进行身份确认。<br />一般观众也可能随机进行身份确认。<br />请勿忘记携带身份证件。",
