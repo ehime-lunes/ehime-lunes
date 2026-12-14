@@ -868,6 +868,8 @@ padding-bottom: 8px;
 .hero-gmap .hero-gmap-chip { text-decoration: none; max-width: 100%; justify-content: center; text-align: center; font-size: clamp(0.7rem, 3.05vw, 0.92rem); padding: 9px 12px; }
 html[lang="en"] .hero-gmap .hero-gmap-chip { font-size: clamp(0.62rem, 2.75vw, 0.88rem); }
 .hero-gmap-note { margin: 6px 2px 0; font-size: 0.72rem; line-height: 1.5; color: var(--ink-soft); }
+.hero-gmap-walk { margin: 2px 2px 0; font-size: 0.72rem; line-height: 1.5; color: var(--ink-soft); }
+.walk-ic { width: 1.3em; height: 1.3em; vertical-align: -0.32em; margin-right: 0.1em; color: var(--orange-ink); }
 .deco { position: absolute; pointer-events: none; z-index: 0; }
 .deco-cloud-l { left: -12px; top: 2px; width: 92px; }
 .deco-cloud-tr { right: 118px; top: -8px; width: 104px; }
@@ -1825,7 +1827,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 <div class="hero-title-wrap">
 <h1 data-i18n="heroTitle"><span class="h1-welcome">愛媛へ、ようこそ！</span><br /><span class="h1-sub">公演の日のご案内</span></h1>
 <svg class="hero-mountains" viewBox="0 0 320 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 L46 20 L78 30 L118 12 L146 24 L186 6 L214 20 L248 14 L320 30 L320 40 L0 40 Z" fill="#cfe7f8" opacity="0.55"/><path d="M0 34 L46 20 L78 30 L118 12 L146 24 L186 6 L214 20 L248 14 L320 30" fill="none" stroke="#8fbde6" stroke-width="2"/></svg>
-<div class="hero-gmap"><a class="jump-chip hero-gmap-chip" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%9D%BE%E5%B1%B1%E5%B8%82%E6%B0%91%E4%BC%9A%E9%A4%A8" target="_blank" rel="noopener"><span data-i18n="heroGmapChip">会場までのGoogleマップはこちら</span><span aria-hidden="true">↗</span></a><p class="hero-gmap-note" data-i18n="heroGmapNote">松山市民会館をゴールに設定しています。</p></div>
+<div class="hero-gmap"><a class="jump-chip hero-gmap-chip" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%9D%BE%E5%B1%B1%E5%B8%82%E6%B0%91%E4%BC%9A%E9%A4%A8" target="_blank" rel="noopener"><span data-i18n="heroGmapChip">会場までのGoogleマップはこちら</span><span aria-hidden="true">↗</span></a><p class="hero-gmap-note" data-i18n="heroGmapNote">松山市民会館をゴールに設定しています。</p><p class="hero-gmap-walk" data-i18n="heroGmapWalk">【<svg class='walk-ic' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><circle cx='14' cy='4.4' r='2.7' fill='currentColor'/><path d='M12.6 8.2 10.7 12.4M12.2 9.6 15.2 11.4M12 9.8 9.2 11.6M10.7 12.4 13.9 15.2 13.3 20M10.7 12.4 7.9 15 5.4 19.2' fill='none' stroke='currentColor' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg>徒歩】を選択し【▲開始】で利用可能です。</p></div>
 </div>
 </div>
 <div class="hero-intro">
@@ -1920,7 +1922,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T23:17">2026.12.14 23:17</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T23:53">2026.12.14 23:53</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
@@ -3279,6 +3281,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         heroLead: "Made for the &TEAM concerts in Ehime,<br />brought to you by the LUNÉ EHIME WELCOME PROJECT — a local guide for the day.",
         heroGmapChip: "Google Maps directions to the venue",
         heroGmapNote: "Destination is set to Matsuyama Civic Hall.",
+        heroGmapWalk: "Select 【<svg class='walk-ic' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><circle cx='14' cy='4.4' r='2.7' fill='currentColor'/><path d='M12.6 8.2 10.7 12.4M12.2 9.6 15.2 11.4M12 9.8 9.2 11.6M10.7 12.4 13.9 15.2 13.3 20M10.7 12.4 7.9 15 5.4 19.2' fill='none' stroke='currentColor' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg>Walking】, then tap 【▲ Start】.",
         heroPointAccess: "How to get to the venue and useful tips for the day,<br />all in one place.",
         heroPointHome: "Add it to your home screen and check it in a tap!",
         ticketIssueBar: "Ticket pickup for both Ehime shows starts at 1 PM at Loppi!",
@@ -3946,6 +3949,7 @@ heroTitle: "<span class=\"h1-welcome\">에히메에 오신 것을 환영합니�
 heroLead: "&TEAM의 에히메 공연에 맞춰,<br />LUNÉ EHIME WELCOME PROJECT가 전해 드리는 현지 안내 페이지입니다.",
 heroGmapChip: "공연장까지 Google 지도 길찾기",
 heroGmapNote: "목적지는 마쓰야마 시민회관으로 설정되어 있습니다.",
+heroGmapWalk: "【<svg class='walk-ic' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><circle cx='14' cy='4.4' r='2.7' fill='currentColor'/><path d='M12.6 8.2 10.7 12.4M12.2 9.6 15.2 11.4M12 9.8 9.2 11.6M10.7 12.4 13.9 15.2 13.3 20M10.7 12.4 7.9 15 5.4 19.2' fill='none' stroke='currentColor' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg>도보】 선택 후 【▲ 시작】을 누르세요.",
 heroPointAccess: "공연장 가는 방법과,<br />공연 당일에 도움이 되는 정보를 정리했습니다.",
 heroPointHome: "홈 화면에 추가하면 바로 확인할 수 있습니다!",
 ticketIssueBar: "에히메 공연 양일 티켓 발권, 13시부터 Loppi에서 시작!",
@@ -4613,6 +4617,7 @@ heroTitle: "<span class=\"h1-welcome\">歡迎來到愛媛！</span><br /><span c
 heroLead: "配合 &TEAM 愛媛演唱會，<br />由 LUNÉ EHIME WELCOME PROJECT 提供的在地導覽頁面。",
 heroGmapChip: "前往會場的 Google 地圖路線",
 heroGmapNote: "目的地已設定為松山市民會館。",
+heroGmapWalk: "選擇【<svg class='walk-ic' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><circle cx='14' cy='4.4' r='2.7' fill='currentColor'/><path d='M12.6 8.2 10.7 12.4M12.2 9.6 15.2 11.4M12 9.8 9.2 11.6M10.7 12.4 13.9 15.2 13.3 20M10.7 12.4 7.9 15 5.4 19.2' fill='none' stroke='currentColor' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg>步行】，再按【▲開始】即可使用。",
 heroPointAccess: "前往會場的方法，<br />與演唱會當天實用的資訊，都整理好了。",
 heroPointHome: "加入主畫面後，隨時都能立刻確認！",
 ticketIssueBar: "愛媛公演兩日門票，13時起可於 Loppi 取票！",
@@ -5280,6 +5285,7 @@ heroTitle: "<span class=\"h1-welcome\">欢迎来到爱媛！</span><br /><span c
 heroLead: "配合 &TEAM 爱媛演唱会，<br />由 LUNÉ EHIME WELCOME PROJECT 提供的本地导览页面。",
 heroGmapChip: "前往会场的 Google 地图路线",
 heroGmapNote: "目的地已设置为松山市民会馆。",
+heroGmapWalk: "选择【<svg class='walk-ic' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><circle cx='14' cy='4.4' r='2.7' fill='currentColor'/><path d='M12.6 8.2 10.7 12.4M12.2 9.6 15.2 11.4M12 9.8 9.2 11.6M10.7 12.4 13.9 15.2 13.3 20M10.7 12.4 7.9 15 5.4 19.2' fill='none' stroke='currentColor' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg>步行】，再按【▲开始】即可使用。",
 heroPointHome: "添加到主屏幕后，随时都能立刻查看！",
 ticketIssueBar: "爱媛公演两日门票，13时起可在 Loppi 取票！",
 ticketGlobalPre: "持 GLOBAL 门票的各位，请确认",
