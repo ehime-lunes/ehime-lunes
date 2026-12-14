@@ -1295,6 +1295,44 @@ padding: 14px 16px;
 .note-bubble::before { content: ""; position: absolute; right: -8px; top: 32px; width: 14px; height: 14px; background: var(--surface); border-right: 1.5px solid var(--blue); border-top: 1.5px solid var(--blue); transform: rotate(45deg); }
 .spot-note-small { font-size: 0.72rem; color: var(--ink-soft); margin: 12px 0 0; line-height: 1.6; }
 
+/* 街頭ビジョン放映決定の告知カード（銀天街POP／大街道COOLの対比） */
+.vision-announce { border: 2px solid var(--gold-soft); }
+.va-head { display: flex; gap: 14px; align-items: flex-start; }
+.va-head img { flex: none; width: 84px; height: auto; }
+.va-head h3 { font-size: 1.32rem; font-weight: 900; color: var(--burgundy); margin: 2px 0 8px; }
+@media (prefers-color-scheme: dark) { .va-head h3 { color: var(--pink); } }
+.va-lead { font-size: 0.97rem; line-height: 1.85; }
+.va-sub { margin: 24px 0 8px; padding-bottom: 6px; font-size: 1.05rem; font-weight: 900; color: var(--navy); border-bottom: 2px dashed var(--line); }
+.va-facts li { display: grid; grid-template-columns: 6.4em 1fr; gap: 12px; align-items: baseline; }
+.va-facts .k { margin-bottom: 0; }
+.va-facts .v { font-weight: 700; }
+.va-diff-lead { margin: 12px 0 0; text-align: center; font-weight: 900; font-size: 1rem; background: var(--point-bg); color: var(--orange-ink); border-radius: 999px; padding: 8px 14px; }
+.va-areas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.va-area { border-radius: 12px; padding: 16px; border: 1.5px solid; }
+.va-ginten { background: var(--pink-soft); border-color: var(--pink); }
+.va-okaido { background: var(--sky-bg); border-color: var(--blue); }
+.va-area h5 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.va-style { font-size: 0.72rem; font-weight: 900; color: #fff; border-radius: 999px; padding: 2px 10px; letter-spacing: 0.04em; white-space: nowrap; }
+.va-ginten .va-style { background: var(--burgundy); }
+.va-okaido .va-style { background: var(--btn-main); }
+.va-screens { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-weight: 700; font-size: 0.95rem; line-height: 1.6; }
+.va-screens li { position: relative; padding-left: 1.05em; }
+.va-screens li::before { content: "\25B8"; position: absolute; left: 0; font-weight: 900; }
+.va-ginten .va-screens li::before { color: var(--burgundy); }
+@media (prefers-color-scheme: dark) { .va-ginten .va-screens li::before { color: var(--pink); } }
+.va-okaido .va-screens li::before { color: var(--blue-ink); }
+.va-video { margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed; font-size: 0.95rem; line-height: 1.8; }
+.va-ginten .va-video { border-top-color: var(--pink); }
+.va-okaido .va-video { border-top-color: var(--blue); }
+.va-note { margin-top: 14px; background: var(--surface-2); border-radius: 10px; padding: 12px 14px; font-size: 0.94rem; line-height: 1.85; }
+.va-body { font-size: 0.96rem; line-height: 1.85; }
+@media (max-width: 560px) {
+.va-areas { grid-template-columns: 1fr; }
+.va-head img { width: 64px; }
+.va-head h3 { font-size: 1.18rem; }
+.va-facts li { grid-template-columns: 5.6em 1fr; gap: 10px; }
+}
+
 /* X広告カード（Xらしい濃色の枠で、街頭ビジョン側と区別する） */
 .xad-card { background: #10151c; border: 2px solid #000000; color: #e8edf2; }
 .xad-card h3 { color: #ffffff; }
@@ -1812,10 +1850,11 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T05:29">2026.12.14 05:29</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T12:07">2026.12.14 12:07</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
+<li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><span data-i18n="updates20">街頭ビジョン広告の放映が決定しました。</span></li>
 <li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><span data-i18n="updates19">GLOBAL会員先行チケットの引換案内を追加しました。</span></li>
 <li><time class="updates-date" datetime="2026-12-13">2026.12.13</time><span data-i18n="updates18">松山城おもてなしイベントのご紹介を追加しました。</span></li>
 <li><time class="updates-date" datetime="2026-12-13">2026.12.13</time><span data-i18n="updates17">会場の外観写真を追加しました。</span></li>
@@ -2394,9 +2433,46 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 <section id="vision" class="view-block" data-view="vision" hidden>
 <div class="sec-head"><span class="num n3">03</span><h2 data-i18n="secVisionTitle">街頭ビジョン・X広告のご案内</h2><img class="head-iyo" src="data:image/webp;base64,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" alt="メガホンで応援するいよまつ" loading="lazy" /></div>
 
-<div class="vision-mascot">
+<div class="card vision-announce">
+<div class="va-head">
 <img src="data:image/webp;base64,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" alt="遠吠えするいよまつ" loading="lazy" data-i18n-alt="iyoHowlAlt" />
-<div class="schedule-tbd" data-i18n="visionTbd">詳細は放映確定後お知らせします。</div>
+<div>
+<h3 data-i18n="visionAnnTitle">🎉 街頭ビジョン広告 放映決定！</h3>
+<p class="va-lead" data-i18n="visionAnnLead">12月19日（土）・20日（日）の2日間、松山市内の銀天街・大街道にて、&amp;TEAMへの歓迎メッセージを込めた街頭ビジョン広告の放映が決定しました！<br />今回の企画には、県内外から多くの皆さまにご協賛いただき、皆さまから寄せられたメッセージとともに、オリジナル映像をお届けします。</p>
+</div>
+</div>
+<h4 class="va-sub" data-i18n="visionAnnOverviewHead">📍 放映概要</h4>
+<ul class="mini-list va-facts">
+<li><span class="k" data-i18n="visionAnnKDate">放映日</span><span class="v" data-i18n="visionAnnDate">2026年12月19日（土）・20日（日）</span></li>
+<li><span class="k" data-i18n="visionAnnKTime">放映時間</span><span class="v" data-i18n="visionAnnTime">両日 8:00〜21:00</span></li>
+<li><span class="k" data-i18n="visionAnnKCount">放映回数</span><span class="v" data-i18n="visionAnnCount">30秒映像・1時間あたり4回</span></li>
+</ul>
+<h4 class="va-sub" data-i18n="visionAnnPlacesHead">📍 放映場所</h4>
+<p class="va-diff-lead" data-i18n="visionAnnDiffLead">🌟 銀天街と大街道で異なる映像</p>
+<div class="va-areas">
+<div class="va-area va-ginten">
+<h5><span data-i18n="visionAnnGintenName">銀天街</span><span class="va-style" data-i18n="visionAnnPop">POP系</span></h5>
+<ul class="va-screens">
+<li data-i18n="visionAnnGintenS1">ギャラクシービジョン</li>
+<li data-i18n="visionAnnGintenS2">オーロラビジョン</li>
+<li data-i18n="visionAnnGintenS3">アーケード内 吊天ビジョン12台</li>
+</ul>
+<p class="va-video" data-i18n="visionAnnGintenVideo"><strong>&amp;TEAMへのメッセージを放映！</strong><br />明るくキュートなPOP系の映像をお届けします。</p>
+</div>
+<div class="va-area va-okaido">
+<h5><span data-i18n="visionAnnOkaidoName">大街道</span><span class="va-style" data-i18n="visionAnnCool">COOL系</span></h5>
+<ul class="va-screens">
+<li data-i18n="visionAnnOkaidoS1">キャッスルビジョン</li>
+<li data-i18n="visionAnnOkaidoS2">アーケード内 吊天ビジョン10台</li>
+</ul>
+<p class="va-video" data-i18n="visionAnnOkaidoVideo"><strong>メンバー個人へのメッセージを放映！</strong><br />ロックサウンドを取り入れたCOOL系の映像をお届けします。</p>
+</div>
+</div>
+<p class="va-note" data-i18n="visionAnnLinkNote">また、アーケード内の吊天ビジョンは、各エリアの大型ビジョンと連動して放映されます。<br />それぞれ異なる雰囲気の映像と、皆さまから寄せられたメッセージをぜひお楽しみください！</p>
+<h4 class="va-sub" data-i18n="visionAnnSoundHead">🎵 映像・音源について</h4>
+<p class="va-body" data-i18n="visionAnnSoundBody">今回の街頭ビジョン広告は、本企画のために制作したオリジナル音源を使用しています。<br />また、メンバービジュアルは、購入した公式トレーディングカードを使用し、映像を制作しています。</p>
+<h4 class="va-sub" data-i18n="visionAnnScheduleHead">⏰ 詳細な放映スケジュールについて</h4>
+<p class="va-body" data-i18n="visionAnnScheduleBody">銀天街・大街道では、それぞれ放映時間が異なります。<br />各エリアの大型ビジョンと吊天ビジョンは連動しており、エリアごとに同じタイミングで放映されます。<br />詳細な放映スケジュールについては、確認が取れ次第、こちらのページで改めてご案内いたします。<br />ぜひ2つの商店街を巡りながら、&amp;TEAMへの歓迎メッセージを見つけてみてください！</p>
 </div>
 
 <div class="card xad-card">
@@ -3353,7 +3429,33 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         kcCashlessDetail: "Credit cards, QR payments (PayPay, d払い, Rakuten Pay, au PAY, etc.) and e-money (transit IC, iD, QUICPay) are accepted.<br />Debit and prepaid cards are not accepted.",
         kcLinks: "See the <a href='https://www.andteam-official.jp/news/95a22c642de6' target='_blank' rel='noopener'>official event details</a> for more.<br />For same-day sales info, check the kitchen car's official X <a href='https://twitter.com/contents_KC2401' target='_blank' rel='noopener'>@contents_KC2401</a>.",
         secVisionTitle: "Street visions &amp; X ads",
-        visionTbd: "Details will be announced once the screening schedule is confirmed.",
+        visionAnnTitle: "🎉 Street Vision Ads Confirmed!",
+        visionAnnLead: "For two days, Saturday, December 19 and Sunday, December 20, street vision ads with welcome messages for &TEAM will be shown in Gintengai and Okaido in Matsuyama!<br />Thanks to generous support from many people both inside and outside Ehime Prefecture, we will present an original video together with the messages everyone sent in.",
+        visionAnnOverviewHead: "📍 Screening overview",
+        visionAnnKDate: "Dates",
+        visionAnnDate: "Sat, Dec 19 &amp; Sun, Dec 20, 2026",
+        visionAnnKTime: "Hours",
+        visionAnnTime: "8:00–21:00 on both days",
+        visionAnnKCount: "Frequency",
+        visionAnnCount: "30-second video, 4 times per hour",
+        visionAnnPlacesHead: "📍 Screening locations",
+        visionAnnDiffLead: "🌟 Different videos in Gintengai and Okaido",
+        visionAnnGintenName: "Gintengai",
+        visionAnnCool: "COOL style",
+        visionAnnGintenS1: "Galaxy Vision",
+        visionAnnGintenS2: "Aurora Vision",
+        visionAnnGintenS3: "12 hanging screens inside the arcade",
+        visionAnnGintenVideo: "<strong>Messages for &TEAM as a group!</strong><br />A bright, cute POP-style video.",
+        visionAnnOkaidoName: "Okaido",
+        visionAnnPop: "POP style",
+        visionAnnOkaidoS1: "Castle Vision",
+        visionAnnOkaidoS2: "10 hanging screens inside the arcade",
+        visionAnnOkaidoVideo: "<strong>Messages for each individual member!</strong><br />A COOL-style video with a rock sound.",
+        visionAnnLinkNote: "The hanging screens inside each arcade will play in sync with that area's large screen.<br />Please enjoy the two different styles of video and all the messages everyone sent in!",
+        visionAnnSoundHead: "🎵 About the video and music",
+        visionAnnSoundBody: "These street vision ads use original music created for this project.<br />The member visuals were created using official trading cards that we purchased.",
+        visionAnnScheduleHead: "⏰ About the detailed screening schedule",
+        visionAnnScheduleBody: "Screening times differ between Gintengai and Okaido.<br />In each area, the large screen and the hanging screens are linked and play at the same time.<br />We will announce the detailed screening schedule on this page once it is confirmed.<br />Please stroll through both shopping streets and look for the welcome messages for &TEAM!",
         xadTag: "About our X ads",
         xadTitle: "Welcome ads on X, too",
         xadBody: "📣 It's official: on December 19–20, welcome ads for &TEAM will run on X (formerly Twitter), reaching fans in Japan and the United States!",
@@ -3492,6 +3594,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         updates16: "Updated the hi-touch event assessment on the timetable page to match the confirmed check-in times.",
         updates17: "Added photos of the venue exterior.",
         updates18: "Added an introduction to the Matsuyama Castle hospitality event.",
+        updates20: "The street vision ad screenings have been confirmed.",
         updates19: "Added information on picking up GLOBAL Membership presale tickets.",
         ttChip: "Timetable",
         ttTitle: "Timetable (Dec 19 &amp; 20 / Weekend &amp; Holiday Schedule)",
@@ -3972,7 +4075,33 @@ kcCashless: "<strong>결제는 캐시리스만 가능합니다.<br />현금은 �
 kcCashlessDetail: "신용카드, QR 결제(PayPay · d払い · 라쿠텐페이 · au PAY 등), 전자결제(교통계 IC · iD · QUICPay)를 사용할 수 있습니다.<br />직불카드 · 선불카드는 사용할 수 없습니다.",
 kcLinks: "자세한 내용은 <a href='https://www.andteam-official.jp/news/95a22c642de6' target='_blank' rel='noopener'>공식 이벤트 상세</a>를 확인하세요.<br />당일 판매 정보는 콘텐츠 키친카 공식 X <a href='https://twitter.com/contents_KC2401' target='_blank' rel='noopener'>@contents_KC2401</a>에서 확인해 주세요.",
 secVisionTitle: "거리 비전 · X 광고 안내",
-visionTbd: "자세한 내용은 상영이 확정된 뒤 알려 드리겠습니다.",
+visionAnnTitle: "🎉 거리 비전 광고 상영 확정!",
+visionAnnLead: "12월 19일(토)과 20일(일) 이틀간, 마쓰야마 시내 긴텐가이와 오카이도에서 &TEAM에게 전하는 환영 메시지를 담은 거리 비전 광고 상영이 확정되었습니다!<br />이번 기획에는 에히메현 안팎의 많은 분들께서 후원해 주셨으며, 보내 주신 메시지와 함께 오리지널 영상을 선보입니다.",
+visionAnnOverviewHead: "📍 상영 개요",
+visionAnnKDate: "상영일",
+visionAnnDate: "2026년 12월 19일(토) · 20일(일)",
+visionAnnKTime: "상영 시간",
+visionAnnTime: "양일 8:00~21:00",
+visionAnnKCount: "상영 횟수",
+visionAnnCount: "30초 영상 · 1시간에 4회",
+visionAnnPlacesHead: "📍 상영 장소",
+visionAnnDiffLead: "🌟 긴텐가이와 오카이도에서 서로 다른 영상을 상영합니다",
+visionAnnGintenName: "긴텐가이",
+visionAnnCool: "COOL 스타일",
+visionAnnGintenS1: "갤럭시 비전",
+visionAnnGintenS2: "오로라 비전",
+visionAnnGintenS3: "아케이드 내 천장 비전 12대",
+visionAnnGintenVideo: "<strong>&TEAM 전체에게 전하는 메시지를 상영합니다!</strong><br />밝고 귀여운 POP 스타일 영상을 선보입니다.",
+visionAnnOkaidoName: "오카이도",
+visionAnnPop: "POP 스타일",
+visionAnnOkaidoS1: "캐슬 비전",
+visionAnnOkaidoS2: "아케이드 내 천장 비전 10대",
+visionAnnOkaidoVideo: "<strong>멤버 개인에게 전하는 메시지를 상영합니다!</strong><br />록 사운드를 담은 COOL 스타일 영상을 선보입니다.",
+visionAnnLinkNote: "아케이드 내 천장 비전은 각 지역의 대형 비전과 연동하여 상영됩니다.<br />서로 다른 분위기의 영상과 보내 주신 메시지를 꼭 즐겨 주세요!",
+visionAnnSoundHead: "🎵 영상 · 음원에 대하여",
+visionAnnSoundBody: "이번 거리 비전 광고는 본 기획을 위해 제작한 오리지널 음원을 사용합니다.<br />멤버 비주얼은 구매한 공식 트레이딩 카드를 사용하여 영상을 제작했습니다.",
+visionAnnScheduleHead: "⏰ 자세한 상영 스케줄에 대하여",
+visionAnnScheduleBody: "긴텐가이와 오카이도는 상영 시간이 서로 다릅니다.<br />각 지역의 대형 비전과 천장 비전은 연동되어 지역마다 같은 타이밍에 상영됩니다.<br />자세한 상영 스케줄은 확인되는 대로 이 페이지에서 다시 안내하겠습니다.<br />두 상점가를 둘러보며 &TEAM에게 전하는 환영 메시지를 찾아보세요!",
 xadTag: "X 광고 안내",
 xadTitle: "X에서도 환영 광고를 전해 드립니다",
 xadBody: "📣 12월 19일~20일 이틀간, X(구 Twitter)에서 일본과 미국을 대상으로 &TEAM 환영 광고 게재가 확정되었습니다!",
@@ -4111,6 +4240,7 @@ updates15: "12월 19일 하이터치회 접수 시간을 추가했습니다.",
 updates16: "시간표 페이지의 하이터치회 검증을, 접수 시간 확정에 맞춰 업데이트했습니다.",
 updates17: "공연장 외관 사진을 추가했습니다.",
 updates18: "마쓰야마성 환대 이벤트 소개를 추가했습니다.",
+updates20: "거리 비전 광고 상영이 확정되었습니다.",
 updates19: "GLOBAL 회원 선행 티켓 교환 안내를 추가했습니다.",
 ttChip: "시간표",
 ttTitle: "시간표 (12월 19일·20일 / 토·일·공휴일 다이어)",
@@ -4591,7 +4721,33 @@ kcCashless: "<strong>僅接受無現金付款，無法使用現金。</strong>",
 kcCashlessDetail: "可使用信用卡、QR碼支付（PayPay・d払い・樂天Pay・au PAY等）與電子支付（交通系IC・iD・QUICPay）。<br />無法使用簽帳卡・預付卡。",
 kcLinks: "詳情請見<a href='https://www.andteam-official.jp/news/95a22c642de6' target='_blank' rel='noopener'>官方活動詳情</a>。<br />當日販售資訊請至內容餐車官方X <a href='https://twitter.com/contents_KC2401' target='_blank' rel='noopener'>@contents_KC2401</a> 確認。",
 secVisionTitle: "街頭螢幕・X廣告資訊",
-visionTbd: "詳細資訊將於播出確定後公布。",
+visionAnnTitle: "🎉 街頭螢幕廣告播出確定！",
+visionAnnLead: "12月19日（六）與20日（日）兩天，松山市內的銀天街與大街道將播出獻給 &TEAM 的歡迎訊息街頭螢幕廣告，現已確定播出！<br />本次企劃獲得縣內外許多朋友的贊助，我們將連同大家寄來的訊息，一起呈現原創影片。",
+visionAnnOverviewHead: "📍 播出概要",
+visionAnnKDate: "播出日期",
+visionAnnDate: "2026年12月19日（六）・20日（日）",
+visionAnnKTime: "播出時間",
+visionAnnTime: "兩天皆為 8:00〜21:00",
+visionAnnKCount: "播出次數",
+visionAnnCount: "30秒影片・每小時4次",
+visionAnnPlacesHead: "📍 播出地點",
+visionAnnDiffLead: "🌟 銀天街與大街道播出不同的影片",
+visionAnnGintenName: "銀天街",
+visionAnnCool: "COOL風格",
+visionAnnGintenS1: "Galaxy Vision（ギャラクシービジョン）",
+visionAnnGintenS2: "Aurora Vision（オーロラビジョン）",
+visionAnnGintenS3: "商店街拱廊內吊掛螢幕12台",
+visionAnnGintenVideo: "<strong>播出獻給 &TEAM 全體的訊息！</strong><br />帶來明亮可愛的 POP 風格影片。",
+visionAnnOkaidoName: "大街道",
+visionAnnPop: "POP風格",
+visionAnnOkaidoS1: "Castle Vision（キャッスルビジョン）",
+visionAnnOkaidoS2: "商店街拱廊內吊掛螢幕10台",
+visionAnnOkaidoVideo: "<strong>播出獻給每位成員個人的訊息！</strong><br />帶來融入搖滾音樂的 COOL 風格影片。",
+visionAnnLinkNote: "商店街拱廊內的吊掛螢幕會與各區的大型螢幕同步播出。<br />歡迎欣賞兩種不同氛圍的影片，以及大家寄來的訊息！",
+visionAnnSoundHead: "🎵 關於影片與音樂",
+visionAnnSoundBody: "本次街頭螢幕廣告使用為本企劃製作的原創音樂。<br />成員視覺則使用我們購買的官方小卡來製作影片。",
+visionAnnScheduleHead: "⏰ 關於詳細播出時間表",
+visionAnnScheduleBody: "銀天街與大街道的播出時間各不相同。<br />各區的大型螢幕與吊掛螢幕互相連動，會在同一時間播出。<br />詳細播出時間表確認後，將在本頁再次公布。<br />歡迎逛逛兩條商店街，尋找獻給 &TEAM 的歡迎訊息！",
 xadTag: "X廣告通知",
 xadTitle: "X上也會投放歡迎廣告",
 xadBody: "📣 12月19日〜20日兩天，將在 X（原 Twitter）上向日本與美國投放 &TEAM 的歡迎廣告，現已確定投放！",
@@ -4730,6 +4886,7 @@ updates15: "已新增12月19日擊掌會的報到時間。",
 updates16: "已配合報到時間的確定，更新時刻表頁面的擊掌會驗證內容。",
 updates17: "已新增會場外觀照片。",
 updates18: "已新增松山城迎賓活動的介紹。",
+updates20: "街頭螢幕廣告播出已確定。",
 updates19: "已新增 GLOBAL 會員先行門票兌換的說明。",
 ttChip: "時刻表",
 ttTitle: "時刻表（12月19日・20日／週六日及國定假日班表）",
@@ -5033,6 +5190,7 @@ updates15: "已新增12月19日击掌会的报到时间。",
 updates16: "已配合报到时间的确定，更新时刻表页面的击掌会验证内容。",
 updates17: "已新增会场外观照片。",
 updates18: "已新增松山城迎宾活动的介绍。",
+updates20: "街头大屏广告播出已确定。",
 updates19: "已新增 GLOBAL 会员先行门票兑换的说明。",
 ttChip: "时刻表",
 ttTitle: "时刻表（12月19日・20日／周六日及节假日班次）",
@@ -5403,7 +5561,33 @@ kcCashlessDetail: "可使用信用卡、二维码支付（PayPay・d払い・乐
 kcLinks: "详情请见<a href='https://www.andteam-official.jp/news/95a22c642de6' target='_blank' rel='noopener'>官方活动详情</a>。<br />当日销售信息请至内容餐车官方X <a href='https://twitter.com/contents_KC2401' target='_blank' rel='noopener'>@contents_KC2401</a> 确认。",
 secVisionTitle: "街头大屏・X广告信息",
 iyoHowlAlt: "仰头嚎叫的伊予松",
-visionTbd: "详细信息将于播出确定后公布。",
+visionAnnTitle: "🎉 街头大屏广告播出确定！",
+visionAnnLead: "12月19日（六）与20日（日）两天，松山市内的银天街与大街道将播出献给 &TEAM 的欢迎信息街头大屏广告，现已确定播出！<br />本次企划获得了县内外许多朋友的赞助，我们将连同大家寄来的信息，一起呈现原创视频。",
+visionAnnOverviewHead: "📍 播出概要",
+visionAnnKDate: "播出日期",
+visionAnnDate: "2026年12月19日（六）・20日（日）",
+visionAnnKTime: "播出时间",
+visionAnnTime: "两天均为 8:00〜21:00",
+visionAnnKCount: "播出次数",
+visionAnnCount: "30秒视频・每小时4次",
+visionAnnPlacesHead: "📍 播出地点",
+visionAnnDiffLead: "🌟 银天街与大街道播出不同的视频",
+visionAnnGintenName: "银天街",
+visionAnnCool: "COOL风格",
+visionAnnGintenS1: "Galaxy Vision（ギャラクシービジョン）",
+visionAnnGintenS2: "Aurora Vision（オーロラビジョン）",
+visionAnnGintenS3: "商店街拱廊内吊挂大屏12台",
+visionAnnGintenVideo: "<strong>播出献给 &TEAM 全体的信息！</strong><br />带来明亮可爱的 POP 风格视频。",
+visionAnnOkaidoName: "大街道",
+visionAnnPop: "POP风格",
+visionAnnOkaidoS1: "Castle Vision（キャッスルビジョン）",
+visionAnnOkaidoS2: "商店街拱廊内吊挂大屏10台",
+visionAnnOkaidoVideo: "<strong>播出献给每位成员个人的信息！</strong><br />带来融入摇滚音乐的 COOL 风格视频。",
+visionAnnLinkNote: "商店街拱廊内的吊挂大屏会与各区的大型大屏同步播出。<br />欢迎欣赏两种不同氛围的视频，以及大家寄来的信息！",
+visionAnnSoundHead: "🎵 关于视频与音乐",
+visionAnnSoundBody: "本次街头大屏广告使用为本企划制作的原创音乐。<br />成员视觉则使用我们购买的官方小卡来制作视频。",
+visionAnnScheduleHead: "⏰ 关于详细播出时间表",
+visionAnnScheduleBody: "银天街与大街道的播出时间各不相同。<br />各区的大型大屏与吊挂大屏互相联动，会在同一时间播出。<br />详细播出时间表确认后，将在本页再次公布。<br />欢迎逛逛两条商店街，寻找献给 &TEAM 的欢迎信息！",
 xadTag: "X广告通知",
 xadTitle: "X上也会投放欢迎广告",
 xadBody: "📣 12月19日〜20日两天，将在 X（原 Twitter）上向日本与美国投放 &TEAM 的欢迎广告，现已确定投放！",
