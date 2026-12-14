@@ -1334,17 +1334,53 @@ padding: 14px 16px;
 }
 
 /* X広告カード（Xらしい濃色の枠で、街頭ビジョン側と区別する） */
-.xad-card { background: #10151c; border: 2px solid #000000; color: #e8edf2; }
+.xad-card { background: #454c56; border: 2px solid #6a727c; color: #eef2f6; }
 .xad-card h3 { color: #ffffff; }
-.xad-card a { color: #6cb8f0; }
-@media (prefers-color-scheme: dark) { .xad-card { border-color: #3a4552; } }
+.xad-card a { color: #a8d8ff; }
+@media (prefers-color-scheme: dark) { .xad-card { border-color: #7d8794; } }
 .xad-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.xad-logo { flex: none; width: 34px; height: 34px; border-radius: 9px; background: #000000; border: 1px solid #2f3336; display: grid; place-items: center; }
-.xad-chip { background: #ffffff; color: #10151c; margin-bottom: 0; }
+.xad-logo { flex: none; width: 34px; height: 34px; border-radius: 9px; background: #2e333b; border: 1px solid #7d8794; display: grid; place-items: center; }
+.xad-chip { background: #ffffff; color: #454c56; margin-bottom: 0; }
 .xad-facts { border-top: 1px solid rgba(232, 237, 242, 0.28); margin-top: 12px; padding-top: 10px; font-size: 0.95rem; }
-.xad-facts .k { color: #a9bccb; min-width: 6.8em; }
+.xad-facts .k { color: #ccd9e4; min-width: 6.8em; }
 .xad-facts .v { font-weight: 700; }
-.xad-note { color: #c6d2dd; font-size: 0.92rem; margin-top: 10px; }
+.xad-note { color: #e2eaf1; font-size: 0.92rem; margin-top: 10px; }
+/* リテイク（2026-12-14）：カウントダウン右列を上下2分割（天気を小さく＋ビジョン簡易スケジュール） */
+.duo-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.duo-side .duo-wx { padding: 10px 10px 8px; }
+.duo-wx .duo-title { margin-bottom: 0; font-size: 0.92rem; }
+.wx-mini-today { flex: none; gap: 1px; padding: 2px 0 0; }
+.wx-mini-ic { width: 34px; height: 34px; }
+.wx-mini-ic svg { width: 32px; height: 32px; }
+.wx-mini-temp { font-size: 1.18rem; line-height: 1.2; }
+.wx-mini-label { font-size: 0.84rem; line-height: 1.35; }
+.wx-mini-pop { font-size: 0.76rem; line-height: 1.35; }
+.wx-mini-asof { font-size: 0.68rem; }
+.wx-mini-upd { font-size: 0.64rem; }
+.wx-mini-link { font-size: 0.82rem; min-height: 30px; padding: 2px 6px; }
+.duo-vision-mini { --h-color: #c98a94; flex: 1; justify-content: center; gap: 8px; padding: 11px 12px 12px; text-align: center; text-decoration: none; color: var(--ink); }
+@media (prefers-color-scheme: dark) { .duo-vision-mini { --h-color: #8a5560; } }
+.duo-vision-mini:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.vm-block { display: block; }
+.vm-block + .vm-block { border-top: 1.5px dashed var(--line); padding-top: 9px; }
+.vm-head { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 900; color: var(--burgundy); font-size: clamp(0.88rem, 3.8vw, 1.1rem); line-height: 1.35; }
+@media (prefers-color-scheme: dark) { .vm-head { color: var(--pink); } }
+.vm-head svg { width: 1.25em; height: 1.25em; flex: none; }
+.vm-when { display: block; margin-top: 3px; font-weight: 800; font-size: clamp(0.76rem, 3.2vw, 0.96rem); line-height: 1.45; }
+.vm-where { display: block; margin-top: 2px; color: var(--ink-soft); font-weight: 700; font-size: clamp(0.7rem, 3vw, 0.88rem); line-height: 1.5; }
+.vm-enjoy { display: block; font-weight: 800; color: var(--orange-ink); font-size: clamp(0.72rem, 3.1vw, 0.9rem); line-height: 1.5; }
+/* ビジョンページ見出しの小さなSVGアイコン（絵文字の置き換え・静止版） */
+.va-ic { width: 1.18em; height: 1.18em; flex: none; }
+.va-head h3 { display: flex; align-items: center; gap: 8px; }
+.va-sub { display: flex; align-items: center; gap: 8px; }
+.va-diff-lead { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.xad-body .va-ic { vertical-align: -0.22em; margin-right: 6px; }
+.xad-facts .k { display: flex; align-items: center; gap: 7px; }
+.xad-facts .k .va-ic { width: 1.25em; height: 1.25em; }
+/* ご観覧時の注意事項ジャンプチップ＋飛び先 */
+.jump-row.va-notes-jump { margin: 16px 0 0; }
+#vision-viewing-notes { scroll-margin-top: 14px; }
+
 
 /* ===== リテイク調整（2026-12-06） ===== */
 /* ご意見箱カードのいよまつ（添付1シート下段・左から3番目） */
@@ -1810,10 +1846,25 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 <p class="cd-pill" id="cdValue">―</p>
 </div>
 </div>
+<div class="duo-side">
 <div class="duo-card duo-wx">
 <p class="duo-title" data-i18n="wxLinkLabel">松山の天気</p>
 <div class="wx-mini-today"><span class="wx-mini-ic" id="wxMiniIcon" aria-hidden="true"></span><span class="wx-mini-temp" id="wxMiniTemp"></span><span class="wx-mini-label" id="wxMiniLabel"></span><span class="wx-mini-pop" id="wxMiniPop"></span><span class="wx-mini-asof" id="wxMiniAsOf">12月14日時点の予報です</span><span class="wx-mini-upd" data-i18n="wxUpdNote">毎日6時・18時更新</span></div>
 <p class="wx-mini-weekly"><a class="wx-mini-link" href="#access" data-view-link="access" data-wx-anchor><span data-i18n="wxWeeklyLink">週間天気予報は<span class="nw">こちら</span></span><span aria-hidden="true">›</span></a></p>
+</div>
+<a class="duo-card duo-vision-mini" href="#vision" data-view-link="vision">
+<span class="vm-block">
+<span class="vm-head"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.6" width="18" height="12.4" rx="2.6" fill="#dceffb" stroke="#1d4e79" stroke-width="1.6"/><path d="M10.2 8.2l4.8 2.6-4.8 2.6z" fill="#c2436b"/><path d="M9 20.4h6M12 17v3.4" stroke="#1d4e79" stroke-width="2" stroke-linecap="round"/><path d="M20.2 1.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="#f2b33d"/></svg><span data-i18n="vmStreetHead">街頭ビジョン</span></span>
+<span class="vm-when" data-i18n="vmStreetWhen">12月19日（土）・20日（日）8:00〜21:00</span>
+<span class="vm-where" data-i18n="vmStreetWhere">銀天街・大街道・アーケード街全域（大ビジョン含む全25台）</span>
+</span>
+<span class="vm-block">
+<span class="vm-head"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="#454c56"/><path d="M8.4 8.4l7.2 7.2M15.6 8.4l-7.2 7.2" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="vmXHead">X広告</span></span>
+<span class="vm-when" data-i18n="vmXWhen">12月19日 0:00〜12月20日 23:59</span>
+<span class="vm-where" data-i18n="vmXWhere">日本・アメリカ</span>
+</span>
+<span class="vm-enjoy" data-i18n="vmEnjoy">3種のそれぞれの動画をお楽しみください🌟</span>
+</a>
 </div>
 </div>
 <p class="jump-row hero-jump"><button type="button" class="jump-chip" data-jump="winner-events"><span data-i18n="winnerJumpChip">サウンドチェック・ハイタッチ会</span></button></p>
@@ -1850,7 +1901,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T12:07">2026.12.14 12:07</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T12:29">2026.12.14 12:29</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
@@ -2437,18 +2488,18 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 <div class="va-head">
 <img src="data:image/webp;base64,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" alt="遠吠えするいよまつ" loading="lazy" data-i18n-alt="iyoHowlAlt" />
 <div>
-<h3 data-i18n="visionAnnTitle">🎉 街頭ビジョン広告 放映決定！</h3>
+<h3><svg class="va-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 3l1.8 4.9L17.7 9.7l-4.9 1.8L11 16.4l-1.8-4.9L4.3 9.7l4.9-1.8z" fill="#f2b33d"/><path d="M18.4 13.6l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#e57aa5"/><circle cx="5.2" cy="17.6" r="1.7" fill="#7fb6dd"/></svg><span data-i18n="visionAnnTitle">街頭ビジョン広告 放映決定！</span></h3>
 <p class="va-lead" data-i18n="visionAnnLead">12月19日（土）・20日（日）の2日間、松山市内の銀天街・大街道にて、&amp;TEAMへの歓迎メッセージを込めた街頭ビジョン広告の放映が決定しました！<br />今回の企画には、県内外から多くの皆さまにご協賛いただき、皆さまから寄せられたメッセージとともに、オリジナル映像をお届けします。</p>
 </div>
 </div>
-<h4 class="va-sub" data-i18n="visionAnnOverviewHead">📍 放映概要</h4>
+<h4 class="va-sub"><svg class="va-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.2s-6.4-5.2-6.4-10.2A6.4 6.4 0 0 1 12 4.6a6.4 6.4 0 0 1 6.4 6.4c0 5-6.4 10.2-6.4 10.2z" fill="#c2436b"/><circle cx="12" cy="11" r="2.7" fill="#ffffff"/><path d="M19.6 2.6l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#f2b33d"/></svg><span data-i18n="visionAnnOverviewHead">放映概要</span></h4>
 <ul class="mini-list va-facts">
 <li><span class="k" data-i18n="visionAnnKDate">放映日</span><span class="v" data-i18n="visionAnnDate">2026年12月19日（土）・20日（日）</span></li>
 <li><span class="k" data-i18n="visionAnnKTime">放映時間</span><span class="v" data-i18n="visionAnnTime">両日 8:00〜21:00</span></li>
 <li><span class="k" data-i18n="visionAnnKCount">放映回数</span><span class="v" data-i18n="visionAnnCount">30秒映像・1時間あたり4回</span></li>
 </ul>
-<h4 class="va-sub" data-i18n="visionAnnPlacesHead">📍 放映場所</h4>
-<p class="va-diff-lead" data-i18n="visionAnnDiffLead">🌟 銀天街と大街道で異なる映像</p>
+<h4 class="va-sub"><svg class="va-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.2s-6.4-5.2-6.4-10.2A6.4 6.4 0 0 1 12 4.6a6.4 6.4 0 0 1 6.4 6.4c0 5-6.4 10.2-6.4 10.2z" fill="#c2436b"/><circle cx="12" cy="11" r="2.7" fill="#ffffff"/><path d="M19.6 2.6l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#f2b33d"/></svg><span data-i18n="visionAnnPlacesHead">放映場所</span></h4>
+<p class="va-diff-lead"><svg class="va-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.6 5.3 5.8.8-4.2 4 1 5.8L12 16.6l-5.2 2.7 1-5.8-4.2-4 5.8-.8z" fill="#f2b33d" stroke="#d98a1f" stroke-width="1.1" stroke-linejoin="round"/><path d="M19.8 15.4l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#e57aa5"/></svg><span data-i18n="visionAnnDiffLead">銀天街と大街道で異なる映像</span></p>
 <div class="va-areas">
 <div class="va-area va-ginten">
 <h5><span data-i18n="visionAnnGintenName">銀天街</span><span class="va-style" data-i18n="visionAnnPop">POP系</span></h5>
@@ -2469,9 +2520,10 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </div>
 </div>
 <p class="va-note" data-i18n="visionAnnLinkNote">また、アーケード内の吊天ビジョンは、各エリアの大型ビジョンと連動して放映されます。<br />それぞれ異なる雰囲気の映像と、皆さまから寄せられたメッセージをぜひお楽しみください！</p>
-<h4 class="va-sub" data-i18n="visionAnnSoundHead">🎵 映像・音源について</h4>
+<p class="jump-row va-notes-jump"><button type="button" class="jump-chip" data-jump="vision-viewing-notes"><span data-i18n="visionNotesChip">ご観覧時の注意事項</span></button></p>
+<h4 class="va-sub"><svg class="va-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 5.2l9-1.7v3.1L10 8.3z" fill="#c2436b"/><path d="M10 5.2v11.3M19 3.5v11.3" stroke="#1d4e79" stroke-width="2" stroke-linecap="round"/><ellipse cx="7.4" cy="17.6" rx="3" ry="2.4" fill="#1d4e79" transform="rotate(-14 7.4 17.6)"/><ellipse cx="16.4" cy="15.9" rx="3" ry="2.4" fill="#e57aa5" transform="rotate(-14 16.4 15.9)"/></svg><span data-i18n="visionAnnSoundHead">映像・音源について</span></h4>
 <p class="va-body" data-i18n="visionAnnSoundBody">今回の街頭ビジョン広告は、本企画のために制作したオリジナル音源を使用しています。<br />また、メンバービジュアルは、購入した公式トレーディングカードを使用し、映像を制作しています。</p>
-<h4 class="va-sub" data-i18n="visionAnnScheduleHead">⏰ 詳細な放映スケジュールについて</h4>
+<h4 class="va-sub"><svg class="va-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="4.6" r="1.9" fill="#e57aa5"/><circle cx="19" cy="4.6" r="1.9" fill="#e57aa5"/><circle cx="12" cy="13.2" r="8.2" fill="#fff7e8" stroke="#ef8f1f" stroke-width="2.1"/><path d="M12 8.6v4.6l3.2 2" fill="none" stroke="#1d4e79" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="visionAnnScheduleHead">詳細な放映スケジュールについて</span></h4>
 <p class="va-body" data-i18n="visionAnnScheduleBody">銀天街・大街道では、それぞれ放映時間が異なります。<br />各エリアの大型ビジョンと吊天ビジョンは連動しており、エリアごとに同じタイミングで放映されます。<br />詳細な放映スケジュールについては、確認が取れ次第、こちらのページで改めてご案内いたします。<br />ぜひ2つの商店街を巡りながら、&amp;TEAMへの歓迎メッセージを見つけてみてください！</p>
 </div>
 
@@ -2481,16 +2533,16 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 <span class="tag xad-chip" data-i18n="xadTag">X広告のお知らせ</span>
 </div>
 <h3 data-i18n="xadTitle">Xでも歓迎広告をお届けします</h3>
-<p data-i18n="xadBody">📣 12月19日〜20日の2日間、X（旧Twitter）にて、日本とアメリカを対象に&amp;TEAMへの歓迎広告の配信が決定いたしました！</p>
+<p class="xad-body"><svg class="va-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.6 10v4.2h3.1L16 19.6V4.6l-9.3 5.4z" fill="#f2b33d"/><path d="M6.7 14.2l1.3 5.4h3.1l-1.2-4.7z" fill="#e57aa5"/><path d="M18.6 8.6a5 5 0 0 1 0 6.8" fill="none" stroke="#a8d8ff" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="xadBody">12月19日〜20日の2日間、X（旧Twitter）にて、日本とアメリカを対象に&amp;TEAMへの歓迎広告の配信が決定いたしました！</span></p>
 <ul class="mini-list xad-facts">
-<li><span class="k" data-i18n="xadKPeriod">📅 配信期間</span><span class="v" data-i18n="xadPeriod">12月19日 0:00 〜 12月20日 23:59</span></li>
-<li><span class="k" data-i18n="xadKRegion">📺 配信地域</span><span class="v" data-i18n="xadRegion">日本・アメリカ 🇯🇵・🇺🇸</span></li>
+<li><span class="k"><svg class="va-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.4" width="16" height="15" rx="2.6" fill="#ffffff"/><path d="M4 8a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 8v2.4H4z" fill="#c2436b"/><path d="M8.2 3.4v3.4M15.8 3.4v3.4" stroke="#f2b33d" stroke-width="2.2" stroke-linecap="round"/><circle cx="8.4" cy="14" r="1.4" fill="#7fb6dd"/><circle cx="12" cy="14" r="1.4" fill="#e57aa5"/><circle cx="15.6" cy="14" r="1.4" fill="#7fb6dd"/><circle cx="8.4" cy="17.4" r="1.4" fill="#f2b33d"/><circle cx="12" cy="17.4" r="1.4" fill="#7fb6dd"/></svg><span data-i18n="xadKPeriod">配信期間</span></span><span class="v" data-i18n="xadPeriod">12月19日 0:00 〜 12月20日 23:59</span></li>
+<li><span class="k"><svg class="va-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3.8l4 3.4 4-3.4" fill="none" stroke="#a8d8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="3.4" y="7.4" width="17.2" height="11.6" rx="2.6" fill="#dceffb" stroke="#1d4e79" stroke-width="1.6"/><path d="M10.2 10.6l4.6 2.6-4.6 2.6z" fill="#c2436b"/><path d="M8.6 21.4h6.8" stroke="#a8d8ff" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="xadKRegion">配信地域</span></span><span class="v" data-i18n="xadRegion">日本・アメリカ 🇯🇵・🇺🇸</span></li>
 </ul>
 <p class="xad-note" data-i18n="xadNote">タイムラインで見かけたら、ぜひチェックしてみてください。</p>
 <p class="xad-note" data-i18n="xadNote2">最新のお知らせは公式X <a href="https://x.com/ehime_lunes" target="_blank" rel="noopener">@ehime_lunes</a> でご案内します。</p>
 </div>
 
-<div class="note-box">
+<div class="note-box" id="vision-viewing-notes">
 <p data-i18n="visionNote1">・放映先（商店街・店舗）への<strong>直接のお問い合わせはご遠慮ください</strong>。</p>
 <p data-i18n="visionNote2">・鑑賞の際は歩道や店舗前を塞がず、<strong>通行の妨げにならないよう</strong>ご配慮をお願いします。</p>
 <p data-i18n="visionNote3">・このプロジェクトへのお問い合わせは <a href="mailto:ehime.andteam@gmail.com">ehime.andteam@gmail.com</a> まで。</p>
@@ -3429,17 +3481,17 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         kcCashlessDetail: "Credit cards, QR payments (PayPay, d払い, Rakuten Pay, au PAY, etc.) and e-money (transit IC, iD, QUICPay) are accepted.<br />Debit and prepaid cards are not accepted.",
         kcLinks: "See the <a href='https://www.andteam-official.jp/news/95a22c642de6' target='_blank' rel='noopener'>official event details</a> for more.<br />For same-day sales info, check the kitchen car's official X <a href='https://twitter.com/contents_KC2401' target='_blank' rel='noopener'>@contents_KC2401</a>.",
         secVisionTitle: "Street visions &amp; X ads",
-        visionAnnTitle: "🎉 Street Vision Ads Confirmed!",
+        visionAnnTitle: "Street Vision Ads Confirmed!",
         visionAnnLead: "For two days, Saturday, December 19 and Sunday, December 20, street vision ads with welcome messages for &TEAM will be shown in Gintengai and Okaido in Matsuyama!<br />Thanks to generous support from many people both inside and outside Ehime Prefecture, we will present an original video together with the messages everyone sent in.",
-        visionAnnOverviewHead: "📍 Screening overview",
+        visionAnnOverviewHead: "Screening overview",
         visionAnnKDate: "Dates",
         visionAnnDate: "Sat, Dec 19 &amp; Sun, Dec 20, 2026",
         visionAnnKTime: "Hours",
         visionAnnTime: "8:00–21:00 on both days",
         visionAnnKCount: "Frequency",
         visionAnnCount: "30-second video, 4 times per hour",
-        visionAnnPlacesHead: "📍 Screening locations",
-        visionAnnDiffLead: "🌟 Different videos in Gintengai and Okaido",
+        visionAnnPlacesHead: "Screening locations",
+        visionAnnDiffLead: "Different videos in Gintengai and Okaido",
         visionAnnGintenName: "Gintengai",
         visionAnnCool: "COOL style",
         visionAnnGintenS1: "Galaxy Vision",
@@ -3452,22 +3504,30 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         visionAnnOkaidoS2: "10 hanging screens inside the arcade",
         visionAnnOkaidoVideo: "<strong>Messages for each individual member!</strong><br />A COOL-style video with a rock sound.",
         visionAnnLinkNote: "The hanging screens inside each arcade will play in sync with that area's large screen.<br />Please enjoy the two different styles of video and all the messages everyone sent in!",
-        visionAnnSoundHead: "🎵 About the video and music",
+        visionAnnSoundHead: "About the video and music",
         visionAnnSoundBody: "These street vision ads use original music created for this project.<br />The member visuals were created using official trading cards that we purchased.",
-        visionAnnScheduleHead: "⏰ About the detailed screening schedule",
+        visionAnnScheduleHead: "About the detailed screening schedule",
         visionAnnScheduleBody: "Screening times differ between Gintengai and Okaido.<br />In each area, the large screen and the hanging screens are linked and play at the same time.<br />We will announce the detailed screening schedule on this page once it is confirmed.<br />Please stroll through both shopping streets and look for the welcome messages for &TEAM!",
         xadTag: "About our X ads",
         xadTitle: "Welcome ads on X, too",
-        xadBody: "📣 It's official: on December 19–20, welcome ads for &TEAM will run on X (formerly Twitter), reaching fans in Japan and the United States!",
-        xadKPeriod: "📅 Period",
+        xadBody: "It's official: on December 19–20, welcome ads for &TEAM will run on X (formerly Twitter), reaching fans in Japan and the United States!",
+        xadKPeriod: "Period",
         xadPeriod: "Dec 19, 0:00 – Dec 20, 23:59",
-        xadKRegion: "📺 Regions",
+        xadKRegion: "Regions",
         xadRegion: "Japan & the United States 🇯🇵・🇺🇸",
         xadNote: "If you spot one on your timeline, please take a look.",
         xadNote2: "For the latest updates, see our official X account <a href='https://x.com/ehime_lunes' target='_blank' rel='noopener'>@ehime_lunes</a>.",
         visionNote1: "・Please <strong>do not contact the screening locations (shopping streets or stores) directly</strong>.",
         visionNote2: "・When watching, please <strong>do not block sidewalks or storefronts</strong> and be considerate of people passing by.",
         visionNote3: "・For questions about this project, contact <a href='mailto:ehime.andteam@gmail.com'>ehime.andteam@gmail.com</a>.",
+        vmStreetHead: "Street visions",
+        vmStreetWhen: "Sat, Dec 19 & Sun, Dec 20 · 8:00–21:00",
+        vmStreetWhere: "Gintengai, Okaido & all arcade streets (25 screens incl. the large visions)",
+        vmXHead: "X ads",
+        vmXWhen: "Dec 19, 0:00 – Dec 20, 23:59",
+        vmXWhere: "Japan & the United States",
+        vmEnjoy: "Enjoy all three kinds of videos 🌟",
+        visionNotesChip: "Viewing notes",
         secAroundTitle: "Before &amp; after the show",
         secAroundLead: "The concert is the main event — this section is a bonus.<br />Everything listed here was chosen because it is genuinely worth your time.",
         aroundEventChip: "Events",
@@ -4075,17 +4135,17 @@ kcCashless: "<strong>결제는 캐시리스만 가능합니다.<br />현금은 �
 kcCashlessDetail: "신용카드, QR 결제(PayPay · d払い · 라쿠텐페이 · au PAY 등), 전자결제(교통계 IC · iD · QUICPay)를 사용할 수 있습니다.<br />직불카드 · 선불카드는 사용할 수 없습니다.",
 kcLinks: "자세한 내용은 <a href='https://www.andteam-official.jp/news/95a22c642de6' target='_blank' rel='noopener'>공식 이벤트 상세</a>를 확인하세요.<br />당일 판매 정보는 콘텐츠 키친카 공식 X <a href='https://twitter.com/contents_KC2401' target='_blank' rel='noopener'>@contents_KC2401</a>에서 확인해 주세요.",
 secVisionTitle: "거리 비전 · X 광고 안내",
-visionAnnTitle: "🎉 거리 비전 광고 상영 확정!",
+visionAnnTitle: "거리 비전 광고 상영 확정!",
 visionAnnLead: "12월 19일(토)과 20일(일) 이틀간, 마쓰야마 시내 긴텐가이와 오카이도에서 &TEAM에게 전하는 환영 메시지를 담은 거리 비전 광고 상영이 확정되었습니다!<br />이번 기획에는 에히메현 안팎의 많은 분들께서 후원해 주셨으며, 보내 주신 메시지와 함께 오리지널 영상을 선보입니다.",
-visionAnnOverviewHead: "📍 상영 개요",
+visionAnnOverviewHead: "상영 개요",
 visionAnnKDate: "상영일",
 visionAnnDate: "2026년 12월 19일(토) · 20일(일)",
 visionAnnKTime: "상영 시간",
 visionAnnTime: "양일 8:00~21:00",
 visionAnnKCount: "상영 횟수",
 visionAnnCount: "30초 영상 · 1시간에 4회",
-visionAnnPlacesHead: "📍 상영 장소",
-visionAnnDiffLead: "🌟 긴텐가이와 오카이도에서 서로 다른 영상을 상영합니다",
+visionAnnPlacesHead: "상영 장소",
+visionAnnDiffLead: "긴텐가이와 오카이도에서 서로 다른 영상을 상영합니다",
 visionAnnGintenName: "긴텐가이",
 visionAnnCool: "COOL 스타일",
 visionAnnGintenS1: "갤럭시 비전",
@@ -4098,22 +4158,30 @@ visionAnnOkaidoS1: "캐슬 비전",
 visionAnnOkaidoS2: "아케이드 내 천장 비전 10대",
 visionAnnOkaidoVideo: "<strong>멤버 개인에게 전하는 메시지를 상영합니다!</strong><br />록 사운드를 담은 COOL 스타일 영상을 선보입니다.",
 visionAnnLinkNote: "아케이드 내 천장 비전은 각 지역의 대형 비전과 연동하여 상영됩니다.<br />서로 다른 분위기의 영상과 보내 주신 메시지를 꼭 즐겨 주세요!",
-visionAnnSoundHead: "🎵 영상 · 음원에 대하여",
+visionAnnSoundHead: "영상 · 음원에 대하여",
 visionAnnSoundBody: "이번 거리 비전 광고는 본 기획을 위해 제작한 오리지널 음원을 사용합니다.<br />멤버 비주얼은 구매한 공식 트레이딩 카드를 사용하여 영상을 제작했습니다.",
-visionAnnScheduleHead: "⏰ 자세한 상영 스케줄에 대하여",
+visionAnnScheduleHead: "자세한 상영 스케줄에 대하여",
 visionAnnScheduleBody: "긴텐가이와 오카이도는 상영 시간이 서로 다릅니다.<br />각 지역의 대형 비전과 천장 비전은 연동되어 지역마다 같은 타이밍에 상영됩니다.<br />자세한 상영 스케줄은 확인되는 대로 이 페이지에서 다시 안내하겠습니다.<br />두 상점가를 둘러보며 &TEAM에게 전하는 환영 메시지를 찾아보세요!",
 xadTag: "X 광고 안내",
 xadTitle: "X에서도 환영 광고를 전해 드립니다",
-xadBody: "📣 12월 19일~20일 이틀간, X(구 Twitter)에서 일본과 미국을 대상으로 &TEAM 환영 광고 게재가 확정되었습니다!",
-xadKPeriod: "📅 게재 기간",
+xadBody: "12월 19일~20일 이틀간, X(구 Twitter)에서 일본과 미국을 대상으로 &TEAM 환영 광고 게재가 확정되었습니다!",
+xadKPeriod: "게재 기간",
 xadPeriod: "12월 19일 0:00 ~ 12월 20일 23:59",
-xadKRegion: "📺 게재 지역",
+xadKRegion: "게재 지역",
 xadRegion: "일본 · 미국 🇯🇵・🇺🇸",
 xadNote: "타임라인에서 보시면 꼭 확인해 보세요.",
 xadNote2: "최신 소식은 공식 X <a href='https://x.com/ehime_lunes' target='_blank' rel='noopener'>@ehime_lunes</a>에서 안내합니다.",
 visionNote1: "· 상영 장소(상점가 · 매장)에 <strong>직접 문의하는 것은 삼가 주세요</strong>.",
 visionNote2: "· 관람하실 때는 보도나 매장 앞을 막지 마시고 <strong>통행에 방해가 되지 않도록</strong> 배려해 주세요.",
 visionNote3: "· 이 프로젝트에 관한 문의는 <a href='mailto:ehime.andteam@gmail.com'>ehime.andteam@gmail.com</a>으로 보내 주세요.",
+vmStreetHead: "거리 비전",
+vmStreetWhen: "12월 19일(토) · 20일(일) 8:00~21:00",
+vmStreetWhere: "긴텐가이 · 오카이도 · 아케이드 거리 전역(대형 비전 포함 총 25대)",
+vmXHead: "X 광고",
+vmXWhen: "12월 19일 0:00 ~ 12월 20일 23:59",
+vmXWhere: "일본 · 미국",
+vmEnjoy: "세 종류의 영상을 각각 즐겨 주세요🌟",
+visionNotesChip: "관람 시 주의사항",
 secAroundTitle: "공연 전후 시간 보내기",
 secAroundLead: "주인공은 공연입니다.<br />여기는 덤 같은 안내이지만, 실은 ‘가서 손해 보지 않는’ 곳만 골랐습니다.",
 aroundEventChip: "이벤트",
@@ -4721,17 +4789,17 @@ kcCashless: "<strong>僅接受無現金付款，無法使用現金。</strong>",
 kcCashlessDetail: "可使用信用卡、QR碼支付（PayPay・d払い・樂天Pay・au PAY等）與電子支付（交通系IC・iD・QUICPay）。<br />無法使用簽帳卡・預付卡。",
 kcLinks: "詳情請見<a href='https://www.andteam-official.jp/news/95a22c642de6' target='_blank' rel='noopener'>官方活動詳情</a>。<br />當日販售資訊請至內容餐車官方X <a href='https://twitter.com/contents_KC2401' target='_blank' rel='noopener'>@contents_KC2401</a> 確認。",
 secVisionTitle: "街頭螢幕・X廣告資訊",
-visionAnnTitle: "🎉 街頭螢幕廣告播出確定！",
+visionAnnTitle: "街頭螢幕廣告播出確定！",
 visionAnnLead: "12月19日（六）與20日（日）兩天，松山市內的銀天街與大街道將播出獻給 &TEAM 的歡迎訊息街頭螢幕廣告，現已確定播出！<br />本次企劃獲得縣內外許多朋友的贊助，我們將連同大家寄來的訊息，一起呈現原創影片。",
-visionAnnOverviewHead: "📍 播出概要",
+visionAnnOverviewHead: "播出概要",
 visionAnnKDate: "播出日期",
 visionAnnDate: "2026年12月19日（六）・20日（日）",
 visionAnnKTime: "播出時間",
 visionAnnTime: "兩天皆為 8:00〜21:00",
 visionAnnKCount: "播出次數",
 visionAnnCount: "30秒影片・每小時4次",
-visionAnnPlacesHead: "📍 播出地點",
-visionAnnDiffLead: "🌟 銀天街與大街道播出不同的影片",
+visionAnnPlacesHead: "播出地點",
+visionAnnDiffLead: "銀天街與大街道播出不同的影片",
 visionAnnGintenName: "銀天街",
 visionAnnCool: "COOL風格",
 visionAnnGintenS1: "Galaxy Vision（ギャラクシービジョン）",
@@ -4744,22 +4812,30 @@ visionAnnOkaidoS1: "Castle Vision（キャッスルビジョン）",
 visionAnnOkaidoS2: "商店街拱廊內吊掛螢幕10台",
 visionAnnOkaidoVideo: "<strong>播出獻給每位成員個人的訊息！</strong><br />帶來融入搖滾音樂的 COOL 風格影片。",
 visionAnnLinkNote: "商店街拱廊內的吊掛螢幕會與各區的大型螢幕同步播出。<br />歡迎欣賞兩種不同氛圍的影片，以及大家寄來的訊息！",
-visionAnnSoundHead: "🎵 關於影片與音樂",
+visionAnnSoundHead: "關於影片與音樂",
 visionAnnSoundBody: "本次街頭螢幕廣告使用為本企劃製作的原創音樂。<br />成員視覺則使用我們購買的官方小卡來製作影片。",
-visionAnnScheduleHead: "⏰ 關於詳細播出時間表",
+visionAnnScheduleHead: "關於詳細播出時間表",
 visionAnnScheduleBody: "銀天街與大街道的播出時間各不相同。<br />各區的大型螢幕與吊掛螢幕互相連動，會在同一時間播出。<br />詳細播出時間表確認後，將在本頁再次公布。<br />歡迎逛逛兩條商店街，尋找獻給 &TEAM 的歡迎訊息！",
 xadTag: "X廣告通知",
 xadTitle: "X上也會投放歡迎廣告",
-xadBody: "📣 12月19日〜20日兩天，將在 X（原 Twitter）上向日本與美國投放 &TEAM 的歡迎廣告，現已確定投放！",
-xadKPeriod: "📅 投放期間",
+xadBody: "12月19日〜20日兩天，將在 X（原 Twitter）上向日本與美國投放 &TEAM 的歡迎廣告，現已確定投放！",
+xadKPeriod: "投放期間",
 xadPeriod: "12月19日 0:00 〜 12月20日 23:59",
-xadKRegion: "📺 投放地區",
+xadKRegion: "投放地區",
 xadRegion: "日本・美國 🇯🇵・🇺🇸",
 xadNote: "如果在動態牆上看到，歡迎點進來看看。",
 xadNote2: "最新消息請見官方 X <a href='https://x.com/ehime_lunes' target='_blank' rel='noopener'>@ehime_lunes</a>。",
 visionNote1: "・請<strong>不要直接向播出地點（商店街・店家）詢問</strong>。",
 visionNote2: "・觀看時請<strong>不要擋住人行道或店門口</strong>，以免影響通行。",
 visionNote3: "・關於本專案的詢問，請寄信至 <a href='mailto:ehime.andteam@gmail.com'>ehime.andteam@gmail.com</a>。",
+vmStreetHead: "街頭螢幕",
+vmStreetWhen: "12月19日（六）・20日（日）8:00〜21:00",
+vmStreetWhere: "銀天街・大街道・商店街拱廊全區（包含大型螢幕共25台）",
+vmXHead: "X廣告",
+vmXWhen: "12月19日 0:00〜12月20日 23:59",
+vmXWhere: "日本・美國",
+vmEnjoy: "歡迎欣賞三種不同的影片🌟",
+visionNotesChip: "觀看時的注意事項",
 secAroundTitle: "演唱會前後怎麼逛",
 secAroundLead: "主角當然是演唱會。<br />這裡是加碼的導覽，但列出的都是「去了不吃虧」的精選地點。",
 aroundEventChip: "活動",
@@ -5561,17 +5637,17 @@ kcCashlessDetail: "可使用信用卡、二维码支付（PayPay・d払い・乐
 kcLinks: "详情请见<a href='https://www.andteam-official.jp/news/95a22c642de6' target='_blank' rel='noopener'>官方活动详情</a>。<br />当日销售信息请至内容餐车官方X <a href='https://twitter.com/contents_KC2401' target='_blank' rel='noopener'>@contents_KC2401</a> 确认。",
 secVisionTitle: "街头大屏・X广告信息",
 iyoHowlAlt: "仰头嚎叫的伊予松",
-visionAnnTitle: "🎉 街头大屏广告播出确定！",
+visionAnnTitle: "街头大屏广告播出确定！",
 visionAnnLead: "12月19日（六）与20日（日）两天，松山市内的银天街与大街道将播出献给 &TEAM 的欢迎信息街头大屏广告，现已确定播出！<br />本次企划获得了县内外许多朋友的赞助，我们将连同大家寄来的信息，一起呈现原创视频。",
-visionAnnOverviewHead: "📍 播出概要",
+visionAnnOverviewHead: "播出概要",
 visionAnnKDate: "播出日期",
 visionAnnDate: "2026年12月19日（六）・20日（日）",
 visionAnnKTime: "播出时间",
 visionAnnTime: "两天均为 8:00〜21:00",
 visionAnnKCount: "播出次数",
 visionAnnCount: "30秒视频・每小时4次",
-visionAnnPlacesHead: "📍 播出地点",
-visionAnnDiffLead: "🌟 银天街与大街道播出不同的视频",
+visionAnnPlacesHead: "播出地点",
+visionAnnDiffLead: "银天街与大街道播出不同的视频",
 visionAnnGintenName: "银天街",
 visionAnnCool: "COOL风格",
 visionAnnGintenS1: "Galaxy Vision（ギャラクシービジョン）",
@@ -5584,22 +5660,30 @@ visionAnnOkaidoS1: "Castle Vision（キャッスルビジョン）",
 visionAnnOkaidoS2: "商店街拱廊内吊挂大屏10台",
 visionAnnOkaidoVideo: "<strong>播出献给每位成员个人的信息！</strong><br />带来融入摇滚音乐的 COOL 风格视频。",
 visionAnnLinkNote: "商店街拱廊内的吊挂大屏会与各区的大型大屏同步播出。<br />欢迎欣赏两种不同氛围的视频，以及大家寄来的信息！",
-visionAnnSoundHead: "🎵 关于视频与音乐",
+visionAnnSoundHead: "关于视频与音乐",
 visionAnnSoundBody: "本次街头大屏广告使用为本企划制作的原创音乐。<br />成员视觉则使用我们购买的官方小卡来制作视频。",
-visionAnnScheduleHead: "⏰ 关于详细播出时间表",
+visionAnnScheduleHead: "关于详细播出时间表",
 visionAnnScheduleBody: "银天街与大街道的播出时间各不相同。<br />各区的大型大屏与吊挂大屏互相联动，会在同一时间播出。<br />详细播出时间表确认后，将在本页再次公布。<br />欢迎逛逛两条商店街，寻找献给 &TEAM 的欢迎信息！",
 xadTag: "X广告通知",
 xadTitle: "X上也会投放欢迎广告",
-xadBody: "📣 12月19日〜20日两天，将在 X（原 Twitter）上向日本与美国投放 &TEAM 的欢迎广告，现已确定投放！",
-xadKPeriod: "📅 投放期间",
+xadBody: "12月19日〜20日两天，将在 X（原 Twitter）上向日本与美国投放 &TEAM 的欢迎广告，现已确定投放！",
+xadKPeriod: "投放期间",
 xadPeriod: "12月19日 0:00 〜 12月20日 23:59",
-xadKRegion: "📺 投放地区",
+xadKRegion: "投放地区",
 xadRegion: "日本・美国 🇯🇵・🇺🇸",
 xadNote: "如果在时间线上看到，欢迎点进来看看。",
 xadNote2: "最新消息请见官方 X <a href='https://x.com/ehime_lunes' target='_blank' rel='noopener'>@ehime_lunes</a>。",
 visionNote1: "・请<strong>不要直接向播出地点（商店街・店铺）咨询</strong>。",
 visionNote2: "・观看时请<strong>不要挡住人行道或店门口</strong>，以免影响通行。",
 visionNote3: "・关于本项目的咨询，请发送邮件至 <a href='mailto:ehime.andteam@gmail.com'>ehime.andteam@gmail.com</a>。",
+vmStreetHead: "街头大屏",
+vmStreetWhen: "12月19日（六）・20日（日）8:00〜21:00",
+vmStreetWhere: "银天街・大街道・商店街拱廊全区（包含大型大屏共25台）",
+vmXHead: "X广告",
+vmXWhen: "12月19日 0:00〜12月20日 23:59",
+vmXWhere: "日本・美国",
+vmEnjoy: "欢迎欣赏三种不同的视频🌟",
+visionNotesChip: "观看时的注意事项",
 heroPointAccess: "前往会场的方法，<br />与演唱会当天实用的信息，都整理好了。",
 iconBubble: "加入主屏幕后，<br />就能用这个图标打开！",
 iconCaption: "▲ 主屏幕图标示例",
