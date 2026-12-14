@@ -1378,7 +1378,12 @@ padding: 14px 16px;
 .xad-facts .k { display: flex; align-items: center; gap: 7px; }
 .xad-facts .k .va-ic { width: 1.25em; height: 1.25em; }
 /* ご観覧時の注意事項ジャンプチップ＋飛び先 */
-.jump-row.va-notes-jump { margin: 16px 0 0; }
+.jump-row.va-notes-jump { margin: 14px 0 0; }
+.va-note > p { margin: 0; }
+.va-notes-jump .jump-chip { white-space: nowrap; max-width: 100%; font-size: clamp(0.72rem, 4vw, 0.92rem); padding-left: 16px; padding-right: 16px; }
+html[lang="ja"] .duo-vision-mini { padding-left: 10px; padding-right: 10px; }
+html[lang="ja"] .duo-vision-mini .vm-when { white-space: nowrap; letter-spacing: -0.02em; font-size: min(0.96rem, 2.85vw); }
+html[lang="ja"] .duo-vision-mini .vm-where { white-space: nowrap; letter-spacing: -0.02em; font-size: min(0.88rem, 3vw); }
 #vision-viewing-notes { scroll-margin-top: 14px; }
 
 
@@ -1847,24 +1852,24 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </div>
 </div>
 <div class="duo-side">
+<a class="duo-card duo-vision-mini" href="#vision" data-view-link="vision">
+<span class="vm-block">
+<span class="vm-head"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.6" width="18" height="12.4" rx="2.6" fill="#dceffb" stroke="#1d4e79" stroke-width="1.6"/><path d="M10.2 8.2l4.8 2.6-4.8 2.6z" fill="#c2436b"/><path d="M9 20.4h6M12 17v3.4" stroke="#1d4e79" stroke-width="2" stroke-linecap="round"/><path d="M20.2 1.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="#f2b33d"/></svg><span data-i18n="vmStreetHead">街頭ビジョン</span></span>
+<span class="vm-when" data-i18n="vmStreetWhen">12月19日（土）・20日（日）<br />8:00〜21:00</span>
+<span class="vm-where" data-i18n="vmStreetWhere">銀天街・大街道<br />アーケード街全域<br />（大ビジョン含む全25台）</span>
+</span>
+<span class="vm-block">
+<span class="vm-head"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="#454c56"/><path d="M8.4 8.4l7.2 7.2M15.6 8.4l-7.2 7.2" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="vmXHead">X広告</span></span>
+<span class="vm-when" data-i18n="vmXWhen">12月19日 0:00〜<br />12月20日 23:59</span>
+<span class="vm-where" data-i18n="vmXWhere">日本・アメリカ</span>
+</span>
+<span class="vm-enjoy" data-i18n="vmEnjoy">3種のそれぞれの動画をお楽しみください🌟</span>
+</a>
 <div class="duo-card duo-wx">
 <p class="duo-title" data-i18n="wxLinkLabel">松山の天気</p>
 <div class="wx-mini-today"><span class="wx-mini-ic" id="wxMiniIcon" aria-hidden="true"></span><span class="wx-mini-temp" id="wxMiniTemp"></span><span class="wx-mini-label" id="wxMiniLabel"></span><span class="wx-mini-pop" id="wxMiniPop"></span><span class="wx-mini-asof" id="wxMiniAsOf">12月14日時点の予報です</span><span class="wx-mini-upd" data-i18n="wxUpdNote">毎日6時・18時更新</span></div>
 <p class="wx-mini-weekly"><a class="wx-mini-link" href="#access" data-view-link="access" data-wx-anchor><span data-i18n="wxWeeklyLink">週間天気予報は<span class="nw">こちら</span></span><span aria-hidden="true">›</span></a></p>
 </div>
-<a class="duo-card duo-vision-mini" href="#vision" data-view-link="vision">
-<span class="vm-block">
-<span class="vm-head"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.6" width="18" height="12.4" rx="2.6" fill="#dceffb" stroke="#1d4e79" stroke-width="1.6"/><path d="M10.2 8.2l4.8 2.6-4.8 2.6z" fill="#c2436b"/><path d="M9 20.4h6M12 17v3.4" stroke="#1d4e79" stroke-width="2" stroke-linecap="round"/><path d="M20.2 1.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="#f2b33d"/></svg><span data-i18n="vmStreetHead">街頭ビジョン</span></span>
-<span class="vm-when" data-i18n="vmStreetWhen">12月19日（土）・20日（日）8:00〜21:00</span>
-<span class="vm-where" data-i18n="vmStreetWhere">銀天街・大街道・アーケード街全域（大ビジョン含む全25台）</span>
-</span>
-<span class="vm-block">
-<span class="vm-head"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="#454c56"/><path d="M8.4 8.4l7.2 7.2M15.6 8.4l-7.2 7.2" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="vmXHead">X広告</span></span>
-<span class="vm-when" data-i18n="vmXWhen">12月19日 0:00〜12月20日 23:59</span>
-<span class="vm-where" data-i18n="vmXWhere">日本・アメリカ</span>
-</span>
-<span class="vm-enjoy" data-i18n="vmEnjoy">3種のそれぞれの動画をお楽しみください🌟</span>
-</a>
 </div>
 </div>
 <p class="jump-row hero-jump"><button type="button" class="jump-chip" data-jump="winner-events"><span data-i18n="winnerJumpChip">サウンドチェック・ハイタッチ会</span></button></p>
@@ -1901,7 +1906,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T12:29">2026.12.14 12:29</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T12:42">2026.12.14 12:42</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
@@ -2519,8 +2524,10 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 <p class="va-video" data-i18n="visionAnnOkaidoVideo"><strong>メンバー個人へのメッセージを放映！</strong><br />ロックサウンドを取り入れたCOOL系の映像をお届けします。</p>
 </div>
 </div>
-<p class="va-note" data-i18n="visionAnnLinkNote">また、アーケード内の吊天ビジョンは、各エリアの大型ビジョンと連動して放映されます。<br />それぞれ異なる雰囲気の映像と、皆さまから寄せられたメッセージをぜひお楽しみください！</p>
-<p class="jump-row va-notes-jump"><button type="button" class="jump-chip" data-jump="vision-viewing-notes"><span data-i18n="visionNotesChip">ご観覧時の注意事項</span></button></p>
+<div class="va-note">
+<p data-i18n="visionAnnLinkNote">また、アーケード内の吊天ビジョンは、各エリアの大型ビジョンと連動して放映されます。<br />それぞれ異なる雰囲気の映像と、皆さまから寄せられたメッセージをぜひお楽しみください！</p>
+<p class="jump-row va-notes-jump"><button type="button" class="jump-chip" data-jump="vision-viewing-notes"><span data-i18n="visionNotesChip">🌟ご観覧時の注意事項(必読)</span></button></p>
+</div>
 <h4 class="va-sub"><svg class="va-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 5.2l9-1.7v3.1L10 8.3z" fill="#c2436b"/><path d="M10 5.2v11.3M19 3.5v11.3" stroke="#1d4e79" stroke-width="2" stroke-linecap="round"/><ellipse cx="7.4" cy="17.6" rx="3" ry="2.4" fill="#1d4e79" transform="rotate(-14 7.4 17.6)"/><ellipse cx="16.4" cy="15.9" rx="3" ry="2.4" fill="#e57aa5" transform="rotate(-14 16.4 15.9)"/></svg><span data-i18n="visionAnnSoundHead">映像・音源について</span></h4>
 <p class="va-body" data-i18n="visionAnnSoundBody">今回の街頭ビジョン広告は、本企画のために制作したオリジナル音源を使用しています。<br />また、メンバービジュアルは、購入した公式トレーディングカードを使用し、映像を制作しています。</p>
 <h4 class="va-sub"><svg class="va-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="4.6" r="1.9" fill="#e57aa5"/><circle cx="19" cy="4.6" r="1.9" fill="#e57aa5"/><circle cx="12" cy="13.2" r="8.2" fill="#fff7e8" stroke="#ef8f1f" stroke-width="2.1"/><path d="M12 8.6v4.6l3.2 2" fill="none" stroke="#1d4e79" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="visionAnnScheduleHead">詳細な放映スケジュールについて</span></h4>
@@ -3521,13 +3528,13 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         visionNote2: "・When watching, please <strong>do not block sidewalks or storefronts</strong> and be considerate of people passing by.",
         visionNote3: "・For questions about this project, contact <a href='mailto:ehime.andteam@gmail.com'>ehime.andteam@gmail.com</a>.",
         vmStreetHead: "Street visions",
-        vmStreetWhen: "Sat, Dec 19 & Sun, Dec 20 · 8:00–21:00",
-        vmStreetWhere: "Gintengai, Okaido & all arcade streets (25 screens incl. the large visions)",
+        vmStreetWhen: "Sat, Dec 19 &amp; Sun, Dec 20<br />8:00–21:00",
+        vmStreetWhere: "Gintengai, Okaido<br />&amp; all arcade streets<br />(25 screens incl. the large visions)",
         vmXHead: "X ads",
-        vmXWhen: "Dec 19, 0:00 – Dec 20, 23:59",
+        vmXWhen: "Dec 19, 0:00 –<br />Dec 20, 23:59",
         vmXWhere: "Japan & the United States",
         vmEnjoy: "Enjoy all three kinds of videos 🌟",
-        visionNotesChip: "Viewing notes",
+        visionNotesChip: "🌟 Viewing notes (must-read)",
         secAroundTitle: "Before &amp; after the show",
         secAroundLead: "The concert is the main event — this section is a bonus.<br />Everything listed here was chosen because it is genuinely worth your time.",
         aroundEventChip: "Events",
@@ -4175,13 +4182,13 @@ visionNote1: "· 상영 장소(상점가 · 매장)에 <strong>직접 문의하�
 visionNote2: "· 관람하실 때는 보도나 매장 앞을 막지 마시고 <strong>통행에 방해가 되지 않도록</strong> 배려해 주세요.",
 visionNote3: "· 이 프로젝트에 관한 문의는 <a href='mailto:ehime.andteam@gmail.com'>ehime.andteam@gmail.com</a>으로 보내 주세요.",
 vmStreetHead: "거리 비전",
-vmStreetWhen: "12월 19일(토) · 20일(일) 8:00~21:00",
-vmStreetWhere: "긴텐가이 · 오카이도 · 아케이드 거리 전역(대형 비전 포함 총 25대)",
+vmStreetWhen: "12월 19일(토) · 20일(일)<br />8:00~21:00",
+vmStreetWhere: "긴텐가이 · 오카이도<br />아케이드 거리 전역<br />(대형 비전 포함 총 25대)",
 vmXHead: "X 광고",
-vmXWhen: "12월 19일 0:00 ~ 12월 20일 23:59",
+vmXWhen: "12월 19일 0:00 ~<br />12월 20일 23:59",
 vmXWhere: "일본 · 미국",
 vmEnjoy: "세 종류의 영상을 각각 즐겨 주세요🌟",
-visionNotesChip: "관람 시 주의사항",
+visionNotesChip: "🌟 관람 시 주의사항(필독)",
 secAroundTitle: "공연 전후 시간 보내기",
 secAroundLead: "주인공은 공연입니다.<br />여기는 덤 같은 안내이지만, 실은 ‘가서 손해 보지 않는’ 곳만 골랐습니다.",
 aroundEventChip: "이벤트",
@@ -4829,13 +4836,13 @@ visionNote1: "・請<strong>不要直接向播出地點（商店街・店家）�
 visionNote2: "・觀看時請<strong>不要擋住人行道或店門口</strong>，以免影響通行。",
 visionNote3: "・關於本專案的詢問，請寄信至 <a href='mailto:ehime.andteam@gmail.com'>ehime.andteam@gmail.com</a>。",
 vmStreetHead: "街頭螢幕",
-vmStreetWhen: "12月19日（六）・20日（日）8:00〜21:00",
-vmStreetWhere: "銀天街・大街道・商店街拱廊全區（包含大型螢幕共25台）",
+vmStreetWhen: "12月19日（六）・20日（日）<br />8:00〜21:00",
+vmStreetWhere: "銀天街・大街道<br />商店街拱廊全區<br />（包含大型螢幕共25台）",
 vmXHead: "X廣告",
-vmXWhen: "12月19日 0:00〜12月20日 23:59",
+vmXWhen: "12月19日 0:00〜<br />12月20日 23:59",
 vmXWhere: "日本・美國",
 vmEnjoy: "歡迎欣賞三種不同的影片🌟",
-visionNotesChip: "觀看時的注意事項",
+visionNotesChip: "🌟 觀看時的注意事項（必讀）",
 secAroundTitle: "演唱會前後怎麼逛",
 secAroundLead: "主角當然是演唱會。<br />這裡是加碼的導覽，但列出的都是「去了不吃虧」的精選地點。",
 aroundEventChip: "活動",
@@ -5677,13 +5684,13 @@ visionNote1: "・请<strong>不要直接向播出地点（商店街・店铺）�
 visionNote2: "・观看时请<strong>不要挡住人行道或店门口</strong>，以免影响通行。",
 visionNote3: "・关于本项目的咨询，请发送邮件至 <a href='mailto:ehime.andteam@gmail.com'>ehime.andteam@gmail.com</a>。",
 vmStreetHead: "街头大屏",
-vmStreetWhen: "12月19日（六）・20日（日）8:00〜21:00",
-vmStreetWhere: "银天街・大街道・商店街拱廊全区（包含大型大屏共25台）",
+vmStreetWhen: "12月19日（六）・20日（日）<br />8:00〜21:00",
+vmStreetWhere: "银天街・大街道<br />商店街拱廊全区<br />（包含大型大屏共25台）",
 vmXHead: "X广告",
-vmXWhen: "12月19日 0:00〜12月20日 23:59",
+vmXWhen: "12月19日 0:00〜<br />12月20日 23:59",
 vmXWhere: "日本・美国",
 vmEnjoy: "欢迎欣赏三种不同的视频🌟",
-visionNotesChip: "观看时的注意事项",
+visionNotesChip: "🌟 观看时的注意事项（必读）",
 heroPointAccess: "前往会场的方法，<br />与演唱会当天实用的信息，都整理好了。",
 iconBubble: "加入主屏幕后，<br />就能用这个图标打开！",
 iconCaption: "▲ 主屏幕图标示例",
