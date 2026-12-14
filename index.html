@@ -1371,6 +1371,7 @@ padding: 14px 16px;
 .vm-when { display: block; margin-top: 3px; font-weight: 800; font-size: clamp(0.76rem, 3.2vw, 0.96rem); line-height: 1.45; }
 .vm-where { display: block; margin-top: 2px; color: var(--ink-soft); font-weight: 700; font-size: clamp(0.7rem, 3vw, 0.88rem); line-height: 1.5; }
 .vm-enjoy { display: block; font-weight: 800; color: var(--orange-ink); font-size: clamp(0.72rem, 3.1vw, 0.9rem); line-height: 1.5; }
+.vm-tap { display: block; margin-top: 2px; font-weight: 800; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; font-size: clamp(0.68rem, 2.9vw, 0.82rem); line-height: 1.5; }
 /* ビジョンページ見出しの小さなSVGアイコン（絵文字の置き換え・静止版） */
 .va-ic { width: 1.18em; height: 1.18em; flex: none; }
 .va-head h3 { display: flex; align-items: center; gap: 8px; }
@@ -1613,7 +1614,7 @@ box-shadow: var(--shadow);
 .access-more-head { margin: 6px 2px 8px; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-soft); }
 .access-more-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
 .access-more-row .jump-chip-sub { font-size: 0.84rem; padding: 7px 15px; min-height: 40px; }
-#near-park, #naisho-taka, #naisho-ess, #ess-checklist, #ess-global-ticket, #emifull-masaki, #winner-events, #castle-event, #seat-map { scroll-margin-top: 14px; }
+#near-park, #naisho-taka, #naisho-ess, #ess-checklist, #ess-global-ticket, #emifull-masaki, #winner-events, #castle-event, #seat-map, #ess-fanchant, #member-bonus, #lv-card, #howto-android { scroll-margin-top: 14px; }
 .global-ticket-card p { line-height: 1.85; font-size: 0.95rem; }
 
 /* ホーム画面への追加方法（子ページ）＋ステッチ枠内のリンク行 */
@@ -1870,6 +1871,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 <span class="vm-where" data-i18n="vmXWhere">日本・アメリカ<br />🇯🇵・🇺🇸</span>
 </span>
 <span class="vm-enjoy" data-i18n="vmEnjoy">3種のそれぞれの動画をお楽しみください🌟</span>
+<span class="vm-tap" data-i18n="vmTapDetail">タップで詳細へ ›</span>
 </a>
 <div class="duo-card duo-wx">
 <p class="duo-title" data-i18n="wxLinkLabel">松山の天気</p>
@@ -1911,32 +1913,32 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T18:57">2026.12.14 18:57</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T21:10">2026.12.14 21:10</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
-<li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><span data-i18n="updates22">掛け声の印刷方法とYouTubeマイリストの作り方を追加しました。</span></li>
-<li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><a class="updates-link" href="#seat-map" data-i18n="updates21">公演情報の下に座席表（目安）を追加しました。</a></li>
-<li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><span data-i18n="updates20">街頭ビジョン広告の放映が決定しました。</span></li>
-<li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><span data-i18n="updates19">GLOBAL会員先行チケットの引換案内を追加しました。</span></li>
-<li><time class="updates-date" datetime="2026-12-13">2026.12.13</time><span data-i18n="updates18">松山城おもてなしイベントのご紹介を追加しました。</span></li>
-<li><time class="updates-date" datetime="2026-12-13">2026.12.13</time><span data-i18n="updates17">会場の外観写真を追加しました。</span></li>
-<li><time class="updates-date" datetime="2026-12-12">2026.12.12</time><span data-i18n="updates16">時刻表ページのハイタッチ会検証を、受付時間の確定に合わせて更新しました。</span></li>
-<li><time class="updates-date" datetime="2026-12-12">2026.12.12</time><span data-i18n="updates15">12月19日のハイタッチ会受付時間を追加しました。</span></li>
-<li><time class="updates-date" datetime="2026-12-11">2026.12.11</time><span data-i18n="updates14">12月20日のサウンドチェック／ハイタッチ会の受付時間を掲載しました。</span></li>
-<li><time class="updates-date" datetime="2026-12-10">2026.12.10</time><span data-i18n="updates13">ライブ当日の必要物品ページのチェックリストに「LUNÉ Membership 会員証」を追加しました。本人確認で会員証の表示が必要です。</span></li>
-<li><time class="updates-date" datetime="2026-12-10">2026.12.10</time><span data-i18n="updates12">アクセスページの駐車場のご案内に「松山市役所前地下駐車場」を追加しました。</span></li>
-<li><time class="updates-date" datetime="2026-12-10">2026.12.10</time><span data-i18n="updates11">「会場へのアクセス」ページから開ける時刻表ページを追加しました。<br />郡中線・市内電車・高浜線・バスの時刻と、終演後のハイタッチ会への行き方の目安を掲載しています。</span></li>
-<li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates10">LUNÉ Membership特典の受け取りには事前予約が必要です。<br />予約は12月16日17:00から始まります。<br />トップページに概要と公式リンクを追加しました。</span></li>
-<li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates9">ライブビューイングの上映劇場に、シネマサンシャインエミフルMASAKIが追加されました</span></li>
-<li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates8">【駐車場情報の訂正とお詫び】<br />「東京第一ホテル松山立体駐車場」としてご案内していた施設は、現在営業していない施設でした。<br />誤った情報を掲載してしまい、申し訳ございません。<br />該当箇所は、現在、正しい駐車場情報に差し替え済みです。</span></li>
-<li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates7">掛け声（応援方法）の確認リンクを追加しました</span></li>
-<li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><span data-i18n="updates6">車の方向けに、会場周辺の駐車場のご案内を追加しました</span></li>
-<li><time class="updates-date" datetime="2026-12-07">2026.12.07</time><span data-i18n="updates5">ホーム画面への追加方法にAndroid版を追加しました</span></li>
-<li><time class="updates-date" datetime="2026-12-07">2026.12.07</time><span data-i18n="updates4">ご利用にあたって（プライバシーポリシー等）を追加しました</span></li>
+<li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><a class="updates-link" href="#ess-fanchant" data-jump="ess-fanchant" data-jump-view="essentials" data-i18n="updates22">掛け声の印刷方法とYouTubeマイリストの作り方を追加しました。</a></li>
+<li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><a class="updates-link" href="#seat-map" data-jump="seat-map" data-i18n="updates21">公演情報の下に座席表（目安）を追加しました。</a></li>
+<li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><a class="updates-link" href="#vision" data-view-link="vision" data-i18n="updates20">街頭ビジョン広告の放映が決定しました。</a></li>
+<li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><a class="updates-link" href="#ess-global-ticket" data-jump="ess-global-ticket" data-jump-view="essentials" data-i18n="updates19">GLOBAL会員先行チケットの引換案内を追加しました。</a></li>
+<li><time class="updates-date" datetime="2026-12-13">2026.12.13</time><a class="updates-link" href="#castle-event" data-jump="castle-event" data-jump-view="around" data-i18n="updates18">松山城おもてなしイベントのご紹介を追加しました。</a></li>
+<li><time class="updates-date" datetime="2026-12-13">2026.12.13</time><a class="updates-link" href="#access" data-view-link="access" data-i18n="updates17">会場の外観写真を追加しました。</a></li>
+<li><time class="updates-date" datetime="2026-12-12">2026.12.12</time><a class="updates-link" href="#timetable" data-view-link="timetable" data-i18n="updates16">時刻表ページのハイタッチ会検証を、受付時間の確定に合わせて更新しました。</a></li>
+<li><time class="updates-date" datetime="2026-12-12">2026.12.12</time><a class="updates-link" href="#winner-events" data-jump="winner-events" data-i18n="updates15">12月19日のハイタッチ会受付時間を追加しました。</a></li>
+<li><time class="updates-date" datetime="2026-12-11">2026.12.11</time><a class="updates-link" href="#winner-events" data-jump="winner-events" data-i18n="updates14">12月20日のサウンドチェック／ハイタッチ会の受付時間を掲載しました。</a></li>
+<li><time class="updates-date" datetime="2026-12-10">2026.12.10</time><a class="updates-link" href="#ess-checklist" data-jump="ess-checklist" data-jump-view="essentials" data-i18n="updates13">ライブ当日の必要物品ページのチェックリストに「LUNÉ Membership 会員証」を追加しました。本人確認で会員証の表示が必要です。</a></li>
+<li><time class="updates-date" datetime="2026-12-10">2026.12.10</time><a class="updates-link" href="#near-park" data-jump="near-park" data-jump-view="access" data-i18n="updates12">アクセスページの駐車場のご案内に「松山市役所前地下駐車場」を追加しました。</a></li>
+<li><time class="updates-date" datetime="2026-12-10">2026.12.10</time><a class="updates-link" href="#timetable" data-view-link="timetable" data-i18n="updates11">「会場へのアクセス」ページから開ける時刻表ページを追加しました。<br />郡中線・市内電車・高浜線・バスの時刻と、終演後のハイタッチ会への行き方の目安を掲載しています。</a></li>
+<li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><a class="updates-link" href="#member-bonus" data-jump="member-bonus" data-i18n="updates10">LUNÉ Membership特典の受け取りには事前予約が必要です。<br />予約は12月16日17:00から始まります。<br />トップページに概要と公式リンクを追加しました。</a></li>
+<li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><a class="updates-link" href="#lv-card" data-jump="lv-card" data-i18n="updates9">ライブビューイングの上映劇場に、シネマサンシャインエミフルMASAKIが追加されました</a></li>
+<li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><a class="updates-link" href="#near-park" data-jump="near-park" data-jump-view="access" data-i18n="updates8">【駐車場情報の訂正とお詫び】<br />「東京第一ホテル松山立体駐車場」としてご案内していた施設は、現在営業していない施設でした。<br />誤った情報を掲載してしまい、申し訳ございません。<br />該当箇所は、現在、正しい駐車場情報に差し替え済みです。</a></li>
+<li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><a class="updates-link" href="#ess-fanchant" data-jump="ess-fanchant" data-jump-view="essentials" data-i18n="updates7">掛け声（応援方法）の確認リンクを追加しました</a></li>
+<li><time class="updates-date" datetime="2026-12-09">2026.12.09</time><a class="updates-link" href="#near-park" data-jump="near-park" data-jump-view="access" data-i18n="updates6">車の方向けに、会場周辺の駐車場のご案内を追加しました</a></li>
+<li><time class="updates-date" datetime="2026-12-07">2026.12.07</time><a class="updates-link" href="#howto-android" data-jump="howto-android" data-jump-view="howto" data-i18n="updates5">ホーム画面への追加方法にAndroid版を追加しました</a></li>
+<li><time class="updates-date" datetime="2026-12-07">2026.12.07</time><a class="updates-link" href="#terms" data-view-link="terms" data-i18n="updates4">ご利用にあたって（プライバシーポリシー等）を追加しました</a></li>
 <li><time class="updates-date" datetime="2026-12-07">2026.12.07</time><span data-i18n="updates3">中国語（简体中文）に対応しました。</span></li>
 <li><time class="updates-date" datetime="2026-12-06">2026.12.06</time><span data-i18n="updates1">ペンライトの電池のご案内を訂正しました（単4電池3本）。<br />いよまつのおすすめも追加しました。</span></li>
-<li><time class="updates-date" datetime="2026-12-06">2026.12.06</time><span data-i18n="updates2">「ホーム画面への追加方法」のページを追加しました。</span></li>
+<li><time class="updates-date" datetime="2026-12-06">2026.12.06</time><a class="updates-link" href="#howto" data-view-link="howto" data-i18n="updates2">「ホーム画面への追加方法」のページを追加しました。</a></li>
 </ul>
 </div>
 <button type="button" class="updates-top-btn" id="updatesTopBtn"><span aria-hidden="true">↑</span><span class="visually-hidden" data-i18n="updatesBackTop">更新のお知らせの先頭へ戻る</span></button>
@@ -2005,7 +2007,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 <p class="event-official"><a href="https://www.universal-music.co.jp/andteam/honnin-kakunin/" target="_blank" rel="noopener" data-i18n="winnerEventLink">本人確認の詳細（公式） ↗</a></p>
 </div>
 
-<div class="event-card lv-card view-block" data-view="home">
+<div class="event-card lv-card view-block" data-view="home" id="lv-card">
 <p class="tour-name" data-i18n="eventTour">2026-2027 &amp;TEAM CONCERT TOUR<br /><span class="tour-title">‘Mark on You’</span></p>
 <p class="lv-heading"><span class="gold">LIVE VIEWING</span> <span data-i18n="lvCardTitle">ライブビューイング</span></p>
 <p class="times" data-i18n="lvCardTime">2026年12月19日（土）START 18:00</p>
@@ -3562,6 +3564,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         vmXWhen: "Dec 19, 0:00 –<br />Dec 20, 23:59",
         vmXWhere: "Japan & the United States<br />🇯🇵・🇺🇸",
         vmEnjoy: "Enjoy all three kinds of videos 🌟",
+        vmTapDetail: "Tap for details ›",
         visionNotesChip: "🌟 Viewing notes (must-read)",
         secAroundTitle: "Before &amp; after the show",
         secAroundLead: "The concert is the main event — this section is a bonus.<br />Everything listed here was chosen because it is genuinely worth your time.",
@@ -4225,6 +4228,7 @@ vmXHead: "X 광고",
 vmXWhen: "12월 19일 0:00 ~<br />12월 20일 23:59",
 vmXWhere: "일본 · 미국<br />🇯🇵・🇺🇸",
 vmEnjoy: "세 종류의 영상을 각각 즐겨 주세요🌟",
+vmTapDetail: "탭하여 자세히 보기 ›",
 visionNotesChip: "🌟 관람 시 주의사항(필독)",
 secAroundTitle: "공연 전후 시간 보내기",
 secAroundLead: "주인공은 공연입니다.<br />여기는 덤 같은 안내이지만, 실은 ‘가서 손해 보지 않는’ 곳만 골랐습니다.",
@@ -4888,6 +4892,7 @@ vmXHead: "X廣告",
 vmXWhen: "12月19日 0:00〜<br />12月20日 23:59",
 vmXWhere: "日本・美國<br />🇯🇵・🇺🇸",
 vmEnjoy: "歡迎欣賞三種不同的影片🌟",
+vmTapDetail: "點按查看詳情 ›",
 visionNotesChip: "🌟 觀看時的注意事項（必讀）",
 secAroundTitle: "演唱會前後怎麼逛",
 secAroundLead: "主角當然是演唱會。<br />這裡是加碼的導覽，但列出的都是「去了不吃虧」的精選地點。",
@@ -5746,6 +5751,7 @@ vmXHead: "X广告",
 vmXWhen: "12月19日 0:00〜<br />12月20日 23:59",
 vmXWhere: "日本・美国<br />🇯🇵・🇺🇸",
 vmEnjoy: "欢迎欣赏三种不同的视频🌟",
+vmTapDetail: "点按查看详情 ›",
 visionNotesChip: "🌟 观看时的注意事项（必读）",
 heroPointAccess: "前往会场的方法，<br />与演唱会当天实用的信息，都整理好了。",
 iconBubble: "加入主屏幕后，<br />就能用这个图标打开！",
@@ -6107,7 +6113,7 @@ document.body.removeChild(ta);
     el.addEventListener('click', function (e) { e.preventDefault(); goHome(); });
   });
   document.querySelectorAll('[data-jump]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
+    btn.addEventListener('click', function (e) { e.preventDefault();
       var t = document.getElementById(btn.getAttribute('data-jump'));
       if (!t) return;
       var jumpView = btn.getAttribute('data-jump-view');
