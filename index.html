@@ -1598,12 +1598,13 @@ box-shadow: var(--shadow);
 .global-ticket-card p { line-height: 1.85; font-size: 0.95rem; }
 
 /* ホーム画面への追加方法（子ページ）＋ステッチ枠内のリンク行 */
-.hero-home-howto { margin: 2px 0 0; }
-.hero-home-howto a {
+.hero-home .hero-home-update { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+.hero-home-howto-link {
+margin-left: auto;
 display: inline-flex; align-items: center; gap: 2px;
 font-weight: 800; color: var(--accent-ink);
 text-decoration: underline; text-underline-offset: 3px;
-padding: 6px 2px; min-height: 32px;
+padding: 6px 2px; min-height: 32px; white-space: nowrap;
 }
 .howto-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 8px; row-gap: 12px; align-items: start; }
 .howto-step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); }
@@ -1808,9 +1809,8 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 <span class="hp-ic" aria-hidden="true"><svg width="42" height="36" viewBox="0 0 46 36" aria-hidden="true"><path d="M7 6v6M2 9.5l4.5 2.7M11.5 6.5L8 11" stroke="#f5b93f" stroke-width="2.8" stroke-linecap="round" fill="none"/><rect x="19" y="2.5" width="19" height="31" rx="4" fill="none" stroke="#4a90c4" stroke-width="2.6"/><path d="M25 28h7" stroke="#4a90c4" stroke-width="2.6" stroke-linecap="round"/><circle cx="28.5" cy="7.5" r="1.1" fill="#4a90c4"/></svg></span>
 <div class="hero-home-text">
 <p class="hero-home-line1" data-i18n="heroPointHome">ホーム画面に追加すると、すぐに確認できます！</p>
-<p class="hero-home-update" data-i18n="heroUpdateNote">内容は随時更新！</p>
-<p class="hero-home-howto"><a href="#howto" data-view-link="howto" data-i18n="howtoLink">追加のしかたはこちら◀︎</a></p>
-<p class="hero-home-feedback"><span data-i18n="heroFeedbackNote">お気づきの点は下記ご意見箱にお願いします。▶︎</span><a class="hero-feedback-link" href="#feedback-box" aria-label="ご意見・ご要望箱へ移動">📮</a></p>
+<p class="hero-home-update"><span data-i18n="heroUpdateNote">内容は随時更新！</span><a class="hero-home-howto-link" href="#howto" data-view-link="howto" data-i18n="howtoLink">追加のしかたはこちら◀︎</a></p>
+<p class="hero-home-feedback"><span data-i18n="heroFeedbackNote">お気づきの点はご意見箱にお願いします。▶︎</span><a class="hero-feedback-link" href="#feedback-box" aria-label="ご意見・ご要望箱へ移動">📮</a></p>
 </div>
 </div>
 <div class="hero-duo">
@@ -1886,7 +1886,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-15T07:21">2026.12.15 07:21</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-15T08:01">2026.12.15 08:01</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
@@ -3248,7 +3248,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         heroPointAccess: "How to get to the venue and useful tips for the day,<br />all in one place.",
         heroPointHome: "Add it to your home screen and check it in a tap!",
         heroUpdateNote: "We're updating this page as we go!",
-        heroFeedbackNote: "Notice anything?<br />Please use the feedback box below. ▶︎",
+        heroFeedbackNote: "Notice anything?<br />Please use the feedback box. ▶︎",
         howtoLink: "See how to add it ◀︎",
         howtoTitle: "How to add to your home screen (iPhone)",
         howtoS1: "Tap “…” at the bottom right of the screen",
@@ -3911,7 +3911,7 @@ heroGmapWalk: "【<svg class='walk-ic' viewBox='0 0 24 24' aria-hidden='true' fo
 heroPointAccess: "공연장 가는 방법과,<br />공연 당일에 도움이 되는 정보를 정리했습니다.",
 heroPointHome: "홈 화면에 추가하면 바로 확인할 수 있습니다!",
 heroUpdateNote: "내용은 수시로 업데이트 중입니다!",
-heroFeedbackNote: "눈에 띄는 점이 있으면 아래 의견함으로 알려 주세요. ▶︎",
+heroFeedbackNote: "눈에 띄는 점이 있으면 의견함으로 알려 주세요. ▶︎",
 howtoLink: "추가 방법은 여기 ◀︎",
 howtoTitle: "홈 화면에 추가하는 방법 (iPhone)",
 howtoS1: "화면 오른쪽 아래의 “…”를 탭하세요",
@@ -4574,7 +4574,7 @@ heroGmapWalk: "選擇【<svg class='walk-ic' viewBox='0 0 24 24' aria-hidden='tr
 heroPointAccess: "前往會場的方法，<br />與演唱會當天實用的資訊，都整理好了。",
 heroPointHome: "加入主畫面後，隨時都能立刻確認！",
 heroUpdateNote: "內容會隨時更新！",
-heroFeedbackNote: "如果有任何發現，請透過下方的意見箱告訴我們。▶︎",
+heroFeedbackNote: "如果有任何發現，請透過意見箱告訴我們。▶︎",
 howtoLink: "加入方法請看這裡 ◀︎",
 howtoTitle: "加入主畫面的方法（iPhone）",
 howtoS1: "點一下畫面右下角的「・・・」",
@@ -5236,7 +5236,7 @@ heroGmapNote: "目的地已设置为松山市民会馆。",
 heroGmapWalk: "选择【<svg class='walk-ic' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><circle cx='14' cy='4.4' r='2.7' fill='currentColor'/><path d='M12.6 8.2 10.7 12.4M12.2 9.6 15.2 11.4M12 9.8 9.2 11.6M10.7 12.4 13.9 15.2 13.3 20M10.7 12.4 7.9 15 5.4 19.2' fill='none' stroke='currentColor' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg>步行】，再按【▲开始】即可使用。",
 heroPointHome: "添加到主屏幕后，随时都能立刻查看！",
 heroUpdateNote: "内容会随时更新！",
-heroFeedbackNote: "如果有任何发现，请通过下方的意见箱告诉我们。▶︎",
+heroFeedbackNote: "如果有任何发现，请通过意见箱告诉我们。▶︎",
 howtoLink: "添加方法请看这里 ◀︎",
 howtoTitle: "添加到主屏幕的方法（iPhone）",
 howtoS1: "点击画面右下角的「・・・」",
