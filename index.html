@@ -825,6 +825,7 @@ padding: 14px 16px;
 .updates-list li:last-child { padding-bottom: 2px; }
 .updates-date { flex: none; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.02em; color: var(--orange-ink); background: var(--point-bg); border-radius: 999px; padding: 2px 10px; margin-top: 2px; white-space: nowrap; }
 .updates-list li span { flex: 1; min-width: 0; }
+.updates-list li a.updates-link { flex: 1; min-width: 0; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 480px) { .updates-list li { flex-direction: column; gap: 4px; } .updates-date { margin-top: 0; } }
 
 .feedback-card { text-align: center; }
@@ -1611,7 +1612,7 @@ box-shadow: var(--shadow);
 .access-more-head { margin: 6px 2px 8px; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-soft); }
 .access-more-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
 .access-more-row .jump-chip-sub { font-size: 0.84rem; padding: 7px 15px; min-height: 40px; }
-#near-park, #naisho-taka, #naisho-ess, #ess-checklist, #ess-global-ticket, #emifull-masaki, #winner-events, #castle-event { scroll-margin-top: 14px; }
+#near-park, #naisho-taka, #naisho-ess, #ess-checklist, #ess-global-ticket, #emifull-masaki, #winner-events, #castle-event, #seat-map { scroll-margin-top: 14px; }
 .global-ticket-card p { line-height: 1.85; font-size: 0.95rem; }
 
 /* ホーム画面への追加方法（子ページ）＋ステッチ枠内のリンク行 */
@@ -1909,11 +1910,11 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T18:31">2026.12.14 18:31</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-14T18:34">2026.12.14 18:34</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
-<li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><span data-i18n="updates21">座席表（目安）を追加しました。</span></li>
+<li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><a class="updates-link" href="#seat-map" data-i18n="updates21">公演情報の下に座席表（目安）を追加しました。</a></li>
 <li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><span data-i18n="updates20">街頭ビジョン広告の放映が決定しました。</span></li>
 <li><time class="updates-date" datetime="2026-12-14">2026.12.14</time><span data-i18n="updates19">GLOBAL会員先行チケットの引換案内を追加しました。</span></li>
 <li><time class="updates-date" datetime="2026-12-13">2026.12.13</time><span data-i18n="updates18">松山城おもてなしイベントのご紹介を追加しました。</span></li>
@@ -3674,7 +3675,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         seatMapTitle: "Seating chart (approximate)",
         seatMapNote: "This is an approximate layout.<br />Please check the official seating chart for exact seat locations.",
         seatMapAlt: "Simplified seating chart: 1st-floor seats (blue) in front of the stage, 2nd-floor seats (orange) behind them, and standing room at the very back",
-        updates21: "Added a seating chart (approximate).",
+        updates21: "Added a seating chart (approximate) below the concert information.",
         updates20: "The street vision ad screenings have been confirmed.",
         updates19: "Added information on picking up GLOBAL Membership presale tickets.",
         ttChip: "Timetable",
@@ -4332,7 +4333,7 @@ updates18: "마쓰야마성 환대 이벤트 소개를 추가했습니다.",
 seatMapTitle: "좌석표 (대략적인 배치)",
 seatMapNote: "이 그림은 대략적인 배치입니다.<br />정확한 좌석 위치는 공식 좌석표에서 확인해 주세요.",
 seatMapAlt: "좌석표 간략도. 무대 앞 1층석(파랑), 그 뒤 2층석(주황), 맨 뒤 입석",
-updates21: "좌석표(대략적인 배치)를 추가했습니다.",
+updates21: "공연 정보 아래에 좌석표(대략적인 배치)를 추가했습니다.",
 updates20: "거리 비전 광고 상영이 확정되었습니다.",
 updates19: "GLOBAL 회원 선행 티켓 교환 안내를 추가했습니다.",
 ttChip: "시간표",
@@ -4990,7 +4991,7 @@ updates18: "已新增松山城迎賓活動的介紹。",
 seatMapTitle: "座位表（示意圖）",
 seatMapNote: "此圖僅為座位配置示意。<br />正確座位位置請以官方座位表為準。",
 seatMapAlt: "座位表示意圖。舞台前方為1樓座位（藍色），其後為2樓座位（橙色），最後方為站立席",
-updates21: "已新增座位表（示意圖）。",
+updates21: "已在公演資訊下方新增座位表（示意圖）。",
 updates20: "街頭螢幕廣告播出已確定。",
 updates19: "已新增 GLOBAL 會員先行門票兌換的說明。",
 ttChip: "時刻表",
@@ -5298,7 +5299,7 @@ updates18: "已新增松山城迎宾活动的介绍。",
 seatMapTitle: "座位表（示意图）",
 seatMapNote: "此图仅为座位配置示意。<br />正确座位位置请以官方座位表为准。",
 seatMapAlt: "座位表示意图。舞台前方为1楼座位（蓝色），其后为2楼座位（橙色），最后方为站立席",
-updates21: "已新增座位表（示意图）。",
+updates21: "已在公演信息下方新增座位表（示意图）。",
 updates20: "街头大屏广告播出已确定。",
 updates19: "已新增 GLOBAL 会员先行门票兑换的说明。",
 ttChip: "时刻表",
