@@ -1611,11 +1611,25 @@ box-shadow: var(--shadow);
 /* タブ列の中では .tabs button の様式より jump-chip の様式を優先する */
 .tabs .jump-chip { border-color: var(--btn-main); color: var(--btn-main); font-weight: 800; padding: 9px 18px; box-shadow: var(--shadow); }
 .tabs .jump-chip-sm { font-size: 0.8rem; padding: 6px 13px; min-height: 38px; }
-/* アクセス上部：案内文の横にいよまつ（装飾。押せる要素には見せない）、下に大ホール入口写真 */
-.venue-lead-row { align-items: center; margin-bottom: 14px; }
+/* アクセス上部：案内文の横にいよまつ（装飾。押せる要素には見せない）、下に大ホール入口写真。
+   案内文は1行表示（文字サイズを画面幅に合わせて縮める） */
+.venue-lead-row { align-items: center; gap: 10px; margin-bottom: 14px; }
 .venue-lead-row .venue-iyo { object-fit: contain; pointer-events: none; cursor: default; }
+.venue-lead-row .sec-lead { white-space: nowrap; font-size: clamp(0.7rem, 3.55vw, 0.95rem); line-height: 1.5; }
+html[lang="en"] .venue-lead-row .sec-lead { font-size: clamp(0.62rem, 3.1vw, 0.95rem); }
+html[lang="ko"] .venue-lead-row .sec-lead { font-size: clamp(0.66rem, 3.3vw, 0.95rem); }
 .venue-photo-fig { margin: 0 0 14px; }
-@media (max-width: 480px) { .venue-lead-row .venue-iyo { width: 64px; } }
+@media (max-width: 480px) { .venue-lead-row .venue-iyo { width: 58px; } }
+/* アクセス：交通手段タブの「車」の行に収めるジャンプチップ（高速バス・パーキング・時刻表） */
+.tabs .access-inline-chip { font-size: clamp(0.72rem, 3.6vw, 0.9rem); padding: 8px clamp(9px, 2.8vw, 15px); white-space: nowrap; min-height: 44px; }
+html[lang="en"] .tabs .access-inline-chip { font-size: clamp(0.64rem, 3vw, 0.85rem); padding-left: clamp(7px, 2.2vw, 13px); padding-right: clamp(7px, 2.2vw, 13px); }
+html[lang="en"] .tabs [data-tab="car"] { font-size: 0.85rem; padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+/* 高速バスブロック：小見出し＋場所ごとの縦並びカード */
+.hw-subhead { margin: 18px 0 10px; font-size: 1.02rem; font-weight: 900; line-height: 1.45; color: var(--navy); }
+.hw-place-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.hw-place { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.hw-place-name { display: block; font-weight: 900; line-height: 1.5; }
+.hw-place-how { display: block; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.75; }
 /* アクセス：交通手段タブの下段「ほかにも」ジャンプチップ（タブより一回り小さく） */
 .access-more-head { margin: 6px 2px 8px; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-soft); }
 .access-more-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
@@ -1949,7 +1963,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-15T15:26">2026.12.15 15:26</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-15T15:34">2026.12.15 15:34</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
@@ -2108,13 +2122,13 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
           <button role="tab" aria-selected="false" data-tab="bus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="13" rx="3"/><path d="M4 10h16"/><circle cx="8.2" cy="13.8" r="0.5" fill="currentColor" stroke="none"/><circle cx="15.8" cy="13.8" r="0.5" fill="currentColor" stroke="none"/><path d="M7 20.5l1-4M17 20.5l-1-4M5.5 20.5h13"/></svg><span data-i18n="tabBus">バス</span></button>
           <button role="tab" aria-selected="false" data-tab="airport"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg><span data-i18n="tabAirport">空港から</span></button>
           <button role="tab" aria-selected="false" data-tab="car"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5l1.4-4.6a2 2 0 0 1 1.9-1.4h8.4a2 2 0 0 1 1.9 1.4l1.4 4.6v3.2h-2.4v-1.9H6.9v1.9H4.5z"/><path d="M6.3 13.8h11.4"/><circle cx="8" cy="16.6" r="0.5" fill="currentColor" stroke="none"/><circle cx="16" cy="16.6" r="0.5" fill="currentColor" stroke="none"/></svg><span data-i18n="tabCar">車</span></button>
+          <button type="button" class="jump-chip access-inline-chip" data-jump="highway-bus"><span data-i18n="hwBusJump">高速バス</span></button>
+          <button type="button" class="jump-chip access-inline-chip" data-jump="near-park"><span data-i18n="parkTabJump">パーキング</span></button>
+          <button type="button" class="jump-chip access-inline-chip" data-view-link="timetable"><span data-i18n="ttChip">時刻表</span></button>
         </div>
         <p class="access-more-head" data-i18n="accessMoreHead">ほかにも</p>
         <div class="access-more-row">
-          <button type="button" class="jump-chip jump-chip-sub" data-jump="highway-bus"><span data-i18n="hwBusJump">高速バス</span></button>
-          <button type="button" class="jump-chip jump-chip-sub" data-jump="near-park"><span data-i18n="parkTabJump">パーキング</span></button>
           <button type="button" class="jump-chip jump-chip-sub" data-jump="emifull-masaki"><span data-i18n="emiAccJump">エミフルMASAKI</span></button>
-          <button type="button" class="jump-chip jump-chip-sub" data-view-link="timetable"><span data-i18n="ttChip">時刻表</span></button>
           <button type="button" class="jump-chip jump-chip-sub jump-chip-sm" data-jump="naisho-taka"><img class="jump-iyo" src="data:image/webp;base64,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" alt="" aria-hidden="true" /><span data-i18n="naishoJump">いよまつのナイショ話</span></button>
         </div>
         <p class="official-links"><a href="https://www.cul-spo.or.jp/mcph/" target="_blank" rel="noopener">松山市民会館 <span data-i18n="officialSite">公式サイト</span> ↗</a></p>
@@ -2222,10 +2236,20 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         </div>
 
         <div class="card" id="highway-bus">
-          <h3 data-i18n="hwBusTitle">高速バスで来る方へ</h3>
-          <p data-i18n="hwBusBody">松山の高速バス降車場所は主にJR松山駅・松山市駅・大街道・道後温泉の4か所です（路線により異なります）。<br />大街道で降りられれば会場まで徒歩圏です。<br />松山市駅・JR松山駅からは市内電車で南堀端へどうぞ。</p>
-          <p data-i18n="hwBusWalk">大街道・松山市駅からは会場まで徒歩約10分です。<br />JR松山駅からは徒歩約18分、市内電車なら「南堀端」下車・徒歩約3分です。<br />道後温泉からは市内電車で「南堀端」へ約15〜20分です。<br />雨の日は、アーケード街を通って松山市駅から市内電車に乗って会場へ向かうか、大街道から直接向かうのがおすすめです。</p>
-          <p data-i18n="hwBusReturn">帰りの乗り場も同じ4か所です（路線により異なります）。<br />乗車場所は降車場所と異なる場合があるので、予約時の案内をご確認ください。</p>
+          <h3 data-i18n="hwBusTitle">高速バスでお越しの方へ</h3>
+          <p data-i18n="hwBusBody">松山の高速バスの主な降車場所は、次の4か所です（路線によって異なります）。<br />JR松山駅・松山市駅・大街道・道後温泉</p>
+          <h4 class="hw-subhead" data-i18n="hwBusAccessHead">会場までのアクセス</h4>
+          <ul class="hw-place-list">
+            <li class="hw-place"><span class="hw-place-name" data-i18n="hwBusOkaidoName">大街道</span><span class="hw-place-how" data-i18n="hwBusOkaidoHow">徒歩約10分</span></li>
+            <li class="hw-place"><span class="hw-place-name" data-i18n="hwBusCityName">松山市駅</span><span class="hw-place-how" data-i18n="hwBusCityHow">徒歩約10分（市内電車で「南堀端」へも行けます）</span></li>
+            <li class="hw-place"><span class="hw-place-name" data-i18n="hwBusJrName">JR松山駅</span><span class="hw-place-how" data-i18n="hwBusJrHow">徒歩約18分。または市内電車で「南堀端」下車、徒歩約3分</span></li>
+            <li class="hw-place"><span class="hw-place-name" data-i18n="hwBusDogoName">道後温泉</span><span class="hw-place-how" data-i18n="hwBusDogoHow">市内電車で「南堀端」まで約15〜20分、下車後徒歩約3分</span></li>
+          </ul>
+          <p data-i18n="hwBusOkaidoNote">大街道で降車できる場合は、会場まで徒歩で移動できます。</p>
+          <h4 class="hw-subhead" data-i18n="hwBusRainHead">雨の日の移動について</h4>
+          <p data-i18n="hwBusRain">雨の日は、アーケード街を通って松山市駅方面へ移動し市内電車を利用する方法や、大街道から会場へ直接向かう方法がおすすめです。</p>
+          <h4 class="hw-subhead" data-i18n="hwBusReturnHead">お帰りの高速バスについて</h4>
+          <p data-i18n="hwBusReturn">帰りの主な乗車場所も、JR松山駅・松山市駅・大街道・道後温泉の4か所です。<br />高速バスの乗車場所と降車場所は、路線によって異なる場合があります。<br />必ず予約時の案内をご確認ください。</p>
         </div>
 
         <div class="card emifull-card" id="emifull-masaki">
@@ -3489,7 +3513,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         navVision: "Street visions &amp;<br />X ads<small>Screening &amp; ad info</small>",
         navAround: "Enjoy Matsuyama<small>Recommended spots around town</small>",
         secAccessTitle: "Getting to the venue",
-        venuePhotoLead: "If this is your first time here,<br />this is the building to look for.",
+        venuePhotoLead: "First time here? Look for this building.",
         venueEntranceAlt: "Exterior of the Matsuyama Civic Hall Main Hall entrance",
         venueEntranceCaption: "Matsuyama Civic Hall — Main Hall entrance",
         venueExteriorAlt: "Exterior of Matsuyama Civic Hall (staircase side)",
@@ -3781,10 +3805,18 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         seatMapAlt: "Simplified venue seating chart. The 1st floor (rows 1–24) is closer to the stage, with the 2nd floor (rows 25–34) and the standing area at the back.",
         updates25: "Added highway bus drop-off points and hotel insider tips.",
         hwBusTitle: "Coming by highway bus",
-        hwBusBody: "In Matsuyama, highway buses mainly stop at four places: JR Matsuyama Station, Matsuyama City Station, Okaido, and Dogo Onsen (stops vary by route).<br />If you can get off at Okaido, the venue is within walking distance.<br />From Matsuyama City Station or JR Matsuyama Station, take the city tram to Minami-Horibata.",
-        hwBusWalk: "From Okaido or Matsuyama City Station, it is about a 10-minute walk to the venue.<br />From JR Matsuyama Station, it is about an 18-minute walk, or take the city tram to Minami-Horibata and walk about 3 minutes.<br />From Dogo Onsen, the city tram to Minami-Horibata takes about 15–20 minutes.<br />On rainy days, we recommend going through the covered shopping arcade to Matsuyama City Station and taking the city tram to the venue, or going directly from Okaido.",
+        hwBusBody: "The main highway bus stops in Matsuyama are the following four (they vary by route).<br />JR Matsuyama Station, Matsuyama City Station, Okaido, and Dogo Onsen",
+        hwBusAccessHead: "Getting to the venue",
+        hwBusOkaidoName: "Okaido", hwBusOkaidoHow: "About a 10-minute walk",
+        hwBusCityName: "Matsuyama City Station", hwBusCityHow: "About a 10-minute walk (you can also take the city tram to Minami-Horibata)",
+        hwBusJrName: "JR Matsuyama Station", hwBusJrHow: "About an 18-minute walk. Or take the city tram to Minami-Horibata, then walk about 3 minutes",
+        hwBusDogoName: "Dogo Onsen", hwBusDogoHow: "City tram to Minami-Horibata, about 15–20 minutes, then about a 3-minute walk",
+        hwBusOkaidoNote: "If you can get off at Okaido, you can walk to the venue.",
+        hwBusRainHead: "Getting around on rainy days",
+        hwBusRain: "On rainy days, we recommend going through the covered shopping arcade toward Matsuyama City Station and taking the city tram, or heading directly to the venue from Okaido.",
+        hwBusReturnHead: "Highway buses for the return trip",
         hwBusJump: "Highway bus",
-        hwBusReturn: "Boarding points for the return trip are the same four places (stops vary by route).<br />The boarding point may differ from where you got off, so please check the information given when you booked.",
+        hwBusReturn: "The main boarding points for the return trip are also JR Matsuyama Station, Matsuyama City Station, Okaido, and Dogo Onsen.<br />Boarding and drop-off points may differ depending on the route.<br />Please be sure to check the information given when you booked.",
         hotelTitle: "Iyomatsu's tip · Hotel insider tips (for those staying overnight)",
         hotelFaceAlt: "Iyomatsu sleeping beside a mikan orange",
         hotelBody: "You can leave your luggage at the hotel even before check-in (letting them know in advance makes it smoother).<br />You can also send your luggage ahead of time (this varies by hotel).<br />For the kettle, we recommend bringing your own foldable silicone kettle rather than using the one provided.<br />Paper cups (for hot drinks) or a silicone cup, and disposable slippers from a 100-yen shop (also handy for night buses) are useful to have.<br />Some hotels will lend you an extra blanket if you ask.",
@@ -4173,7 +4205,7 @@ navUseful: "화장실<br />코인 로커<small>곤란할 때는 여기</small>",
 navVision: "거리 비전<br />X 광고<small>상영 · 광고 안내</small>",
 navAround: "마쓰야마를 즐기자<small>거리 추천 스폿</small>",
 secAccessTitle: "공연장 가는 방법",
-venuePhotoLead: "처음 오시는 분은,<br />이 건물을 찾아오세요.",
+venuePhotoLead: "처음 오시는 분은 이 건물을 찾아오세요.",
 venueEntranceAlt: "마쓰야마 시민회관 대홀 입구의 외관",
 venueEntranceCaption: "마쓰야마 시민회관 대홀 입구",
 venueExteriorAlt: "마쓰야마 시민회관 외관 (계단 쪽)",
@@ -4465,10 +4497,18 @@ seatMapNote: "이 좌석표는 대략적인 배치를 나타냅니다.<br />정�
 seatMapAlt: "공연장 좌석표(간략판). 무대 쪽이 1층석(1~24열), 뒤쪽이 2층석(25~34열)과 스탠딩석입니다.",
 updates25: "고속버스 하차 장소와 호텔 꿀팁을 추가했습니다.",
 hwBusTitle: "고속버스로 오시는 분께",
-hwBusBody: "마쓰야마의 고속버스 하차 장소는 주로 JR 마쓰야마역・마쓰야마시역・오카이도・도고온천 네 곳입니다(노선에 따라 다릅니다).<br />오카이도에서 내리시면 공연장까지 걸어갈 수 있는 거리입니다.<br />마쓰야마시역・JR 마쓰야마역에서는 시내전차로 미나미호리바타까지 오세요.",
-hwBusWalk: "오카이도・마쓰야마시역에서는 공연장까지 도보 약 10분입니다.<br />JR 마쓰야마역에서는 도보 약 18분, 시내전차라면 「미나미호리바타」 하차 후 도보 약 3분입니다.<br />도고온천에서는 시내전차로 「미나미호리바타」까지 약 15〜20분입니다.<br />비 오는 날에는 아케이드 상점가를 지나 마쓰야마시역에서 시내전차를 타고 공연장에 가거나, 오카이도에서 직접 가시는 것을 추천합니다.",
+hwBusBody: "마쓰야마 고속버스의 주요 하차 장소는 다음 네 곳입니다(노선에 따라 다릅니다).<br />JR 마쓰야마역・마쓰야마시역・오카이도・도고온천",
+hwBusAccessHead: "공연장까지 가는 방법",
+hwBusOkaidoName: "오카이도", hwBusOkaidoHow: "도보 약 10분",
+hwBusCityName: "마쓰야마시역", hwBusCityHow: "도보 약 10분(시내전차로 「미나미호리바타」까지도 갈 수 있습니다)",
+hwBusJrName: "JR 마쓰야마역", hwBusJrHow: "도보 약 18분. 또는 시내전차로 「미나미호리바타」 하차 후 도보 약 3분",
+hwBusDogoName: "도고온천", hwBusDogoHow: "시내전차로 「미나미호리바타」까지 약 15〜20분, 하차 후 도보 약 3분",
+hwBusOkaidoNote: "오카이도에서 내리실 수 있는 경우, 공연장까지 걸어서 이동하실 수 있습니다.",
+hwBusRainHead: "비 오는 날의 이동에 대해",
+hwBusRain: "비 오는 날에는 아케이드 상점가를 지나 마쓰야마시역 방면으로 이동해 시내전차를 이용하는 방법이나, 오카이도에서 공연장으로 직접 향하는 방법을 추천합니다.",
+hwBusReturnHead: "돌아가실 때의 고속버스에 대해",
 hwBusJump: "고속버스",
-hwBusReturn: "돌아가는 버스의 승차 장소도 같은 네 곳입니다(노선에 따라 다릅니다).<br />승차 장소는 하차 장소와 다를 수 있으니, 예약 시 안내를 확인해 주세요.",
+hwBusReturn: "돌아가는 버스의 주요 승차 장소도 JR 마쓰야마역・마쓰야마시역・오카이도・도고온천 네 곳입니다.<br />고속버스의 승차 장소와 하차 장소는 노선에 따라 다를 수 있습니다.<br />반드시 예약 시 안내를 확인해 주세요.",
 hotelTitle: "이요마쓰의 추천 · 호텔 꿀팁 (숙박하시는 분께)",
 hotelFaceAlt: "귤 옆에서 자는 이요마쓰",
 hotelBody: "짐은 체크인 전부터 맡길 수 있습니다(미리 연락해 두면 수월합니다).<br />미리 짐을 보내 두는 것도 가능합니다(호텔에 따라 다릅니다).<br />주전자는 비치된 것을 쓰지 말고, 접이식 실리콘 주전자를 가져오시는 것을 추천합니다.<br />종이컵(뜨거운 음료용)이나 실리콘 컵, 100엔숍의 일회용 슬리퍼(야간버스에도 추천)가 있으면 편리합니다.<br />담요는 부탁하면 빌려주는 곳도 있습니다.",
@@ -4857,7 +4897,7 @@ navUseful: "洗手間<br />置物櫃<small>需要時看這裡</small>",
 navVision: "街頭螢幕<br />X廣告<small>播出與廣告資訊</small>",
 navAround: "玩遍松山<small>街區推薦景點</small>",
 secAccessTitle: "前往會場",
-venuePhotoLead: "第一次來的朋友，<br />請認準這棟建築物。",
+venuePhotoLead: "第一次來的朋友，請認準這棟建築物。",
 venueEntranceAlt: "松山市民會館大會堂入口的外觀",
 venueEntranceCaption: "松山市民會館 大會堂入口",
 venueExteriorAlt: "松山市民會館外觀（樓梯側）",
@@ -5149,10 +5189,18 @@ seatMapNote: "此圖為座位配置的示意圖。<br />正確的座位位置，
 seatMapAlt: "會場座位圖（簡略版）。靠近舞台的是1樓座位（1〜24排），後方是2樓座位（25〜34排）與站席。",
 updates25: "已新增高速巴士下車地點與飯店小祕訣。",
 hwBusTitle: "搭高速巴士前來的朋友",
-hwBusBody: "松山的高速巴士下車地點主要有 JR 松山站、松山市站、大街道、道後溫泉四處（依路線而異）。<br />若能在大街道下車，步行即可抵達會場。<br />從松山市站、JR 松山站請搭市內電車前往南堀端。",
-hwBusWalk: "從大街道、松山市站到會場步行約10分鐘。<br />從 JR 松山站步行約18分鐘，搭市內電車則在「南堀端」下車、步行約3分鐘。<br />從道後溫泉搭市內電車前往「南堀端」約15〜20分鐘。<br />雨天建議穿過拱廊商店街到松山市站，搭市內電車前往會場，或從大街道直接前往。",
+hwBusBody: "松山高速巴士的主要下車地點為以下四處（依路線而異）。<br />JR 松山站、松山市站、大街道、道後溫泉",
+hwBusAccessHead: "前往會場的方式",
+hwBusOkaidoName: "大街道", hwBusOkaidoHow: "步行約10分鐘",
+hwBusCityName: "松山市站", hwBusCityHow: "步行約10分鐘（也可搭市內電車前往「南堀端」）",
+hwBusJrName: "JR 松山站", hwBusJrHow: "步行約18分鐘。或搭市內電車在「南堀端」下車、步行約3分鐘",
+hwBusDogoName: "道後溫泉", hwBusDogoHow: "搭市內電車前往「南堀端」約15〜20分鐘，下車後步行約3分鐘",
+hwBusOkaidoNote: "若能在大街道下車，可步行前往會場。",
+hwBusRainHead: "雨天移動方式",
+hwBusRain: "雨天建議穿過拱廊商店街往松山市站方向移動、搭乘市內電車，或從大街道直接前往會場。",
+hwBusReturnHead: "回程高速巴士",
 hwBusJump: "高速巴士",
-hwBusReturn: "回程的上車地點也是同樣的四處（依路線而異）。<br />上車地點可能與下車地點不同，請確認預約時的說明。",
+hwBusReturn: "回程的主要上車地點也是 JR 松山站、松山市站、大街道、道後溫泉四處。<br />高速巴士的上車地點與下車地點可能依路線而異。<br />請務必確認預約時的說明。",
 hotelTitle: "いよまつ推薦・飯店小祕訣（住宿的朋友看這裡）",
 hotelFaceAlt: "在蜜柑旁睡覺的いよまつ",
 hotelBody: "行李在入住（check-in）前就可以先寄放（事先聯絡會更順利）。<br />也可以事先把行李寄到飯店（依飯店而異）。<br />熱水壺建議不要用飯店附的，改帶可摺疊的矽膠熱水壺。<br />紙杯（耐熱款）或矽膠杯，以及百元商店的一次性拖鞋（搭夜行巴士也推薦）都很方便。<br />有些飯店只要開口詢問，也能借到毛毯。",
@@ -5468,10 +5516,18 @@ seatMapNote: "此图为座位配置的示意图。<br />准确的座位位置，
 seatMapAlt: "会场座位图（简略版）。靠近舞台的是1楼座位（1〜24排），后方是2楼座位（25〜34排）与站席。",
 updates25: "已新增高速巴士下车地点与酒店小窍门。",
 hwBusTitle: "乘高速巴士前来的朋友",
-hwBusBody: "松山的高速巴士下车地点主要有 JR 松山站、松山市站、大街道、道后温泉四处（依路线而异）。<br />若能在大街道下车，步行即可抵达会场。<br />从松山市站、JR 松山站请乘市内电车前往南堀端。",
-hwBusWalk: "从大街道、松山市站到会场步行约10分钟。<br />从 JR 松山站步行约18分钟，乘市内电车则在「南堀端」下车、步行约3分钟。<br />从道后温泉乘市内电车前往「南堀端」约15〜20分钟。<br />雨天建议穿过拱廊商业街到松山市站，乘市内电车前往会场，或从大街道直接前往。",
+hwBusBody: "松山高速巴士的主要下车地点为以下四处（依路线而异）。<br />JR 松山站、松山市站、大街道、道后温泉",
+hwBusAccessHead: "前往会场的方式",
+hwBusOkaidoName: "大街道", hwBusOkaidoHow: "步行约10分钟",
+hwBusCityName: "松山市站", hwBusCityHow: "步行约10分钟（也可乘市内电车前往「南堀端」）",
+hwBusJrName: "JR 松山站", hwBusJrHow: "步行约18分钟。或乘市内电车在「南堀端」下车、步行约3分钟",
+hwBusDogoName: "道后温泉", hwBusDogoHow: "乘市内电车前往「南堀端」约15〜20分钟，下车后步行约3分钟",
+hwBusOkaidoNote: "若能在大街道下车，可步行前往会场。",
+hwBusRainHead: "雨天移动方式",
+hwBusRain: "雨天建议穿过拱廊商业街往松山市站方向移动、乘坐市内电车，或从大街道直接前往会场。",
+hwBusReturnHead: "返程高速巴士",
 hwBusJump: "高速巴士",
-hwBusReturn: "返程的上车地点也是同样的四处（依路线而异）。<br />上车地点可能与下车地点不同，请确认预约时的说明。",
+hwBusReturn: "返程的主要上车地点也是 JR 松山站、松山市站、大街道、道后温泉四处。<br />高速巴士的上车地点与下车地点可能依路线而异。<br />请务必确认预约时的说明。",
 hotelTitle: "伊予松推荐・酒店小窍门（住宿的朋友看这里）",
 hotelFaceAlt: "在蜜柑旁睡觉的伊予松",
 hotelBody: "行李在入住（check-in）前就可以先寄放（事先联系会更顺利）。<br />也可以事先把行李寄到酒店（依酒店而异）。<br />热水壶建议不要用酒店附的，改带可折叠的硅胶热水壶。<br />纸杯（耐热款）或硅胶杯，以及百元商店的一次性拖鞋（乘夜行巴士也推荐）都很方便。<br />有些酒店只要开口询问，也能借到毛毯。",
@@ -5739,7 +5795,7 @@ termsSign3: "今后也请多多关照。🍊",
 footerBye: "欢迎再来爱媛！ — 伊予松",
 viewBack: "← 返回",
 secAccessTitle: "前往会场",
-venuePhotoLead: "第一次来的朋友，<br />请认准这栋建筑物。",
+venuePhotoLead: "第一次来的朋友，请认准这栋建筑物。",
 venueEntranceAlt: "松山市民会馆大会堂入口的外观",
 venueEntranceCaption: "松山市民会馆 大会堂入口",
 venueExteriorAlt: "松山市民会馆外观（楼梯侧）",
