@@ -1187,7 +1187,7 @@ box-shadow: var(--shadow);
 @media (max-width: 480px) { .lead-with-iyo img { width: 76px; } .head-iyo { height: 54px; } }
 
 /* カウントダウン（2カラム左側に縦積み：大きな弧文字 → いよまつ＋風船数字（透過・ふわふわ）
-   → 黄色ピルの残り時間。雲枠は使わない。日替わりは透過画像のsrcを替えるだけ） */
+   → H-09金二重枠の残り秒数。日替わりは透過画像のsrcを替えるだけ） */
 .cd-stack {
 display: flex; flex-direction: column; align-items: stretch;
 width: 100%;
@@ -1214,21 +1214,28 @@ width: 100%; height: auto;
 margin-top: -5%;
 /* 透過画像。日替わり差し替えはsrcの数字を替えるだけ（countdown-N-clear.webp） */
 }
+/* H-09 二重線フレーム（金）（見出し・吹き出し見本帳） */
 .cd-pill {
-width: 100%;
-margin: 2px 0 0; padding: 0.06em 0.1em 0.12em;
-background: linear-gradient(180deg, #fff06a, #ffe14d);
-border-radius: 0.38em;
-box-shadow: 0 3px 8px rgba(160, 110, 0, 0.16);
-color: #b02a20;
-font-weight: 900; font-size: 1.85rem; font-size: clamp(1.65rem, 17.5cqw, 3.2rem);
-line-height: 1.2; letter-spacing: 0.04em;
+width: calc(100% - 10px);
+margin: 8px auto 2px; padding: 12px 8px;
+background: var(--surface);
+border: 3px double var(--gold);
+outline: 1px solid var(--gold); outline-offset: 4px;
+color: var(--ink);
+font-weight: 900; font-size: 1.2rem; font-size: clamp(1rem, 11cqw, 1.7rem);
+line-height: 1.3; letter-spacing: 0.04em;
 text-align: center; white-space: nowrap;
 font-variant-numeric: tabular-nums;
 }
-/* 当日・終了表示：ピルいっぱいに文言をそのまま出す */
+html[lang="en"] .cd-pill { font-size: 1rem; font-size: clamp(0.85rem, 9cqw, 1.35rem); }
+/* D-DAY表示：枠いっぱいに大きく */
+.cd-stack.dday .cd-pill {
+font-size: 1.9rem; font-size: clamp(1.6rem, 16cqw, 2.6rem);
+letter-spacing: 0.08em;
+}
+/* 終了表示：枠いっぱいに文言をそのまま出す */
 .cd-stack.long .cd-pill {
-padding: 0.65em 0.8em; border-radius: 20px;
+padding: 0.65em 0.8em;
 font-size: 0.95rem; font-size: clamp(0.9rem, 6.2cqw, 1.05rem);
 line-height: 1.5; letter-spacing: 0; white-space: normal;
 }
@@ -1936,7 +1943,7 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-15T13:49">2026.12.15 13:49</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-15T13:59">2026.12.15 13:59</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
@@ -2795,13 +2802,6 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
 </div>
 
 <div class="around-area" id="area-iyomatsu">
-<div class="area-spot-head"><div class="spot-head">
-<img src="data:image/webp;base64,UklGRkgaAABXRUJQVlA4WAoAAAAQAAAAkgAA2AAAQUxQSIsEAAABZ6GgbSPnRhey50/qD0NEZD18i3NxGUEABKBl23YaSXpiGaMykoqZ685/ghkhKx7oq3utiP5PAP1voQthLPLpzScAX9+u+5aGIJzeon065tZTMWbH8XRkAoBztOQetwoLLjsrYnmNjpmaM65nIyq6btS8ojVZ4FZ0zdTqC4wp6JuoNeJoVm9DX0fN+dCqQQxL7JYf0Xel5oLjVd4MAB+W1OUJvT82FXRcxO24Oq/H7tH/vqGia5BWrwH7fOABt9yuRPRdpT20ANW1VNw2Xsjo/CTM4Wi6lnDj+xczuldZ8yHkSw433+u2oP8u6+0xbPFFut2tvajfHYBIRCdpTlJA37flBOmbpNJJw5OgALXfC5r1+jAiiHIeFaty3iu2iElQPI/Ig5is2Vcxm2bwQhxUjyNShHjdMPkB+Uois3LwIuKIuBGh98oVEQG6zyQyKldFOCgfRCTtioh77WYR37V7K+JOu01E1i6ISCMyaedFRO2CiEk7FAlOPQQBtGn3kSTu2iFIuNduJ4leO6wSdvUQBWT9UPkVA7BlZg42Fk7JDAQ+M55h5Q8+FYZGNpTsiMR3MWMiztGIlXh7G2ZmdDZh4XZnAgqvBUZmTjOs9JzOZqDwCTA0cnEw1TOptnzn4WHrE4sEW98RQ19gbGQQYO1EHL8aU4ljhq0b8cybKQsTIl8N2dgQTXZ4RrSYUThRMKLSgARe3oaVmO8WzMS9GLAS+2zAzG8xIPCbDfD8Tto9IJLAuqu2kSeZWbHZkViv1kqSnVazKCpKLbKSUk4W7SqdSfYGlWdJrq7Q2csJFVo/ktgAxRcpEzSfhCSovsuIUN5JWDAccYL6nl2CgffsFgvgmS0wsfJysHHhFYwIvDYjHK/y4od6T8Q9BE/BeU/kXQrzvGq0sOuYFMry6LU+SV6FvkXepNAqb1boWZyDwq/EZY0Wcc8DcobG84hUYQkq3zGLUzxQdDrzSsDbtgU6T5zcBAChJUPnlRgnXJxbJqUQmASiiMvPDR5aRx4R84qr3xpWtQILj/Z8ZYNp+QDchQq9KweHo6cLJ8U2DushJCKaoflUkr/RhI7RF6i/JdfP0amHlaUbBRi+9nIwfXN9km1A7BFg/XOPah4+hWMn+1CPPQ7A+YjPGEF/gH4NSMEYurZlEFLThEF8akqjgNCSh6G2lGFYW9Iw3LXMw/CxJQ3Dn5ZpGLA3vBoHuCsBA0lX/YjQ/Yis4+AbpmH4SvFaHAa4es0PxJdrFEZhor8NaRQKfW8Io+DoSwOtY1CJtpYyBo5oafFjkIlSC60jUInIN1G17x0dz/blcIyqdYm6FuNin2ibp77ZttiJdtNKr8k05E50Mi30oleW5W60G7b1o3z/azxeVvyzqNyIIhWD/K2InD0LMXTVmsyByPtacW+GI76B8mpC9MQ8FdXWMCdXSKCLRZsQnPchx+BIsgtp2nDPLMxpnUqeX3382vBuR6yeFHXke6w5+5giAu4e7j+/+PnlcUYmT63OOQpE5Igcaet9SwYwOUeXHQW6HIiIMlkagk815hg9uRCIrv0XNwBWUDgglhUAABBXAJ0BKpMA2QA+YSqRRiQioaEqVVwIgAwJZQhwAk2dmzU/ZL2JSM82+Sf07rd9X05biVsun+A9C3h7i456/mfuj6+OVPs2zcfkn+H51d/fzT1BfbHnYweXBfuF+A/6H988jbWV8V+wB/PP7f/1PYT/leI96v+wHwCfpv1Zv8n/3+Zv6w9gv9eP+12O/R6/chta1q/QwVMvraQiJC/IqVn2ohCBpXdKDk4+r+SDM9Cnvl6YiwNIHzc9jyWgtfnXYmcI5lk9cr7c6mcbnqBli/jUU2CNunmKQq2INy02HCdwXZq8kxAIVn98dRdT0Zwcq0dBiMsLD/aTXRznsVHbWqx7rQ1oBwwfI8tIrX63dn1+NSVftbuUQSzkhm978lStc2qWe2zTKbdS1n9+CrQqV4KCP82hVP2Tygunfdo97dzZGVx6LVV9oUNMBUmJ8TjZUTD7p4TmxPDSGDRrr6LBso26oV5D4Iz3IiRooWT79+MD+Y9EzJeIc86OZaHhepsj0J4R29Qqm7IKPpfvMZYhi63e9jWiEkCGuaXNm9nzGhhcEeKc1PcmIf2vqxqbDI7Ptd1jBF38+0uXPK6lc6ZoCdP12qGLDKpF8Q+6324UiaYNF2zhfHCZEd4IMdBKSt4ZUSxNYQ/DLTuBUTeQ2Wk1rMvSpxTBfX8NcpoXCxJHEOEvUMkfosxq+f3V+cKHe4Y6fQ8Iw0UZ20iaFVsBdRbLdk8AxR/mRBLWjcIvh3LgIkE2Tsql3sin6UYEXJZK9xEukkvS1thHgRAvUjK6HhFxKaYi72iYfeMTSjpbCVqFBbIkUVzOsxvJgT8Z7VeNiMXqrKFxo4MW2X4KsqXpaW+E5SBRP0TAoa88xtKha4yx0FaFA5KayHbdVTR7RNwvIgzINq5P1sAPh/wAcvjicoLnpO++vM/PPEJK5nBZvLXkY5VtAAD+6DKCbk+0uQf/YCeL+W02GRzrwwZe+PoWyQ/Xv3c/y98LfQ7vD4OOCz/6zW130npjABoXpeUJNpgZd/HD7y64J5o+2IThRb0gcf4znV7cArSacO9P7U+WRWXAI2s0+NfsX6BGsDjvXL66Z+fAC2n+V3jonutZW5RNT5rKwnZd88gCEypIZKG2f8OQPHqXmUkHQsMjSBED80RWVWdkOp18mAYnr0cnNdQfs3yw9qHqvnjWTAwv0KojOunOy+sRs7q/vxK/n+Yfmpk8eQK0nTrwfBYJgqWrAU6K3JZtBFUCjV2bXTJf7r9hQpe4csahuPjPFnR5jDJWE3MDuKB6Ev/yqz6PFo7QHgnnGaKTRLcIgXoBw9Bjux9oD3hC7FyComs+IKk2sYNGM+6LqPAOaIePfG8VR+19cLRl9HJAfPVhXAWXJWMK65rSOYeh6LMDAbDc20lezQs4UOSgzXcjsFq2f3ELEKUsdWUHIOM6gj2xLrpjPK8+NW7MLttOCTUAlq4kEUDG9XNoR1r3BoKqTEIJBx0POgn158ZUHw2C8nwi+LY3YLfD6Vztdj/fMsH357fE1znYC7jJSvGQBFFkR8atSduYi+x7FklrWo+xYoE9xRxj7NFNoohVehWBoDGDoUIPM73Pb92Q4I9orfhNVy/6yW7H7Q7o//ACwP4gy0koHxQr8+V+LzjuBFyZhKxbSLFz0TlVtmeS6YkA8iPyQ6j6P8+EczjdBbXfv3ltNhZt/iXKaHFfd4zp88OUODMIPG9CbR2/JthTE7VzjKU9Ym2guvKZpM/6a/UHbVxfHRfJHMoU2ApmjrpOLIMK9W6iAlRjYyQ7x4eBF1iqYGuwRBztMa/7sNIcG7T8L+8f9WK7RClPNJ+tYIYcoLqWhcfNOFvIhiFXr+3rnnNFbWtiU8bly3qwZE9yKTBSVVOKp82bMimR62huBirelzSSUZnklMqDpG4M/z4srBODnID0Ykiu6fY/ubN8id2o+ALitW0z6F6wZN4NAGbRskC0xiqOz8Vzr74b1/16Dl4f+FZOVvWVBGzLxLCaQ0qXceFxOEEOO0BA9mK3j/6THE84jd4hspa3drz6lSDShOqBfjJ/DLXhBoLV6hyI/VoGDpqtG9OLj74brI9F0Oac21KjvekEWFe9i6lfjTc2UNM4km65pwtzNpVOyw0paBQYmZSiMz6jYTd2HzpTvuUlZK7lSrX2HSx3Yarm7rXGpqHhVwnPKtI7NgM2YaX45WF4bPSbaFLFmBLkhFKROwGEbq89PzVhyQwNrymv6eq0zFN9W+uXZ+RryqTmcE+Elq7OY+AVPD3PVgLKTWamm+QOvgHqzLOd3cH1K3J8/XR8UsXInAIUTIwvLIoPvDNg36yIvv64RaeulGVnaxstudgmwv6sMbpt7TmdFkIteaOosxbxRdQEy8AjUto8FaASzXN0JP+iF8riqlkDiJL6hF2RGFy2IP4DLI9GamzE/Rsex64cgtUoi9hoQzUVlGmZWa/k4bibOi1HqfqwypAemmUs9bLAdmuhG8ZNT24Iew6aAeuGba85NSjxpbi01RniyIcaaW20kdGWciCPojxBti+M75zxp3YVWk9tBgO1bDpo2dg53s54TmH3GuovMeEK88D+aeQnc6jDwiL724xdeojHvVlYJI5rIOpSjaPjThvfVPPcB095zexwVz1L2/+hsdDAuz2MyoSHN/UK6HvYiC8cIWkpSVp8//QiK6/fVajG5WxSgqIBZD1BZE4KgvRbqIHSaUtYsGvg9m8ossrIIzhU6C9+f9vEKbaEuQHEZjoTVlrebcC1flORio14jIg087qIaORwl7+ECN7czPL/DWioqhDWc5hfxzvUQnZHfhXsrwlK3TsJbU2NeDTB9/9ftrtviEfo4I+cEh5O1bJTzlxnoMopWwmGcodfrH568Wc5/tBde0/MpImGY55dPCurhrM6LSGBI61DqRtp/kaln+AMtKqeCJbzWuQrmP1l2upZkiuIomUvqcuVUdVMK6TPoPZLhFVl4ARQJN/BgZeyQBAUc70wRAdgfA1Qe5IgILialbIwHrRfqN8pMGhFo/K6Rvq4F7raEMZINOx39OpCvVccr8tfPo+/43tXA5kTAPIvD46uL8JGrpJJil9B08UXxZc6xizscsX4jslYCGGCgyPljK//RDIyOLq/5ocfD3infiOVHairKy0b4sL1KWOKSCIIjK352zOkqgLFEgTecrfk1H8RvfgXJ95VAk/dIaowiuvSKn7eZiTS+GKA4ERFdsXTpxQJjBojO6ehbiQr+WNQ+6DGJwm/ya9HxJqpApvnWHsAyrRayapKfDfl26VZi38BKiP5BjrxGrrxLMVwWl6F2UdAT0Qy0rYtZsSamgadNVneWR6C9pQVOnaXkmqyAAMJU7oOk1bzPDaIXMBWQf+F71rvmNzavehXg4WlyV/z2iTdCUR/wA+P9UBNEG/SCqCi5R+HAEuVt3LCfVtJ2uIWPBeN/Mn+gAKvrrHcZzPvB39aZ/2Q7zooErfA2woXvLr6n8q2xzABe7qODgniVEst3fW1WofSdyQ6J/x223ZOFyLv+rzpC8koshYy4rewdkko1V5OwahOdsUoNTwb8PUnh2QTnuoKoypYp1iL3hecbjVNHytCi9k928TXgaq0mf8ib5qsiBzAxhwN3XPodCiMjl7y5vXg7Wk0IpXnmNpsFQY5qptldfYdRc4UGbi3+f+K3DyTGNzJlmMWs4cZX9yyRD5tfmnQV8AbYoAn/5JuMg/TI7TasNhNEZ4Dz+aMOMqrBW02kH0cEokNJ7NbKjhUuoyqXbX/1Iw28sKeiXqzJzKgODJpnF3myi71jG5Vov/z5rtkHHLiO2fSJ3Y/laeMSe/BzNBPcgiVvwXtHBJ7dVyruHwmfR9BNzwYuNcgobIw2stLCIFD2dh2av+v1cfCzuNJPZmdyGtbPkUkJohG/q4APPji1N3pxYCkbwbyfemraSwuC5dXoR97Ma1I/gESRTtu/dHMXW52vFazfuFb5phGz1xByR6GmqFUMjOBAthZoiiaOCWx7iRk5kIG0fkf93QbyZgn1ub0sTm9zjeIsQ2eY9ksoEabfJXP4p3/dd1PmBPKzi73Qvwwx9nq9eFiy9bosRMgyoNxwCfN15Su030/p2UFlgdXMTiYBF3PpVPDIigavMaOzzrRZrCkIYVsqfn/YOBlEMIHymz2OrNZP2Pchj7NfdTo+49D/QIn4Ii4mEF7kLvCcQGvMBUvV9f1h33B/IrtT+v95bruMsduqUb8bdnZW27/cfixGUtsFb/86JroyYWvPb/op/m/4rUfa9ogN+1fUH7zWmdedEseq19JREmKmyvu+i8Br/oac/wXbmThs5iqVUQtWey1klpPq8/vID/x+8Or4j0gCc7cFqxaESzGOeroctwUwgT3c0XyW0Rf5sCmbL9ivJzMYgf6cIAThnpaCHhYj5Y/IKHjx9KPAQW6lkRq5avehcsQ2njn4M+9iVzizcBorjqyO1AlEOua+fiBPlYtlRGcuQPRErCbXfsRBlDM/dxjQLJb/Z2cOlVVCP4YseZbYegL+slyYHoGbHVRK6HH7dpIFd9aybA1YrORaVqQGuP3EUS5hlvzJUZiXyM1hNf/qwIHdGSIhdfRNMcQ5CiCrqt3xMBhzIv+GeN2Vk+pziCbL+Alb9xypoSndwp/W8S/XWTm9V7roxu1Hi+Ei4nRb3Dx+EIs6Ufz9XjbwoJ3FYCf+kfu4DCGIrliFyY7+Lsr1g38Us+GveW8Vn23Ar1sBAp1f1bP8u8DH2Dsvla0lA4h6NE24LHAnU38DTWXUc9xgLt6n4wkFbrTAoZ6POHwaOGfszVeaMDTuGIVopRhTaIXxzIoX1hDKTzAK0Bm4l+zJPUDYHe/eOph5pa/4lUi+zQEIOnrr1BYVVtzkvA+4SJSyRA8kWdDSzOH8+c9JjIDC4nOfmk2nFPJZBVknSZJ/xz8rr1a7KPp+rnLp2Z+804ItXRvqrIljS32Y4fIZKrpx8Mv6pf/1ovPj5RR3x8Vvhnt35hC3+hIXrI6QfeYpGEbhGGaP5u2LJAcBPnGmGTyt/fiY+Ut78ccnSAFtuLfhFgyyqFaOkjf/denFpigGV3nID3SSjllBcOsk1O7Odd4hrrG+a7hqwj6N+NkhmdFzHDWAeGOBwgqYZh6YL2nyP7Dxo+9E+DTdE2K3GJj3pJPILQV6UiaD8nKt/3APV8nLx9K0F8uRjzTbuqv59xrpBpUggvJcnBQelVF+Y6tTc9xKAU9ECduta/E5pP9zXzYJMl2YU7MaDwqcjr2R3xy1jdlVjXHus4chMFNKUwZXc57EQcUJrVgKcdfXZW0ymComeDhzXvOZ9T3dswzuewAtm2M7k4GAlokJcmSaitnoYzfHM7jHPjAgYKtqgQ3jJFI9Qh7yzOwxNzVXGIuTnylp6h48vNLf6jCvaW86poB+Im/XnVE76wr+4Zjzqo+WqoJhWUYajbRmLIBoEnJS2lL2ddRfEBRSRVz/r6kosnle9lDFIkWvZloIcRH+cKAt9yK/kF6KjLsQUHQrJisQgl6s4g3nHn3wxULWTjOAvFKD+zrR0UeFp6w16j6SoauHVyP9GmxTdfUJqSkny1+aWreR/pyS0YSll6LJ3neY6C18gj5/wq+K6sUDD/4qXHT8BQDSki3T7ZiSkZt9+9RLLQpDSui6B+4/BSlEtvtuveRQ99cM8vlikuq/3sekagFkA9XznvyoXL+PPHOT65AaPvXRTnRlBq6ZQOUbTuoAq+0zVYG4vqxtSBP0XOJ5bwlxzXGZTt1qlsNNukCddJ9b5s0BlUxV4pB5tEOmFwKlBLW3eL3yOiP8DeL9yrdI3qUwSKorM1VMIGxNYtuZklF+PdH6ehm1AZBvCYIU0LraVdxK9RSk9D69WosdK36qJvd5tfmGtHH1wOxlZq11JrLZ4UT1PueSR0g+wuQtr2X9Aa/WaVDjy7f8gi7hsiV7OGgXGdbndVD6slESr0/NIZMhvJuGycY6cpeyrG7sega7bkRBKCdThD73UzHOik84TVRwBOqI647XHbnOduRt+YnWfjI/7gI/K+2b2fVHrCc7gTqAt9ee5Pb69EsKkfglteiXnq/UjclXw9nCej1TCgRoK+N2wgg5H77AS13lBefcaesTiakWVMm3o2ZQF11dWIHSJ0E6eIGuolE7DHUxHAvZPJbUT2UfQ8I7CteHu6SOU1Bz0w6m2AuhZukE/TyKTEcCU6jkAJy+SJ0U5pY1+PrlHqI/b/QQfoaAJIPdy7wO51Y4Bf3df/yn2gdnrdXpHcbc3PKuHqsyzuBGkJwPfBlhyFAbgSCrAhGy43JQRPpZw95Ot20I1yvW2uOB58X765ta2/sd1jK+uoPwYbKngHGSA6Pkgl0RvRs80VGI8r+141gOkWu6pkNGd+oHqi5/qlnnbYerh9k26SXl+c/IaOvaaJsoH4VJdyOia1/ZsmU1euJUSH5IMbXmxBl4EtgxmCJB8h8bz4y5Yl2Q/DVC4qQtaIXRY9Oqh0d7V//83V6bmF4ZPdEwRPsbpfQ6K0eJiYvAvOB8g99jctTpPUAB9hAnsCpEKxKPTWPjmDrSX3UZem5SbkomQjKpS7kDEEsvAmLCkjX/QNdmNAHm/QDMLX2mggnlIvrDOQ6jMEDmyW9kW7Cfom4N8v4nkfEGjJV+hSp1lPhju/YbUSi6Rj7hEEXwOrGI6rxHgXul66Gxla91+KDBLRAFxcq2EPn62m/SaxcYwy+F+ZxZF4X4s4q+w+1hniGwvePovFXdbgTrRyHZCefCbtxdRwP5C8YVcbhtTghPDcjXLsrrCGOz8dCEDWpb5MXHZiF38+jcVLQV4Jc4uxizV/m7OYi66WAIbhA9+OXoZayclAxM7IaWECWzMHplv+Ih1UKPI1z4eNpe/M+2OW/DIkn15P8sF4CEPdTgOSsURq7nu/1zQKC2koAwULNqdqs/tlBzdCF6bc3jiLjbl/KgNDik+bpQ82HrcXajcIjmMZbrac2f4/mjWzG97DloMkZD48AHsWYn3cSRvq2dTip5iYrVBlNZf9iyiPF4tzyjB7r9qQ+F5nBZ/jd3pqPg4CjBQvnmsBhc+FfUHickrznHXz0z8Tb89cBzEuVAPfBm+P8P1UfEyvqCwcBHrH5T6LZ7z3/PHc/TJgcmAoe0/8y5/zidgg/niHFCMNnH47r0XNFjBUBCAvaCWh38OmjpfyohQgp6Q0lsv6FU9GpTPoeADhytYUM2UjsMdpUTfNe+XJl5EsVkekcq7qwzUso45DiALarjcKWvFVTrLM+M9TdtlOEZlFP07EdoWU3ero4r8Uit0YH9HcxX669k+ds5sk6G9wUgN5nhuwtTnTa5Kjf4HUJtnr9rUXDwjspT4B8eTXAwyIFVihS2Z4U4AAAAAAAAAAAAA==" alt="おすわりして正面を向くいよまつ" loading="lazy" data-i18n-alt="iyoFrontAlt" />
-<h3 data-i18n="spotTitle">いよまつのおすすめ</h3>
-</div></div>
-<div class="card">
-<p class="spot-intro" data-i18n="spotBody">まち歩きのついでに寄ってほしいスポットです。<br />いよまつからメンバーへのお手紙つきでご紹介します。</p>
-</div>
 
 <div class="saize-letter" id="area-iyomatsu-nicholas">
 <div class="saize-head">
@@ -3680,7 +3680,6 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         beer3p2: "Dogo Beer", dogo5d: "Local beer for after your bath.",
         dogoMeta: "Please check hours and prices on the <a href='https://dogo.jp/' target='_blank' rel='noopener'>official Dogo Onsen website</a> before you go.",
         spotTag: "While strolling the city",
-        spotTitle: "Iyomatsu's recommended spots",
         iyoBubble: "I'm Iyomatsu!!<br />I'm a baby dire wolf — but don't worry, I'll guide you properly!",
         iyoWelcome: "Welcome to Ehime!<br />I'm Iyomatsu, and I'll be your guide!",
         iyoWelcomeAlt: "Iyomatsu sitting with a mandarin orange on his head, smiling with his tongue out",
@@ -3697,7 +3696,6 @@ transition: clip-path 0.24s ease 0.03s, opacity 0.05s ease;
         iyoHowlAlt: "Iyomatsu howling",
         iyoSleepAlt: "Iyomatsu seen from behind, with a mandarin orange on his head",
         footerBye: "Come back to Ehime again! — Iyomatsu",
-        spotBody: "Spots to drop by while you are out and about — introduced with little letters from Iyomatsu to the members.",
         spot1p: "Poké Lid<span class='h3-sub'>(Okaido)</span>",
         spot1d: "A Pokémon manhole cover — a “Poké Lid” — at the Ichiban-cho entrance of the Okaido shopping arcade.<br />Keep an eye on the ground as you walk through the arcade.",
         spot2p: "Ponyo mural in the arcade shopping district",
@@ -4356,7 +4354,6 @@ dogo4d: "30가지 팥소에서 3가지를 골라 나만의 봇짱 당고를 만�
 beer3p2: "도고 맥주", dogo5d: "목욕 후 한 잔으로 지역 맥주를.",
 dogoMeta: "영업시간 · 요금은 <a href='https://dogo.jp/' target='_blank' rel='noopener'>도고 온천 공식 사이트</a>에서 확인하신 뒤 방문해 주세요.",
 spotTag: "동네 산책 김에",
-spotTitle: "이요마쓰의 추천 스폿",
 iyoBubble: "이요마쓰예요!!<br />저는 다이어울프 아기예요.<br />그래도 안내는 제대로 할게요!",
 iyoWelcome: "에히메에 오신 것을 환영해요!<br />저, 이요마쓰가 안내해 드릴게요!",
 iyoWelcomeAlt: "머리에 귤을 얹고 앉아서 혀를 내밀고 웃는 이요마쓰",
@@ -4373,7 +4370,6 @@ foodComingSoon: "수시로 추가 예정!",
 iyoHowlAlt: "울부짖는 이요마쓰",
 iyoSleepAlt: "머리에 귤을 얹은 이요마쓰의 뒷모습",
 footerBye: "또 에히메에 와 주세요!<br />— 이요마쓰",
-spotBody: "동네 산책 김에 들러 보셨으면 하는 스폿입니다.<br />이요마쓰가 멤버들에게 보내는 편지와 함께 소개합니다.",
 spot1p: "포케후타<span class='h3-sub'>(오카이도)</span>",
 spot1d: "오카이도 상점가 · 이치반초 입구에 있는 포켓몬이 그려진 맨홀 ‘포케후타’입니다.<br />아케이드를 걷는 김에 발밑을 찾아보세요.",
 spot2p: "아케이드 상점가의 포뇨 벽화",
@@ -5032,7 +5028,6 @@ dogo4d: "可以從30種餡料中選3種，製作專屬自己的坊っちゃん�
 beer3p2: "道後啤酒", dogo5d: "泡完湯後來一杯在地啤酒。",
 dogoMeta: "出發前請至<a href='https://dogo.jp/' target='_blank' rel='noopener'>道後溫泉官方網站</a>確認營業時間與費用。",
 spotTag: "散步時順道尋找",
-spotTitle: "伊予松推薦景點",
 iyoBubble: "我是いよまつ（伊予松）！！我是一隻恐狼寶寶。<br />不過，導覽就交給我吧，我會好好帶路的！",
 iyoWelcome: "歡迎來到愛媛！由我伊予松來為大家導覽！",
 iyoWelcomeAlt: "頭上頂著蜜柑、坐著吐舌頭笑的伊予松",
@@ -5049,7 +5044,6 @@ foodComingSoon: "將陸續追加！",
 iyoHowlAlt: "仰頭嚎叫的伊予松",
 iyoSleepAlt: "頭上頂著蜜柑的伊予松背影",
 footerBye: "歡迎再來愛媛！ — 伊予松",
-spotBody: "出門散步時順道想推薦您去看看的景點。<br />並附上伊予松寫給成員們的小信，一起為您介紹。",
 spot1p: "寶可夢人孔蓋<span class='h3-sub'>（大街道）</span>",
 spot1d: "位於大街道商店街・一番町入口，繪有寶可夢的人孔蓋「Poké Lid（ポケふた）」。<br />走在拱廊商店街時，留意一下腳邊吧。",
 spot2p: "拱廊商店街的波妞壁畫",
@@ -5990,14 +5984,12 @@ beer3p2: "道后啤酒",
 dogo5d: "泡完汤后来一杯本地啤酒。",
 dogoMeta: "出发前请至<a href='https://dogo.jp/' target='_blank' rel='noopener'>道后温泉官方网站</a>确认营业时间与费用。",
 spotTag: "散步时顺道寻找",
-spotTitle: "伊予松推荐景点",
 iyoWelcome: "欢迎来到爱媛！由我伊予松来为大家导览！",
 iyoSparkleFaceAlt: "闪亮笑脸的伊予松",
 iyoFrontAlt: "坐着面对前方的伊予松",
 iyoSunglassesAlt: "戴着墨镜的伊予松",
 iyoWinkAlt: "眨眼的伊予松",
 foodComingSoon: "将陆续追加！",
-spotBody: "出门散步时顺道想推荐您去看看的景点。<br />并附上伊予松写给成员们的小信，一起为您介绍。",
 spot1p: "宝可梦井盖<span class='h3-sub'>（大街道）</span>",
 spot1d: "位于大街道商店街・一番町入口，绘有宝可梦的井盖「Poké Lid（ポケふた）」。<br />走在拱廊商店街时，留意一下脚边吧。",
 spot2p: "拱廊商店街的波妞壁画",
@@ -6236,14 +6228,15 @@ document.body.removeChild(ta);
 </script>
 <script>
 (function () {
-  // 公演カウントダウン（2026-12-19 18:00 JST → 12-20 17:00 JST → 終了表示）。
-  // 日数は日替わり画像（風船数字）が担い、黄色ピルには残り時間（時間:分:秒）だけを生きた数字で表示する
+  // 公演カウントダウン（2026-12-19 0:00 JSTがD-DAY）。
+  // 日数は日替わり画像（風船数字）が担い、H-09金二重枠にはD-DAYまでの総秒数を表示する。
+  // 12/19 0:00を過ぎたらD-DAY表示（12/20は公演2日目のD-DAY、終演後は終了表示）
   var CD = {
-    ja: { l1: '愛媛公演まで', l2: '公演2日目まで', alt: 'あと{d}日。白い風船の数字「{d}」の上に座るいよまつ', today1: '本日、公演初日です！', today2: '本日、公演2日目です！', endLabel: '公演終了', ended: '公演は終了しました。ありがとうございました！' },
-    en: { l1: 'Until the Ehime concert', l2: 'Until Day 2 — Dec 20', alt: '{d} days to go. Iyomatsu sitting on top of a white balloon number {d}', today1: 'Today is Day 1 of the concert!', today2: 'Today is Day 2 of the concert!', endLabel: 'Concerts ended', ended: 'The concerts have ended. Thank you for coming!' },
-    ko: { l1: '에히메 공연까지', l2: '공연 둘째 날까지', alt: '앞으로 {d}일. 흰 풍선 숫자 {d} 위에 앉아 있는 이요마쓰', today1: '오늘은 공연 첫날입니다!', today2: '오늘은 공연 둘째 날입니다!', endLabel: '공연 종료', ended: '공연이 종료되었습니다. 감사합니다!' },
-    zh: { l1: '距離愛媛演唱會', l2: '距離第二天', alt: '還有{d}天。坐在白色氣球數字{d}上的いよまつ（伊予松）', today1: '今天是演唱會第一天！', today2: '今天是演唱會第二天！', endLabel: '演出結束', ended: '演唱會已結束，謝謝大家！' },
-    'zh-CN': { l1: '距离爱媛演唱会', l2: '距离第二天', alt: '还有{d}天。坐在白色气球数字{d}上的いよまつ（伊予松）', today1: '今天是演唱会第一天！', today2: '今天是演唱会第二天！', endLabel: '演出结束', ended: '演唱会已结束，谢谢大家！' }
+    ja: { l1: '愛媛公演まで', l2: '公演2日目まで', alt: 'あと{d}日。白い風船の数字「{d}」の上に座るいよまつ', sec: 'あと {n} 秒', endLabel: '公演終了', ended: '公演は終了しました。ありがとうございました！' },
+    en: { l1: 'Until the Ehime concert', l2: 'Until Day 2 — Dec 20', alt: '{d} days to go. Iyomatsu sitting on top of a white balloon number {d}', sec: '{n} sec to go', endLabel: 'Concerts ended', ended: 'The concerts have ended. Thank you for coming!' },
+    ko: { l1: '에히메 공연까지', l2: '공연 둘째 날까지', alt: '앞으로 {d}일. 흰 풍선 숫자 {d} 위에 앉아 있는 이요마쓰', sec: '앞으로 {n}초', endLabel: '공연 종료', ended: '공연이 종료되었습니다. 감사합니다!' },
+    zh: { l1: '距離愛媛演唱會', l2: '距離第二天', alt: '還有{d}天。坐在白色氣球數字{d}上的いよまつ（伊予松）', sec: '還有 {n} 秒', endLabel: '演出結束', ended: '演唱會已結束，謝謝大家！' },
+    'zh-CN': { l1: '距离爱媛演唱会', l2: '距离第二天', alt: '还有{d}天。坐在白色气球数字{d}上的いよまつ（伊予松）', sec: '还有 {n} 秒', endLabel: '演出结束', ended: '演唱会已结束，谢谢大家！' }
   };
   function curLang() {
     var l = document.documentElement.getAttribute('lang') || 'ja';
@@ -6251,34 +6244,31 @@ document.body.removeChild(ta);
     if (l.indexOf('zh') === 0) return 'zh';
     return CD[l] ? l : 'ja';
   }
-  var T1 = new Date('2026-12-19T18:00:00+09:00').getTime();
-  var T1E = new Date('2026-12-19T21:00:00+09:00').getTime();
-  var T2 = new Date('2026-12-20T17:00:00+09:00').getTime();
+  var D1 = new Date('2026-12-19T00:00:00+09:00').getTime();
+  var D2 = new Date('2026-12-20T00:00:00+09:00').getTime();
   var T2E = new Date('2026-12-20T21:00:00+09:00').getTime();
   var labelEl = document.getElementById('cdLabel');
   var valEl = document.getElementById('cdValue');
   var stackEl = document.getElementById('cdStack');
   var imgEl = document.getElementById('cdDailyImg');
   if (!labelEl || !valEl || !stackEl) return;
-  function fmtTime(target) {
-    // 日数は画像内にあるため、残り時間（時間:分:秒）だけを返す
-    var diff = Math.max(0, target - Date.now());
-    var hh = Math.floor((diff % 86400000) / 3600000);
-    var mm = Math.floor((diff % 3600000) / 60000);
-    var ss = Math.floor((diff % 60000) / 1000);
-    return hh + ':' + (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
+  function fmtSeconds(t) {
+    // D-DAY（12/19 0:00）までの総秒数（3桁区切り）。0秒は出さず、到達でD-DAYに切り替える
+    var total = Math.max(1, Math.ceil((D1 - Date.now()) / 1000));
+    return t.sec.replace('{n}', String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
   }
   function render() {
     var t = CD[curLang()];
     var now = Date.now();
     var isMsg = false;
+    var isDday = false;
     var isLongLabel = false;
-    if (now < T1) { labelEl.textContent = t.l1; valEl.textContent = fmtTime(T1); }
-    else if (now < T1E) { labelEl.textContent = t.l1; valEl.textContent = t.today1; isMsg = true; }
-    else if (now < T2) { labelEl.textContent = t.l2; valEl.textContent = fmtTime(T2); isLongLabel = true; }
-    else if (now < T2E) { labelEl.textContent = t.l2; valEl.textContent = t.today2; isMsg = true; isLongLabel = true; }
+    if (now < D1) { labelEl.textContent = t.l1; valEl.textContent = fmtSeconds(t); }
+    else if (now < D2) { labelEl.textContent = t.l1; valEl.textContent = 'D-DAY'; isDday = true; }
+    else if (now < T2E) { labelEl.textContent = t.l2; valEl.textContent = 'D-DAY'; isDday = true; isLongLabel = true; }
     else { labelEl.textContent = t.endLabel; valEl.textContent = t.ended; isMsg = true; }
     stackEl.classList.toggle('long', isMsg);
+    stackEl.classList.toggle('dday', isDday);
     stackEl.classList.toggle('label-long', isLongLabel);
     // altの日数は日替わり画像のsrc（countdown-N-clear.webp）から自動で合わせる
     if (imgEl && t.alt) {
