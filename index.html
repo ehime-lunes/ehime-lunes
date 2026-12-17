@@ -1452,6 +1452,15 @@ html[lang="ja"] .nav-apps-bubble { font-size: clamp(0.8rem, 3.7vw, 0.98rem); }
 .ess-cb:focus-visible + .ess-check { outline: 2px solid var(--blue); outline-offset: 2px; }
 .ess-list li.is-done .ess-body { opacity: 0.5; }
 .ess-list li.is-done .ess-body .t { text-decoration: line-through; }
+/* 持ち物チェックリスト：4グループ見出し（持ち物リスト画像の色分け） */
+.ess-group { margin: 0 0 20px; }
+.ess-group .ess-list { margin-bottom: 0; }
+.ess-group .ess-label { align-items: center; padding: 11px 16px; }
+.ess-group-head { margin: 0 0 10px; padding: 8px 14px; border-radius: 12px; color: #fff; font-size: 1.05rem; font-weight: 800; line-height: 1.5; }
+.ess-group-must .ess-group-head { background: #b23a2e; }
+.ess-group-rain .ess-group-head { background: #2f6db3; }
+.ess-group-cheer .ess-group-head { background: #7a5aa6; }
+.ess-group-other .ess-group-head { background: #3f7a34; }
 
 /* 掛け声の確認（公式応援方法リンク集） */
 .fanchant-card .fc-sub { margin: 20px 0 8px; font-size: 1.02rem; font-weight: 800; color: var(--navy); }
@@ -2051,10 +2060,11 @@ window.__cdImgs = {
 </header>
 
 <div class="card updates-card view-block" data-view="home" id="updates-box">
-<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-17T18:03">2026.12.17 18:03</time></p></div>
+<div class="updates-head"><h3 data-i18n="updatesTitle">更新のお知らせ</h3><p class="updates-last"><span data-i18n="lastUpdatedLabel">最終更新</span> <time datetime="2026-12-17T18:43">2026.12.17 18:43</time></p></div>
 <div class="updates-scroll-wrap">
 <div class="updates-scroll" id="updatesScroll" tabindex="0" role="region" aria-label="更新のお知らせ一覧">
 <ul class="updates-list">
+<li><time class="updates-date" datetime="2026-12-17">2026.12.17</time><a class="updates-link" href="#ess-checklist" data-jump="ess-checklist" data-jump-view="essentials" data-i18n="updates30">持ち物チェックリストを更新しました。</a></li>
 <li><time class="updates-date" datetime="2026-12-17">2026.12.17</time><a class="updates-link" href="#mitsunomori" data-jump="mitsunomori" data-jump-view="food" data-i18n="updates29">甘味とお食事処 みつのもりを食事処のおすすめに追加しました。</a></li>
 <li><time class="updates-date" datetime="2026-12-17">2026.12.17</time><a class="updates-link" href="#cafe-crescent" data-jump="cafe-crescent" data-jump-view="food" data-i18n="updates28">歓迎カフェCRESCENT（クレセント）を食事処のおすすめに追加しました。</a></li>
 <li><time class="updates-date" datetime="2026-12-16">2026.12.16</time><a class="updates-link" href="#vision" data-view-link="vision" data-i18n="updates27">「街頭ビジョン・X広告のご案内」の放映場所を修正しました（まつちかタウンのオーロラビジョン撤去に伴い、約24台に訂正）。</a></li>
@@ -3098,21 +3108,43 @@ window.__cdImgs = {
 <p data-i18n="globalTicketBody">GLOBAL会員先行で当選された方のチケットは、当日、会場にて開場時間より引換となります。<br />引換の際には本人確認があります。<br />次の3点をご持参ください。<br />・LUNÉ Membership (GLOBAL) オンライン会員証（スクリーンショット不可）<br />・顔写真付き身分証明書1点<br />・チケット当選メール、または当選画面のプリントアウト</p>
 </div>
 <p class="ess-note" data-i18n="essSaveNote">チェック状態はこのブラウザ内に保存されます。<br />ブラウザのデータを削除した場合や、別の端末・ブラウザでは引き継がれません。</p>
-<ul class="ess-list" id="ess-checklist">
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess1" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess1t">チケット</span><span class="d" data-i18n="ess1d">紙チケットのみです。<br />当日、忘れずにお持ちください。</span></span></label></li>
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess2" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess2t">スマホ＋モバイルバッテリー</span><span class="d" data-i18n="ess2d">写真も撮るし、このページも開くし、電池は多めに持っておくと安心です。</span></span></label></li>
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess3" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess3t">身分証明書</span><span class="d" data-i18n="ess3d">本人確認がある場合に備えて、運転免許証やマイナンバーカードなどを。<br />プレミアムシート（アップグレード）の<span class="nb">方は必須です。</span></span></span></label></li>
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess13" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess13t">LUNÉ Membership 会員証／<br />デジタル会員証を表示できる端末</span><span class="d" data-i18n="ess13d">特典の受け取りなどの<br />本人確認で表示が必要です。</span></span></label></li>
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess4" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess4t">現金少し＋キャッシュレス手段</span><span class="d" data-i18n="ess4d">コインロッカー等で小銭が<span class="nb">あると安心です。</span><br /><strong>キッチンカーは現金不可・キャッシュレスのみ</strong>なので、カードやスマホ決済の準備も忘れずに。</span></span></label></li>
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess5" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess5t">防寒着・カイロ</span><span class="d" data-i18n="ess5d">12月の松山の夜は冷えます。<br />上着は厚めに、貼るカイロも<span class="nb">あると安心です。</span></span></span></label></li>
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess6" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess6t">雨具</span><span class="d" data-i18n="ess6d">折りたたみ傘やレインコートを。<br />会場内では傘が使えない場面もあるので、レインコートがあると便利です。<br />会場の傘立て等の案内は当日スタッフの案内を<span class="nb">ご確認ください。</span><br />折りたたみ傘が<span class="nb">おすすめです。</span></span></span></label></li>
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess7" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess7t">ペンライト・応援グッズ</span><span class="d" data-i18n="ess7d">公式グッズのペンライトやうちわなど。</span></span></label></li>
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess11" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess11t">単4アルカリ電池・専用電池</span><span class="d" data-i18n="ess11d">ペンライト用は単4アルカリ電池3本です（専用電池を使うタイプの方は専用電池をご用意ください）。<br />開演前に新品に交換して、予備も持っておく<span class="nb">と安心です。</span></span></span></label></li>
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess8" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess8t">双眼鏡</span><span class="d" data-i18n="ess8d">席によっては、表情まで見たいときに役立ちます。</span></span></label></li>
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess9" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess9t">歩きやすい靴</span><span class="d" data-i18n="ess9d">城山公園は坂道や石段があります。<br />履き慣れた靴でどうぞ。<br />両日とも雨の確率が高いので、天気予報を見て、防水スプレーができる素材の靴が<span class="nb">おすすめです。</span></span></span></label></li>
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess10" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess10t">エコバッグ</span><span class="d" data-i18n="ess10d">グッズやお土産を入れるのに。<br />折りたためるものが便利です。</span></span></label></li>
-<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess12" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess12t">ナイロン袋（任意）</span><span class="d" data-i18n="ess12d">荷物を床に置く場合の汚れ防止に。<br />1〜2枚あると便利です。</span></span></label></li>
-</ul>
+<div id="ess-checklist">
+<div class="ess-group ess-group-must">
+<h3 class="ess-group-head" data-i18n="essGroupMust">必ず持っていくもの（入場に必要）</h3>
+<ul class="ess-list">
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess1" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess1t">紙チケット（必須）</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess2" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess2t">スマホ＋携帯充電器</span><span class="d" data-i18n="ess2d">（モバイルバッテリー）</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess3" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess3t">顔写真付き身分証明証</span><span class="d" data-i18n="ess3d">（アップグレード必須）</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess13" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess13t">メンバーシップ会員証</span><span class="d" data-i18n="ess13d">（アップグレード必須／<br />オフライン保存・シェイク機能推奨）</span></span></label></li>
+</ul></div>
+<div class="ess-group ess-group-rain">
+<h3 class="ess-group-head" data-i18n="essGroupRain">雨対策・天候の備え（優先度高め）</h3>
+<ul class="ess-list">
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess6" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess6t">カッパ・折りたたみ傘</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess12" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess12t">タオル・靴下の替え・濡れたものを入れるナイロン袋</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess15" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess15t">シューカバー・バッグを濡らさないナイロン袋</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess16" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess16t">持てるなら着替え</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess5" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess5t">ホッカイロ・防寒着</span><span class="d" data-i18n="ess5d">（20日は10度以下に下がる予想）</span></span></label></li>
+</ul></div>
+<div class="ess-group ess-group-cheer">
+<h3 class="ess-group-head" data-i18n="essGroupCheer">応援アイテム</h3>
+<ul class="ess-list">
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess7" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess7t">公式ペンライト</span><span class="d" data-i18n="ess7d">（なくても十分楽しめます）</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess11" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess11t">新品単四電池3本</span><span class="d" data-i18n="ess11d">（2日参加は毎回新品＋予備）</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess17" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess17t">ボード（A4・A3）やうちわ</span></span></label></li>
+</ul></div>
+<div class="ess-group ess-group-other">
+<h3 class="ess-group-head" data-i18n="essGroupOther">その他の持ち物</h3>
+<ul class="ess-list">
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess18" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess18t">硬質ケース</span><span class="d" data-i18n="ess18d">（特典トレカ・コースター用、B6も便利）</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess19" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess19t">ファンレター</span><span class="d" data-i18n="ess19d">（封筒114mm×162mm以内、宛先メンバー名）</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess20" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess20t">ソンムル</span><span class="d" data-i18n="ess20d">（なくても全く気にしなくてOK）</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess21" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess21t">ボンタン飴・大福など</span><span class="d" data-i18n="ess21d">（お手洗い対策）</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess10" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess10t">エコバッグやナイロン袋</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess22" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess22t">極小ハサミ</span><span class="d" data-i18n="ess22d">（飛行機持ち込みNG注意）</span></span></label></li>
+<li><label class="ess-label"><input type="checkbox" class="ess-cb" data-ess-key="ess23" /><span class="ess-check" aria-hidden="true">✓</span><span class="ess-body"><span class="t" data-i18n="ess23t">交換用グッズ</span></span></label></li>
+</ul></div>
+</div>
 <div class="note-box">
 <p data-i18n="essMemberNote">特典の受け取りなどの本人確認では、メンバーシップの会員証の表示が必須です。<br />当日は会場周辺の電波が悪くなる場合があるため、会員証は事前にオフラインでも表示できるよう保存しておくことをおすすめします。</p>
 </div>
@@ -4016,6 +4048,7 @@ window.__cdImgs = {
         updates26: "Added an illustrated guide to saving your Weverse membership card offline to the What to Bring on the Live Day page. (The image is in Japanese.)",
         updates28: "Added the welcome café CRESCENT to the Recommended places to eat page.",
         updates29: "Added Mitsunomori — Sweets & Dining to the Recommended places to eat page.",
+        updates30: "Updated the packing checklist.",
         updates27: "Corrected the screening locations on the \"Street visions &amp; X ads\" page (the Aurora Vision in Matsuchika Town has been removed, so the total is now about 24 screens).",
         weverseOfflineTitle: "How to save your Weverse membership card offline",
         weverseOfflineJump: "Saving your membership card offline",
@@ -4219,23 +4252,33 @@ window.__cdImgs = {
         wxLinkLabel: "Matsuyama weather",
         wxWeeklyLink: "See the weekly forecast <span class='nw'>here</span>",
         wxUpdNote: "Updated daily at 6:00 & 18:00",
-        ess1t: "Ticket", ess1d: "Paper tickets only — don't forget to bring yours on the day.",
-        ess2t: "Phone &amp; power bank", ess2d: "You will take photos and open this page, so bring more battery than you think you need.",
-        ess3t: "Photo ID", ess3d: "A license or similar ID, just in case identity checks are needed.<br />Required for Premium Seat (upgrade) holders.",
-        ess4t: "A little cash + cashless payment", ess4d: "Small change is handy for coin lockers.<br /><strong>The kitchen car is cashless only — cash is not accepted</strong>, so have a card or phone payment ready.",
-        ess5t: "Warm layers &amp; hand warmers", ess5d: "December nights in Matsuyama get cold.<br />Bring a warm coat, and adhesive hand warmers if you have them.",
-        ess6t: "Rain gear", ess6d: "A folding umbrella or a raincoat.<br />Umbrellas cannot be used inside the venue, so a raincoat is handy.<br />Please check with staff on the day for umbrella stand information at the venue.<br />A folding umbrella is recommended.",
-        ess7t: "Penlight &amp; fan goods", ess7d: "Your official penlight, fan and more.",
-        ess8t: "Binoculars", ess8d: "Helpful when you want to see facial expressions from farther seats.",
-        ess9t: "Comfortable shoes", ess9d: "Shiroyama Park has slopes and stone steps.<br />Wear shoes you have already broken in.<br />Rain is likely on both days, so check the forecast — shoes made of a material you can use waterproof spray on are recommended.",
-        ess10t: "Eco bag", ess10d: "For merch and souvenirs.<br />A foldable one is easiest to carry.",
-        ess11t: "AAA batteries / dedicated battery", ess11d: "For your penlight: 3 AAA alkaline batteries (or a dedicated battery if your type uses one).<br />Swap in fresh ones before the show, and bring spares just in case.",
+        essGroupMust: "Must bring (needed for entry)",
+        essGroupRain: "Rain &amp; weather prep (high priority)",
+        essGroupCheer: "Cheering items",
+        essGroupOther: "Other items",
+        ess1t: "Paper ticket (required)",
+        ess2t: "Phone + portable charger", ess2d: "(power bank)",
+        ess3t: "Photo ID", ess3d: "(required for upgrade)",
+        ess13t: "Membership card", ess13d: "(required for upgrade /<br />offline save &amp; shake feature recommended)",
+        ess6t: "Raincoat / folding umbrella",
+        ess12t: "Towel, spare socks &amp; a plastic bag for wet items",
+        ess15t: "Shoe covers &amp; a plastic bag to keep your bag dry",
+        ess16t: "A change of clothes, if you can carry it",
+        ess5t: "Hand warmers &amp; warm layers", ess5d: "(Dec 20 is forecast to drop below 10°C)",
+        ess7t: "Official penlight", ess7d: "(you can enjoy the show plenty without one)",
+        ess11t: "3 new AAA batteries", ess11d: "(fresh set each day if attending both days, plus spares)",
+        ess17t: "Board (A4 / A3) or fan (uchiwa)",
+        ess18t: "Hard case", ess18d: "(for bonus photocards &amp; coasters; B6 size is handy too)",
+        ess19t: "Fan letter", ess19d: "(envelope within 114mm × 162mm, member's name as addressee)",
+        ess20t: "Sonmul (small gifts)", ess20d: "(completely fine not to bring any)",
+        ess21t: "Bontan-ame candy, daifuku, etc.", ess21d: "(restroom countermeasure)",
+        ess10t: "Eco bag or plastic bag",
+        ess22t: "Tiny scissors", ess22d: "(cannot be carried onto a plane)",
+        ess23t: "Goods for trading",
         naishoTitle: "Iyomatsu's Secret Tip",
         naishoHead: "Iyomatsu's tip",
         naishoBody: "Swap in fresh batteries for every show!<br />(If you keep using the same ones, they might run out mid-show 💦)<br />Coming on both days?<br />3 batteries × 2 shows = 6 will keep you covered.<br />The ones you take out usually still have some life left, so pop them into things at home, like the TV remote — nothing goes to waste!<br /><strong>After the show, always take the batteries out of your penlight and keep them stored separately!</strong>",
         naishoFaceAlt: "Iyomatsu winking",
-        ess12t: "Plastic bag (optional)", ess12d: "To keep your belongings clean if you place them on the floor.<br />One or two bags come in handy.",
-        ess13t: "LUNÉ Membership card／<br />a device that can display your digital membership card", ess13d: "You will need to show it for identity verification, such as when picking up your membership gift.",
         essMemberNote: "Showing your membership card is required for identity verification, such as when picking up your membership gift.<br />Signal around the venue may be poor on the day, so we recommend saving your membership card in advance so it can be displayed offline.",
         essPenlightNote: "No pairing or seat-number registration is needed for your penlight.<br />If you use the older penlight (Ver. 1), please update its firmware to version 1.4.0 in advance.<br />If it does not light up properly on the day, you can ask for help at the penlight support booth inside the venue.",
         essCaseNote: "A hard case for carrying home photo cards and coasters will give you peace of mind.",
@@ -4758,6 +4801,7 @@ updates25: "고속버스 하차 장소와 호텔 꿀팁을 추가했습니다.",
 updates26: "「라이브 당일 준비물」에 Weverse 회원증 오프라인 저장 방법(이미지)을 추가했습니다. (이미지는 일본어판입니다.)",
 updates28: "환영 카페 CRESCENT(크레센트)를 맛집 추천에 추가했습니다.",
 updates29: "감미와 식사처 미쓰노모리를 맛집 추천에 추가했습니다.",
+updates30: "준비물 체크리스트를 업데이트했습니다.",
 updates27: "「거리 비전 · X 광고 안내」의 상영 장소를 수정했습니다 (마쓰치카타운의 오로라 비전이 철거되어 약 24대로 정정했습니다).",
 weverseOfflineTitle: "Weverse 회원증 오프라인 저장 방법",
 weverseOfflineJump: "멤버십 회원증 오프라인 저장 방법",
@@ -4961,23 +5005,33 @@ wxTenki: "tenki.jp (마쓰야마시)",
 wxLinkLabel: "마쓰야마 날씨",
 wxWeeklyLink: "주간 날씨 예보는 <span class='nw'>여기</span>",
 wxUpdNote: "매일 6시・18시 업데이트",
-ess1t: "티켓", ess1d: "종이 티켓만 가능합니다.<br />당일 잊지 말고 지참하세요.",
-ess2t: "스마트폰 + 보조배터리", ess2d: "사진도 찍고 이 페이지도 열 테니 배터리는 넉넉히 준비하면 안심입니다.",
-ess3t: "신분증", ess3d: "본인 확인이 있을 경우를 대비해 운전면허증이나 마이넘버 카드 등을 지참하세요.<br />프리미엄 시트(업그레이드) 이용자는 필수입니다.",
-ess4t: "현금 조금 + 캐시리스 결제 수단", ess4d: "코인 로커 등에서는 동전이 있으면 안심입니다.<br /><strong>키친카는 현금 불가, 캐시리스만 가능</strong>하니 카드나 스마트폰 결제도 잊지 마세요.",
-ess5t: "방한복 · 핫팩", ess5d: "12월 마쓰야마의 밤은 춥습니다.<br />두꺼운 겉옷과 붙이는 핫팩이 있으면 안심입니다.",
-ess6t: "우산 · 우비", ess6d: "접이식 우산이나 우비를 준비하세요.<br />공연장 안에서는 우산을 쓸 수 없는 경우도 있어 우비가 편리합니다.<br />공연장 우산꽂이 등의 안내는 당일 스태프의 안내를 확인해 주세요.<br />접이식 우산을 추천합니다.",
-ess7t: "펜라이트 · 응원 굿즈", ess7d: "공식 펜라이트와 부채 등.",
-ess8t: "쌍안경", ess8d: "좌석에 따라 표정까지 보고 싶을 때 유용합니다.",
-ess9t: "편한 신발", ess9d: "시로야마 공원은 비탈길과 돌계단이 있습니다.<br />익숙한 신발을 신으세요.<br />양일 모두 비 올 확률이 높으니 일기예보를 보고, 방수 스프레이를 뿌릴 수 있는 소재의 신발을 추천합니다.",
-ess10t: "에코백", ess10d: "굿즈와 기념품을 넣는 데.<br />접을 수 있는 것이 편리합니다.",
-ess11t: "AAA 알카라인 건전지 · 전용 배터리", ess11d: "펜라이트용은 AAA 알카라인 건전지 3개입니다 (전용 배터리를 쓰는 타입은 전용 배터리를 준비해 주세요).<br />공연 전에 새것으로 교체하고, 예비도 준비해 두면 안심입니다.",
+essGroupMust: "꼭 챙길 것 (입장에 필요)",
+essGroupRain: "비 대책·날씨 대비 (우선도 높음)",
+essGroupCheer: "응원 아이템",
+essGroupOther: "기타 준비물",
+ess1t: "종이 티켓 (필수)",
+ess2t: "스마트폰 + 휴대용 충전기", ess2d: "(보조배터리)",
+ess3t: "얼굴 사진이 있는 신분증", ess3d: "(업그레이드 필수)",
+ess13t: "멤버십 회원증", ess13d: "(업그레이드 필수 /<br />오프라인 저장·흔들기 기능 추천)",
+ess6t: "우비·접이식 우산",
+ess12t: "수건·여벌 양말·젖은 것을 넣을 비닐봉지",
+ess15t: "슈커버·가방이 젖지 않게 할 비닐봉지",
+ess16t: "들 수 있다면 여벌 옷",
+ess5t: "핫팩·방한복", ess5d: "(20일은 10도 이하로 떨어질 전망)",
+ess7t: "공식 펜라이트", ess7d: "(없어도 충분히 즐길 수 있어요)",
+ess11t: "새 AAA 건전지 3개", ess11d: "(2일 참가 시 매번 새것 + 예비)",
+ess17t: "보드(A4·A3)나 부채(우치와)",
+ess18t: "하드 케이스", ess18d: "(특전 포토카드·코스터용, B6도 편리)",
+ess19t: "팬레터", ess19d: "(봉투 114mm×162mm 이내, 받는 멤버 이름 기재)",
+ess20t: "선물(손물)", ess20d: "(없어도 전혀 신경 쓰지 않아도 OK)",
+ess21t: "본탄아메·다이후쿠 등", ess21d: "(화장실 대책)",
+ess10t: "에코백이나 비닐봉지",
+ess22t: "아주 작은 가위", ess22d: "(비행기 기내 반입 NG 주의)",
+ess23t: "교환용 굿즈",
 naishoTitle: "이요마쓰의 비밀 이야기",
 naishoHead: "이요마쓰의 추천",
 naishoBody: "건전지는 공연마다 새것으로 갈아 끼우는 걸 추천해!<br />(계속 쓰면 공연 중간에 꺼져 버릴지도 몰라💦)<br />이틀 다 오는 사람은 3개×2공연으로 6개 있으면 안심이야.<br />빼낸 건전지는 아직 쓸 수 있는 경우가 많으니까, 리모컨 같은 집 가전에 쓰면 낭비가 없어!<br /><strong>공연이 끝나면 건전지는 꼭 펜라이트에서 빼서 보관해 줘!</strong>",
 naishoFaceAlt: "윙크하는 이요마쓰",
-ess12t: "비닐봉지 (선택)", ess12d: "짐을 바닥에 놓을 때 오염 방지를 위해.<br />1~2장 있으면 편리합니다.",
-ess13t: "LUNÉ Membership 회원증／<br />디지털 회원증을 표시할 수 있는 기기", ess13d: "특전 수령 등 본인 확인 시 제시가 필요합니다.",
 essMemberNote: "특전 수령 등 본인 확인 시에는 멤버십 회원증 제시가 필수입니다.<br />당일에는 공연장 주변의 전파 상태가 나빠질 수 있으니, 회원증은 미리 오프라인에서도 표시할 수 있도록 저장해 두시는 것을 추천합니다.",
 essPenlightNote: "펜라이트 페어링이나 좌석 번호 등록은 필요하지 않습니다.<br />구형 펜라이트(Ver.1)를 사용하시는 분은 펌웨어를 버전 1.4.0으로 업데이트해 두세요.<br />당일 잘 켜지지 않을 때는 공연장 안의 펜라이트 서포트 부스에서 상담하실 수 있습니다.",
 essCaseNote: "포토카드나 코스터를 가져갈 때 쓸 하드 케이스가 있으면 안심입니다.",
@@ -5500,6 +5554,7 @@ updates25: "已新增高速巴士下車地點與飯店小祕訣。",
 updates26: "已在「演唱會當日必備物品」新增 Weverse 會員證離線儲存方法的圖片說明。（圖片為日文版。）",
 updates28: "已將歡迎咖啡廳CRESCENT（クレセント）新增至美食推薦。",
 updates29: "已將甘味與餐食處 Mitsunomori（みつのもり）新增至美食推薦。",
+updates30: "已更新攜帶物品清單。",
 updates27: "已修正「街頭螢幕・X廣告資訊」的播出地點（因松千交地下街（まつちかタウン）的 Aurora Vision 已撤除，訂正為約24台）。",
 weverseOfflineTitle: "Weverse 會員證離線儲存方法",
 weverseOfflineJump: "Membership 會員證離線儲存方法",
@@ -5703,23 +5758,33 @@ wxTenki: "tenki.jp（松山市）",
 wxLinkLabel: "松山天氣",
 wxWeeklyLink: "一週天氣預報請看<span class='nw'>這裡</span>",
 wxUpdNote: "每日6時・18時更新",
-ess1t: "門票", ess1d: "僅限紙本票，當天請記得攜帶。",
-ess2t: "手機＋行動電源", ess2d: "要拍照也會打開這個頁面，電量多準備一些更安心。",
-ess3t: "身分證件", ess3d: "以防需要本人確認，請帶駕照或身分證等證件。<br />Premium Seat（升等）持有者必須攜帶。",
-ess4t: "少量現金＋無現金支付", ess4d: "投幣置物櫃等地方有零錢更安心。<br /><strong>餐車不收現金，僅限無現金支付</strong>，請準備好卡片或手機支付。",
-ess5t: "保暖衣物・暖暖包", ess5d: "12月松山的夜晚很冷。<br />請帶厚外套，貼式暖暖包也很實用。",
-ess6t: "雨具", ess6d: "折疊傘或雨衣。<br />場內有時不能撐傘，雨衣更方便。<br />會場傘架等資訊請於當天向工作人員確認。<br />建議攜帶折疊傘。",
-ess7t: "手燈・應援用品", ess7d: "官方手燈、扇子等。",
-ess8t: "望遠鏡", ess8d: "座位較遠時，想看清表情就靠它。",
-ess9t: "好走的鞋子", ess9d: "城山公園有坡道和石階，請穿習慣的鞋子。<br />兩天降雨機率都很高，請查看天氣預報，建議穿可噴防水噴霧材質的鞋子。",
-ess10t: "環保袋", ess10d: "裝周邊商品和伴手禮用，可折疊的最方便。",
-ess11t: "AAA鹼性電池・專用電池", ess11d: "手燈使用 AAA鹼性電池3顆（四號電池）；使用專用電池的款式請準備專用電池。<br />建議開演前換上新電池，並多帶備用更安心。",
+essGroupMust: "必帶物品（入場需要）",
+essGroupRain: "雨天對策・天候準備（優先度高）",
+essGroupCheer: "應援用品",
+essGroupOther: "其他物品",
+ess1t: "紙本票（必須）",
+ess2t: "手機＋行動充電器", ess2d: "（行動電源）",
+ess3t: "附照片的身分證件", ess3d: "（升等必須）",
+ess13t: "會員證", ess13d: "（升等必須／<br />建議離線儲存・搖晃功能）",
+ess6t: "雨衣・折疊傘",
+ess12t: "毛巾・備用襪子・裝濕物品的塑膠袋",
+ess15t: "鞋套・避免包包淋濕的塑膠袋",
+ess16t: "能帶的話，備用衣物",
+ess5t: "暖暖包・保暖衣物", ess5d: "（20日預計降至10度以下）",
+ess7t: "官方手燈", ess7d: "（沒有也能充分享受）",
+ess11t: "全新AAA電池3顆", ess11d: "（參加2天者每次換新＋備用）",
+ess17t: "應援板（A4・A3）或扇子",
+ess18t: "硬質卡套", ess18d: "（特典小卡・杯墊用，B6也很方便）",
+ess19t: "粉絲信", ess19d: "（信封114mm×162mm以內，寫上收件成員名）",
+ess20t: "小禮物（Sonmul）", ess20d: "（沒有也完全不用在意，OK）",
+ess21t: "Bontan糖・大福等", ess21d: "（洗手間對策）",
+ess10t: "環保袋或塑膠袋",
+ess22t: "極小剪刀", ess22d: "（注意：不可帶上飛機）",
+ess23t: "交換用周邊",
 naishoTitle: "いよまつ的小秘密",
 naishoHead: "いよまつ推薦",
 naishoBody: "電池建議每一場都換上新的喔！（一直用同一組，可能會用到一半就沒電了💦）<br />兩天都來的話，3顆×2場＝6顆就很安心。<br />換下來的電池通常還能用，拿去給家裡的家電（像是遙控器）使用，一點都不浪費！<br /><strong>演出結束後，務必把電池從手燈裡取出保管喔！</strong>",
 naishoFaceAlt: "眨眼的いよまつ",
-ess12t: "塑膠袋（可選）", ess12d: "把行李放在地板上時可防髒，帶1〜2個很方便。",
-ess13t: "LUNÉ Membership 會員證／<br />可顯示數位會員證的裝置", ess13d: "領取特典等本人確認時需要出示。",
 essMemberNote: "領取特典等本人確認時，必須出示會員證。<br />當天會場周邊的訊號可能不佳，建議事先將會員證儲存成可離線顯示的狀態。",
 essPenlightNote: "手燈不需要配對，也不需要登記座位號碼。<br />使用舊款手燈（Ver.1）的朋友，請先將韌體更新至 1.4.0 版。<br />當天如果手燈無法正常亮起，可以到會場內的手燈支援櫃檯諮詢。",
 essCaseNote: "準備一個硬質保護殼，帶回小卡和杯墊時會更安心。",
@@ -5835,6 +5900,7 @@ updates25: "已新增高速巴士下车地点与酒店小窍门。",
 updates26: "已在「演唱会当日必备物品」新增 Weverse 会员证离线保存方法的图片说明。（图片为日文版。）",
 updates28: "已将欢迎咖啡厅CRESCENT（クレセント）新增至美食推荐。",
 updates29: "已将甘味与餐食处 Mitsunomori（みつのもり）新增至美食推荐。",
+updates30: "已更新携带物品清单。",
 updates27: "已修正「街头大屏・X广告信息」的播出地点（因松千交地下街（まつちかタウン）的 Aurora Vision 已撤除，订正为约24台）。",
 weverseOfflineTitle: "Weverse 会员证离线保存方法",
 weverseOfflineJump: "Membership 会员证离线保存方法",
@@ -6501,36 +6567,33 @@ towelKPrice: "票价",
 towelPrice: "成人 ",
 secEssentialsTitle: "演唱会当天必备物品",
 secEssentialsLead: "出发前请逐项确认的携带清单。<br />特别是这两点别忘了：12月松山的夜晚很冷，以及餐车仅限无现金支付。",
-ess1t: "门票",
-ess1d: "仅限纸质票，当天请记得携带。",
-ess2t: "手机＋充电宝",
-ess2d: "要拍照也会打开这个页面，电量多准备一些更安心。",
-ess3t: "身份证件",
-ess3d: "以防需要身份确认，请带驾照或身份证等证件。<br />Premium Seat（升级）持有者必须携带。",
-ess4t: "少量现金＋无现金支付",
-ess4d: "投币储物柜等地方有零钱更安心。<br /><strong>餐车不收现金，仅限无现金支付</strong>，请准备好卡片或手机支付。",
-ess5t: "保暖衣物・暖宝宝",
-ess5d: "12月松山的夜晚很冷。<br />请带厚外套，贴式暖宝宝也很实用。",
-ess6t: "雨具",
-ess6d: "折叠伞或雨衣。<br />场内有时不能撑伞，雨衣更方便。<br />会场伞架等信息请于当天向工作人员确认。<br />建议携带折叠伞。",
-ess7t: "应援棒・应援用品",
-ess7d: "官方应援棒、扇子等。",
-ess8t: "望远镜",
-ess8d: "座位较远时，想看清表情就靠它。",
-ess9t: "好走的鞋子",
-ess9d: "城山公园有坡道和石阶，请穿习惯的鞋子。<br />两天降雨概率都很高，请查看天气预报，建议穿可喷防水喷雾材质的鞋子。",
-ess10t: "环保袋",
-ess10d: "装周边商品和伴手礼用，可折叠的最方便。",
-ess11t: "AAA碱性电池・专用电池",
-ess11d: "应援棒使用 AAA碱性电池3节（7号电池）；使用专用电池的款式请准备专用电池。<br />建议开演前换上新电池，并多带备用更安心。",
+essGroupMust: "必带物品（入场需要）",
+essGroupRain: "雨天对策・天气准备（优先级高）",
+essGroupCheer: "应援用品",
+essGroupOther: "其他物品",
+ess1t: "纸质票（必须）",
+ess2t: "手机＋便携充电器", ess2d: "（充电宝）",
+ess3t: "带照片的身份证件", ess3d: "（升级必须）",
+ess13t: "会员证", ess13d: "（升级必须／<br />建议离线保存・摇晃功能）",
+ess6t: "雨衣・折叠伞",
+ess12t: "毛巾・备用袜子・装湿物品的塑料袋",
+ess15t: "鞋套・避免包包淋湿的塑料袋",
+ess16t: "能带的话，备用衣物",
+ess5t: "暖宝宝・保暖衣物", ess5d: "（20日预计降至10度以下）",
+ess7t: "官方应援棒", ess7d: "（没有也能充分享受）",
+ess11t: "全新AAA电池3节", ess11d: "（参加2天者每次换新＋备用）",
+ess17t: "应援板（A4・A3）或扇子",
+ess18t: "硬质卡套", ess18d: "（特典小卡・杯垫用，B6也很方便）",
+ess19t: "粉丝信", ess19d: "（信封114mm×162mm以内，写上收件成员名）",
+ess20t: "小礼物（Sonmul）", ess20d: "（没有也完全不用在意，OK）",
+ess21t: "Bontan糖・大福等", ess21d: "（洗手间对策）",
+ess10t: "环保袋或塑料袋",
+ess22t: "极小剪刀", ess22d: "（注意：不可带上飞机）",
+ess23t: "交换用周边",
 naishoTitle: "伊予松的小秘密",
 naishoHead: "伊予松推荐",
 naishoBody: "电池建议每一场都换上新的哦！（一直用同一组，可能会用到一半就没电了💦）<br />两天都来的话，3节×2场＝6节就很安心。<br />换下来的电池通常还能用，拿去给家里的家电（像是遥控器）使用，一点都不浪费！<br /><strong>演出结束后，务必把电池从应援棒里取出保管哦！</strong>",
 naishoFaceAlt: "眨眼的伊予松",
-ess12t: "塑料袋（可选）",
-ess12d: "把行李放在地板上时可防脏，带1〜2个很方便。",
-ess13t: "LUNÉ Membership 会员证／<br />可显示数字会员证的设备",
-ess13d: "领取特典等身份确认时需要出示。",
 essMemberNote: "领取特典等身份确认时，必须出示会员证。<br />当天会场周边的信号可能不佳，建议事先将会员证保存为可离线显示的状态。",
 essPenlightNote: "应援棒不需要配对，也不需要登记座位号。<br />使用旧款应援棒（Ver.1）的朋友，请先将固件更新至 1.4.0 版。<br />当天如果应援棒无法正常亮起，可以到会场内的应援棒支援柜台咨询。",
 essCaseNote: "准备一个硬质保护壳，带回小卡和杯垫时会更安心。",
