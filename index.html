@@ -1256,10 +1256,15 @@ font-size: 0.95rem; font-size: clamp(0.9rem, 6.2cqw, 1.05rem);
 line-height: 1.5; letter-spacing: 0; white-space: normal;
 }
 /* 当日WELCOME表示（12/19 0:00 JST以降）：弧文字とカウントダウン時計を非表示にし、
-   そのスペースを使ってWELCOME画像を表示する（画像は747×1477・幅100%のまま） */
+   そのスペースを使ってWELCOME画像を少し大きく表示する（画像は747×1477・幅112%で中央寄せ。
+   上下の透明な余白ぶんを負マージンで少し詰め、全体の高さはほぼ変えない） */
 .cd-stack.welcome .cd-arc,
 .cd-stack.welcome .cd-pill { display: none; }
-.cd-stack.welcome .cd-img { margin-top: 0; }
+.cd-stack.welcome .cd-img {
+width: 112%; max-width: none;
+align-self: center;
+margin-top: -8%; margin-bottom: -8%;
+}
 
 /* カウントダウン日替わり画像用ふわふわ（画像だけ上下に揺らす） */
 .cd-daily { animation: cd-daily-float 3.6s ease-in-out infinite; }
