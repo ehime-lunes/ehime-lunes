@@ -1979,6 +1979,35 @@ html[lang="en"] .iyo-b06.warm-b06 { font-size: 0.86rem; }
 .fav-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 2px; }
 .fav-link { appearance: none; font: inherit; font-weight: 800; font-size: 0.88rem; color: var(--accent-ink); background: var(--surface-2); border: 1.5px solid var(--blue); border-radius: 999px; padding: 8px 16px; min-height: 40px; cursor: pointer; }
 .fav-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* THANK YOUバルーン全体を見せる配置：バルーンを横いっぱいの1段目に置き、
+   カード類（左＝街頭ビジョン／右＝ご紹介・天気）はその下に並べる。
+   以前はバルーンが右列へはみ出し、ご紹介カードが「U」に被っていた。
+   ふわふわ（.cd-daily）などの動きは変更しない */
+.hero-duo:has(.cd-stack.welcome) .duo-cd,
+.hero-duo:has(.cd-stack.welcome) .duo-side { display: contents; }
+.hero-duo:has(.cd-stack.welcome) .cd-stack { grid-column: 1 / -1; grid-row: 1; }
+.hero-duo:has(.cd-stack.welcome) .cd-stack.welcome .cd-img {
+width: 98%; max-width: none;
+align-self: center;
+margin: -2% auto 0;
+}
+.hero-duo:has(.cd-stack.welcome) .duo-vision-mini { grid-column: 1; grid-row: 2 / span 2; margin-top: 0; }
+.hero-duo:has(.cd-stack.welcome) .duo-fav { grid-column: 2; grid-row: 2; }
+.hero-duo:has(.cd-stack.welcome) .duo-wx { grid-column: 2; grid-row: 3; }
+/* 天気カードを小さく（アイコン・文字・余白を詰める） */
+.hero-duo:has(.cd-stack.welcome) .duo-side .duo-wx,
+.hero-duo:has(.cd-stack.welcome) .duo-wx { padding: 8px 8px 6px; }
+.hero-duo:has(.cd-stack.welcome) .duo-wx .duo-title { font-size: 0.84rem; }
+.hero-duo:has(.cd-stack.welcome) .wx-mini-today { gap: 0; padding: 0; }
+.hero-duo:has(.cd-stack.welcome) .wx-mini-ic { width: 26px; height: 26px; }
+.hero-duo:has(.cd-stack.welcome) .wx-mini-ic svg { width: 24px; height: 24px; }
+.hero-duo:has(.cd-stack.welcome) .wx-mini-temp { font-size: 1.04rem; line-height: 1.15; }
+.hero-duo:has(.cd-stack.welcome) .wx-mini-label { font-size: 0.78rem; line-height: 1.3; }
+.hero-duo:has(.cd-stack.welcome) .wx-mini-pop { font-size: 0.72rem; line-height: 1.3; }
+.hero-duo:has(.cd-stack.welcome) .wx-mini-asof { font-size: 0.62rem; }
+.hero-duo:has(.cd-stack.welcome) .wx-mini-upd { font-size: 0.6rem; }
+.hero-duo:has(.cd-stack.welcome) .wx-mini-link { font-size: 0.76rem; min-height: 28px; padding: 2px 4px; }
 </style>
 </head>
 <body>
