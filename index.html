@@ -1965,6 +1965,20 @@ html[lang="en"] .iyo-b06.warm-b06 { font-size: 0.86rem; }
 .photo-fig.mitsu-fig img { display: block; height: auto; }
 .mitsu-closed-note { display: block; font-size: 0.86rem; line-height: 1.6; }
 .mitsu-menu-title { margin-top: 12px !important; font-size: 1.05rem; font-weight: 900; line-height: 1.6; color: var(--navy); }
+
+/* メンバーの好きになってくれたものご紹介（バルーン右下・天気カードの上） */
+.duo-fav { --h-color: #e57aa5; text-align: center; text-decoration: none; color: var(--ink); gap: 5px; padding: 12px 10px 11px; justify-content: center; }
+@media (prefers-color-scheme: dark) { .duo-fav { --h-color: #9c4a6b; } }
+.duo-fav:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.duo-fav img { width: 54px; height: auto; margin: 0 auto; }
+.fav-card-title { display: block; font-weight: 900; color: var(--burgundy); font-size: clamp(0.86rem, 3.7vw, 1.05rem); line-height: 1.45; }
+@media (prefers-color-scheme: dark) { .fav-card-title { color: var(--pink); } }
+.fav-card-list { display: block; font-size: clamp(0.68rem, 2.9vw, 0.82rem); line-height: 1.6; color: var(--ink-soft); font-weight: 700; }
+.fav-card-tap { display: block; font-weight: 800; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; font-size: clamp(0.7rem, 3vw, 0.85rem); }
+.fav-item h3 { line-height: 1.5; }
+.fav-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 2px; }
+.fav-link { appearance: none; font: inherit; font-weight: 800; font-size: 0.88rem; color: var(--accent-ink); background: var(--surface-2); border: 1.5px solid var(--blue); border-radius: 999px; padding: 8px 16px; min-height: 40px; cursor: pointer; }
+.fav-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -2065,6 +2079,12 @@ window.__cdImgs = {
 </a>
 </div>
 <div class="duo-side">
+<a class="duo-card duo-fav" href="#favorites" data-view-link="favorites">
+<img src="data:image/webp;base64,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" alt="" aria-hidden="true" loading="lazy" />
+<span class="fav-card-title" data-i18n="favCardTitle">メンバーの好きになってくれたものご紹介</span>
+<span class="fav-card-list" data-i18n="favCardList">みきゃん／バリィさん／焼豚玉子飯／松山鯛めし／紅まどんな／みかんジュース…</span>
+<span class="fav-card-tap" data-i18n="favCardTap">タップで見る ›</span>
+</a>
 <div class="duo-card duo-wx">
 <p class="duo-title" data-i18n="wxLinkLabel">松山の天気</p>
 <div class="wx-mini-today"><span class="wx-mini-ic" id="wxMiniIcon" aria-hidden="true"></span><span class="wx-mini-temp" id="wxMiniTemp"></span><span class="wx-mini-label" id="wxMiniLabel"></span><span class="wx-mini-pop" id="wxMiniPop"></span><span class="wx-mini-asof" id="wxMiniAsOf">12月20日時点の予報です</span><span class="wx-mini-upd" data-i18n="wxUpdNote">毎日6時・18時更新</span></div>
@@ -3163,7 +3183,7 @@ window.__cdImgs = {
 </div>
 </div>
 
-<div class="card">
+<div class="card" id="mikan-juice-card">
 <span class="tag pink" data-i18n="mikanTag">ご当地体験</span>
 <h3 data-i18n="mikanTitle">蛇口からみかんジュース</h3>
 <figure class="photo-fig tall">
@@ -3202,6 +3222,62 @@ window.__cdImgs = {
 <li><span class="place" data-i18n="beer3p">道後ビール</span><span class="detail" data-i18n="beer3d">道後エリア。<br />道後泊の方は、湯上がりの一杯に。</span></li>
 </ul>
 <p class="official-links"><a href="https://botchanfoodhall.com/shoplist/" target="_blank" rel="noopener">OKAIDO BREWERY（坊っちゃんフードホール） <span data-i18n="officialSite">公式サイト</span> ↗</a><a href="https://japandemic.co.jp/" target="_blank" rel="noopener">DD4D BREWING <span data-i18n="officialSite">公式サイト</span> ↗</a><a href="https://minakuchi-shuzo.jp/" target="_blank" rel="noopener">道後ビール（水口酒造） <span data-i18n="officialSite">公式サイト</span> ↗</a></p>
+</div>
+
+<p class="back-to-toc"><a href="#toc" data-back-home data-i18n="backToToc">↑ 目次へもどる</a></p>
+</section>
+
+
+<!-- メンバーの好きになってくれたものご紹介 -->
+<div class="view-block view-head" data-view="favorites" hidden><button type="button" class="back-btn" data-back-home data-i18n="viewBack">← もどる</button></div>
+<section id="favorites" class="view-block" data-view="favorites" hidden>
+<div class="sec-head h03"><span class="num n4">♥</span><h2 data-i18n="favTitle">メンバーの好きになってくれたものご紹介</h2><img class="head-iyo" src="data:image/webp;base64,UklGRqgWAABXRUJQVlA4WAoAAAAQAAAAhwAAmQAAQUxQSKIGAAABoCX/f9vGMSlR2yi5bHrv5pjeWckl2QPEJUWm09sBeu95akeoR+hF3N4PkKFGzoxlc9Odpx43ZeSYYpkhQQB/AP+0p4hwKNlK3YCtCYGk7ShcfPQD+v4nZ90cHjaLGnrSigMzn31et00dO+0acU6sbrTdmX7kxRj5aLETxb21E8iLPugsbsVJkkTruIveP3OykyQJ/mJOn1iPEkqZNtEq2e5q+sqXVdc2kFJlrh0kNA7azqCOtD64kdC5c3LaRHpHskYvMqfJOzJEcxWsNkzeOMiutIKRckF62NMK6UeH28BMdNOq1mpVS3YA1k1rv1VOBTAbpknqRRkOtuG1Wp5bH9kl2U03vnCd8exXFFBzunNz+sRakPLm4kcjhlw3vba96Tfdup0egGu6O+dou/HWojOoS+4BcRhstg9lwAZQ8zyK+unoDUW6m457nbY7M1DU+GrQDQzL3aA3lIH0sbLddAZsnFTIX/O6c6PqbSfUMj9umbr0qBXlhIwaLDJqLcYn95sNuBHEITCFRY0rknC5cx7KWjgQLorzj1GHeGZRH5hhRhI+d84iOeCI0bZZwuxg9KLZPOoCmvBREq02LEMslcabadvmOzjy5On8C2jCScm2VxVMFccPkoTzYKXD8+L7uQEk9ZzRzONEAG83x0vEjTiarCv2hPzoUjnw5wf17EeUjIzIJgUlIZf1iuNLR4qliQUxBHaiWSfjuZcETTgLeEKJcZrPemVoShfNDPYTPyMtSBNeHI0mPbKfN9GkQIU8aJGgqUS57cDRDj0UaX1SSIly6qFXV8I4jCihOSUkluyI/NU33ai78tNxGnpT3RLg88M4+Oald2+mYVEJlupwcO7BUdqoHSpLjlB2aF+pjyRsmvzZNj5N3tiuvqYo8MFO+ilc0ARrygcfRY16rWxVawTnUn9xmiqEOCeX32tF06pOOK7XyrFHJstCNBXxo1l+TxzZdddb8DeDPBPJ8sguFETL7/X06FA7vRbGDKC9+KGFgaj5/eCM2+70Yp4fx6siomj10E23nVjrxXz9mJ8mVKQk8F86y5lvxb3VBu9Jub6sIiVd7nyru+TyguXC1e/+GkklwflWvNW+lzv8auc9/F0PQgp6Enun1iflTVHPKl6spDuDAERjvLmNhLrtj0YMKAzEQcHSvfYuRfCG/JR3dKeGCH8BxzNl4lGlcPtdg7oAPIqIUIvFDbEb9kHVzTimmkFTS1gKTNmwPltXOKoJHR4zhj9djZQu7KlmETOgyH1Xbv7gb0Jku1CRckk3GpGAORGQaN4P/h6qHTd+GaCqoBEFU4UagcVhEBCZbbz+mcVfGTVPfUTaPbfQahGZ/h+fDvNTaaIVqI82Hpqs1bKRD68xbWK+Evh3DRnESFDVMnXUEXbDtQxyVKqgSYiwyg3WiVqQpv6pUxGz4iQtGPwm4iJhmZs+MHv6Txz4HM7Fy57+IUSBz+HLe5V9Ez1tqpu2c1JJRaGrHQifNpCNbCqJBAWvMthljc/TRjZVv2Grxk/aTvtDz8+kSGjC4L/n6L3trTBOsNByvcwfSdylboKHo1/furrAn6kw7okhuIEyN2QEypewnQDzR0wqggZcMIAwQ8z4Ew5Qym+DThNsg8eNl0TY4AivNYPXBuMVoA2e2Za5Cv46DrkXj4+6qOq41/GbvIvpJ71tTNRdOkQux+ehAy1M58HSvaNl7nz6fj9AdBU28XT0jwjRVReUpry2EqK5eu7BfaB1W992Ezx013mg7JEOyXHn06jA3/oJ0PLCMMZVILP432VZyt/CqoY3f1TXDLLKA2aG33n9pTT24l8FZAh6QzFgyu3HEYJzmXENwfLP+5ioGO8g1P6DGyiJN5fFeALL7VHNwwHnFFDNSwI236OsefN7jDW3Dr5ZWoAOpnUNaKedGDuSiJkFWMExkt5dInYkAQsxs4AEfAmYacmECMCokD94IZdzowDnAoT1Q9mB+smKCGF+oX2gSBYjb+seZeNBi7rzIIwlLsuOQ8rmBbFb92gbMWq0nRgLvpwGktp2VjY3/AXqZg5dxn9KUHemTDi5HRHiR70OP+l+7kxwbG6RoZrjsl13PZHmcRj1Ou1s1Ot8a7gM3uwjoYEQ5kD1OIzC9Czqrvy6eKhul42CXmB9axUOCqR5099kdxhaD+h8/6vv//r92vLz790G2bqoiPk40WlYm3goPeDwY+86zruPNd4fv1b1P93SCmSnYW1qovWA868ul69O2+LuXCtQXWAwN3nReoBe0DSyLf5/zX1WUDgg4A8AANBCAJ0BKogAmgA+YSiQRiQiIaErdIvYgAwJQQ4AsABJD2D13pdsyfhkhd8eyO9snihdR7zF/th6w/nT+oz/Xuqb5+X2hv27whj+tfQB8b/HDFx0Q/CdB7In2eanHePjV4C/LXULxH7XIA3WYazeQBww9APyaP87yPfWvsFfrv11fSS/bltawDyXfBrPvREFDLfjPtXTPOj2APp/NCIXn9FRCnbB9YZlSVApqTa47PHdsmVWAnZoV3tMc1unLnfmc7ebvLH6Y7F9LIQrNFSK2LePOzkEfgsllyhpsuYl3NY92cGR7w1dH6rBmSNJ9+Ps9QsZOMvApa3sckd3zsVgBVaRMKso1U7x8WO7kgiME1vfAHyAuoO6Jcz21MU7GaE/4atxTyLetWyKOhmbt5Z9Ot1zKS7j9mpJnvY9UBT/PIE2lTW6BHZjXVamD6jfM1zDnmM43wOkb6mr7xkQwRcT4Sxw4Yml/3nm9gXEkNzuPGBTMYQ3mx3Ph5XNfzjVWlHJG5ejHNW6HdVckh5wfBuNaTdNAP9knjnMkaCd2xlKTP5SzXvY7P9tH9Bu0Jnx1rlf2a9aRxVspT/ylfElLSlRHzTnifEd1phaQHVGMqkWsxHvKbSpAnElFw8vtyb9IIF9q+N7qb4RPiI4PXtLdJo4Q0j+AlDo15bpRuyUnalT2Ojla6Y/N4zanHPBJuvDHIbMWJ7z3BepbK2wVdjPsfThgAD+6i1BFfYR/QX/2mWz6EBhUdtQmrADnNRhUqwj7HyqMAv0znkDG7beWtjBoVR46yMk+h6WpiUNImL7eCTRSST2ezmISXD2NgJusFIsMPYhu/f0nPIgXX7TLRTYa1WTJkiJrpLUkfUjWCCHL/wxsAZJxJ/zeFXika/bvqt8B3+reHiMzlRsWq+fQvzCsb2drQX+DInn9VLqy0SEadT4YUcVRCZVY338QcyJyOtlOe1yOpF6WFpgoYVI4XrjF5qzJg6GwN5QIHWR1qd91R27vasTZ1Kjx4nELIJac7rz1os7IehSphv8JqU2iKXq5VEth8MFxXW6o+fia/afhr5jtv2CDHxz3f4/qdthOwUtb6E06ckEuB+2VY5beN9yCtJTAK27co0Bvx6iWj+tRSN3DGrwOziYaVv4ljX7NIVWTg92TdXi1lBpZeT/89cC88EnqPboqWCiN1V9GU6shxOdUTirYhTSf7i0h3WZsTxIEwr8ANQ4oB245tzvGDlMuD1iwpGtSQO0oT7rIAkUPTAYWNgULe3ucki02ry17a9irfmcbO5UZlovi1aLf8tzPJ0/GTwi2DazGbx9UEnDW5sd+CdnEYMnoTZjFB8qJYPwgRwss9Qytil3sypp7Yz7p8tQ2LC7oDg/Lm+a8nqZgrsUJYOOAP9zJm6dg15KJQCzZiFHdN9CL33s1JGy/1HwgRIbn1VtlRE8Mle4zz3DocD7xLkHCshC9vOg4eFL3/Hyy0Ll1Peo4OPiSS9sIbJRrxaeqCRH09UGyOQAnFiFMuAfxyrjKjQIDKYcB/wiOL/wQgzeusyspdhJqTZ+CAdtfxbDlVfSEac//2V81VF2xiHGEH6XwsLlhvwUuKPCvkfbFdY/4Xx/B3BiH2OLHwSHl41HihSmP1CMr3XS/hfXXZbFpCFKFTzwL+Hq56DPYRSz2HI9mRDz/jh5rtyP5r0M5FSf6E79sLE5S6XD2QTxWtmbTMVB2YR1KrdpnSfzfdfjw19FLi3Ys1D+tf//tKxnFRpVd5EnyEviTgvkBhdUiCv4MmPhg6LRc45s8HK8171Y5mqzJEjYAM/otC7mrqLm3jMa4N3AhW7PHxBWN0qj+cuDZ0pAZ+sL6vqFIhjO1R928TSX1KbYPRS8IFDfU5Sai2eV49tT/qVXr2LJpdUnGZsChnlCeQOY1gtr9Efwd1VaNAwu7WH9UNqGr3zwLkHXFa3g4J9VLo78zqgdZt+aFbNmRhlTkw7df7429l/pYWL7PnahIC7YWhp4cyhNyAT4MhvGiOyPxZz/7KRz7+bbfw4jRxsTh/7rw0Z6HI1RV499giVWnBfkkttJdR9GW/040rmtCvvxMBdJzK/+4fQNXChEvRHorY7W7Fl+OHsdYu1oX0NdA8wyd6m4iCL88L8gIseQsfkdW5i8EHGPHnhv0Ebs9a/Tj2D4zSoraz5isbfenC0/XrKbLHw/UW7dFr6agEx5c1DdgVSnu7Y3I+BynE70bMkavtMToYZFkSWJRhJwc5EbpGKZk8/Z+jiuJoSrIOCxQESDKqOduuc+PnmIEnKZOOCGs1R6jEkpZ7YqjDj83MiMtIPDemynSBLL6AMiAkLj/0Kw5EaD8lUl3Ffu++LGec1nCAdcFxpHnWf+2rBI+QXwOpaGezyZB4FRJ6xNtK72va7zEu4RJLlBGW9p4Ku5vixGvDZTITqBIEzkM4uK8n2rKveZQrGTShz0g8ijtNQ3JU8Twrpq92P5tHP+Nf6jG8Oct6bg1Uxjzh2ptstO/DwnD6jqX9OaCz42ScvgjHsBMQ9gtiF+mk27xiWEX3r7RVh4sa/kklSniU4q6IwAMO2KEC0cazl7ftN+nbiGlP0Bs6DuYMu30xr5/BCsyOgi++sy4XBgJH+4yxXY4YAstsaX+7YfbLNRIenbY4+eyej3x765xL/byuhIblFqceQhOBQV/W53oKmRHWddx9Wqsiy9F/PXTbl4I7XfZ7knBRbQevFZfuDLwzBylc49OYJd9yjFakoRF+pIz8WAWAViADvtBs0jYhYZZfK3qum4JWBxyRJs7cVLOB631IvHOwr2+eRKXhCSYZi1dxF1cgM0Uvx8qci4suc2JOt/RhoWFZng2s0yS2J4FXx1sD+lN6tUXnnkGhj5FZNNjELvqbupSvqsY8vWZ3o5mzCOrK7k9/JbDMBizymglj8qWYimchtjPYtsyIhd5m6nn/EbCv7Z1PMKgaByEGpukbvTrF5bPPRJon1yhDhwIAOCvFcGrdByrFffHWSAU0vcArs8i1UzlvAj0fYEDrV0p0SDaEIy3He3XdUNPiUUuHXXD7zhEqw5JcHlbvGiat708Q0wl0aYsHtO96Kxj4RpnRdimDsZ1Zz3NruLgHcIQKdLumybirB+dkfB7iwRSqIAHw0IHnhx2k2vo99cUWh2kFlF6ww0f/uh73rT7FVBbnmr9ufj4hiEBM4WQTXpW79s3SadfzbFnjvIF17LQmVZza5McmKpqe3EO0PUwyyqHe88bjgPgeIoyeuqLSeblW1zZ/O1sA25nZi7Ez7THng3IL/Da+/wK8LKJksHuwZKkUzL1VZd88wkfnUPxyrr49xreYuCzRwtBxXl/f9t1UhIhzDpnwTNfn5plMbeEddrXZDxdXa0+OyvyODVch1W9FPHqhWTEGBMZbyr9p7wz51eSlDBXKoBL8cLZ4oB2C0HAhzXjLWYKPMr8VdRmE7ysnmftNazgupcccOBz/SX4/x/kT/IU6u5gfKAxbmZDITHL3xgKIQbkkwOv8+Ll0xwcJ8Qv2674TRKbpcFmOOgzc1TlXBzOHdmFdaWq/2YJ7LRZa7Xb0q84HJDJiVCPGyBB+NTpWL6/OYwa2pHViZ3pgPf5FYuvYlezLbX9dqt31yoGHzibRn9WsbbmJRCaY38XvOGVvH1n9eo6JNjd+/qALIK0GP4spQJQljR/XZRALrUeSMKe8mAUJ8rBqx0GFBZzUH23TBtuQBkiTfzcoo1DMqWaMMSfNnTOgOmh/LNWU5WWs7K+vvTX+ttt/6LwTwv3gA05/nHv7Uv0apwlgyWXl8NiQRoLbyjWt8yBecfzL6iVZ+qXWpHBQIDSy82aNXRlOVMg6gEyRwBoTGwAPMZETgg139xmi5tew7lbEb39PD5Xv0frdpWsqqwyJUfVn87P00U7R4iqzhmtovVP4Q9p3rrAFcHMMcJs0vqV/yNTCFRfvP+QZb3Tt5Wh5Y4/z2v6Aw5NfjrXu3jFJ3Yxrc1jn4PrRTerlpNvNAlgbs5C7p6h3nvkDQduMfe/sHY/uh3AnqpxIrjndfGR68CIMYgGVWZ7YbxhwikqvKemNZLsYCb43/1xbe4YzRG7S+tBmaBLidh6UjbJ9FbYLjX1ulx8IafTqEuyfXsFnzd5xSGtRMZvMVOVmlJ7sWhqR6tEIZChKCja9iW/wZGvWPypUWAZ1Ov1dFfn/Ftuub3sEamo71MEmEifHw2h/K8P8VUUasq1ApZ1p766MZynrxTynraUgWvs6YhUjrNaJlmTRkmSCDdJolRcYxXRttjVtn+/k0QLcYfokgwf6Tx2Ghs4/Gd10n9hvpXddv615F97vuYyESewcU0ixClsU0t17gPDbJnAyquuNmyVm7GgxAAjm8rQMFVJTWv0IYH9HH/VM+clzh35y321cy0oO4hsIJf0epzyl+VY3r+19TOFaSR3nU4bb/0jycBST7rIV20S02DPVBnoe28qjT03tECS0C0NftWC2Bg0P7j22zVBJ+84cuU4MGNypd3XD9gE1xF2320egHuv9EMfragaI4uaXGuaNYFoRrc90OHhXp2G39yjQ5hZMx6l6FoghhT1RI/jUNEdTorf+af2RgEd2qS29wY6YhdBlXZ+q8Q7Kp2X70uoTHSPRPH14VI4Z6YUt0jmMsTWejshFhw2l+O0ejqF1IMc2K6D0Wcjbqk0irt1/fNwjyX1AX+geoa9GU+JNiE4DNhH7mPCVkIADLv1yLXmcWTWxFd4SsS4Kn1CIRcGXsE71BfxCPiu83Yf5+tTZ4kjLphHYTBhv9ppGD9Z7gpKtRdLQzWMK6jqkrctD/yX7nIWJ7knxA2RG5hXaRJrL8Iudx0s8L1OvqTzVGH2vOQT6gmf+utA7JOhizhmGNPbtG/XOKec0ezucBQeobeptJ+uTjGJXf4ZFKCufMzziChKuPLdLsRN8gm6SyxnzNK5SyVYcqqUWIuVUylU1WDju2XtyKv4Aju5nV/j1pK81EXIHZVODIC3tauSe220ZO6qnxtt/UpsTmhBXL/68bMrEimdZU4E6IwlxDcBQr8PfMwvXX7ImBHBilThWZcK3/f5aaubPQ31ota0TZPBmD+yTMyCIuHOr0ElFSKN6ALjKo7op3C+VE4PxpoH5yjWxgvMIkXOToxG8o+2bt6kkAx5YtTDf0XTXbQlZ/Sm6RXhOrGC6rtb0AO0sjWMAKr4I7Tbfg229tcHjo6jmet7a9F4RPZ8Osy9vaRnHhLhVs5Y0Ngt3IVgve88K3RPtxzdsbvFK2j842amLRpw3Q70ytBetweq9uiazEMhgR5uKvBhnb/5PIAD5212ox+ATUiN9zN39XIenKYMJMj73SMJUi3uWXDHPxUlrHVmyHc+g0ATVTg7MBQjRHoGmx6HbLlQ8xegZG7gzTVrwitX9y3wk4Lz2icdGWRE9R+/AfkvD10IAAAAAAA" alt="みかんを抱えるいよまつ" loading="lazy" data-i18n-alt="favIyoAlt" /></div>
+<p class="sec-lead" data-i18n="favLead">愛媛でメンバーが好きになってくれたものたちをご紹介します。<br />公演の思い出と一緒に、愛媛の「かわいい・おいしい」をぜひ味わってみてください。</p>
+
+<div class="card fav-item">
+<span class="tag pink" data-i18n="favTagChar">キャラクター</span>
+<h3 data-i18n="favMikyanTitle">みきゃん・ダークみきゃん・こみきゃん・こダークみきゃん</h3>
+<p data-i18n="favMikyanBody">みきゃんは、みかんと犬がモチーフの愛媛県イメージアップキャラクター。耳はみかんの葉、しっぽはみかんの花です。<br />ライバルのダークみきゃん、元気いっぱいのこみきゃん、こみきゃんが「Dよだれかけ」で変身するイタズラ好きのこダークみきゃんも仲間です。<br />EJくんがみきゃん・こみきゃんと写真を撮ってくれました🍊</p>
+<p class="fav-links"><button type="button" class="fav-link" data-jump="mikyan-shop"><span data-i18n="favMikyanLink">みきゃんグッズが買えるお店へ ›</span></button></p>
+</div>
+
+<div class="card fav-item">
+<span class="tag pink" data-i18n="favTagChar">キャラクター</span>
+<h3 data-i18n="favBariiTitle">バリィさん</h3>
+<p data-i18n="favBariiBody">今治市のご当地キャラクター。丸っこい黄色い鳥で、頭には来島海峡大橋のクラウン、今治タオルの腹巻、手には船の形の財布を持っています。<br />2012年のゆるキャラグランプリで優勝した人気者です。</p>
+</div>
+
+<div class="card fav-item">
+<span class="tag pink" data-i18n="favTagFood">愛媛グルメ</span>
+<h3 data-i18n="favYakibutaTitle">焼豚玉子飯・麦味噌のお味噌汁</h3>
+<p data-i18n="favYakibutaBody">焼豚玉子飯は今治発祥のご当地グルメ。ご飯に焼豚と半熟の目玉焼きをのせ、甘辛いタレをかけた丼です。<br />麦味噌は麦麹で仕込む、愛媛で親しまれる味噌。甘みのあるお味噌汁になります。</p>
+</div>
+
+<div class="card fav-item">
+<span class="tag pink" data-i18n="favTagFood">愛媛グルメ</span>
+<h3 data-i18n="favVegTitle">愛媛の野菜</h3>
+<p data-i18n="favVegBody">瀬戸内の温暖な気候で育つ、旬の野菜たち。<br />食事の付け合わせやお味噌汁の具材でも、愛媛の味を楽しめます。</p>
+</div>
+
+<div class="card fav-item">
+<span class="tag pink" data-i18n="favTagFood">愛媛グルメ</span>
+<h3 data-i18n="favTaimeshiTitle">松山鯛めし</h3>
+<p data-i18n="favTaimeshiBody">鯛を丸ごと炊き込む松山式の鯛めし。鯛の旨みがご飯に染み込みます。<br />お刺身に卵のタレを絡める宇和島式とは、また違った味わいです。</p>
+<p class="fav-links"><button type="button" class="fav-link" data-jump="mitsunomori"><span data-i18n="favTaimeshiLink1">みつのもり（松山鯛めし御膳）へ ›</span></button><button type="button" class="fav-link" data-jump="soratoumi"><span data-i18n="favTaimeshiLink2">鯛めしや 空と海へ ›</span></button></p>
+</div>
+
+<div class="card fav-item">
+<span class="tag pink" data-i18n="favTagFood">愛媛グルメ</span>
+<h3 data-i18n="favMadonnaTitle">紅まどんな（愛果28号）</h3>
+<p data-i18n="favMadonnaBody">ゼリーのようなぷるぷる食感と、濃い甘さが人気の柑橘です。<br />紅まどんなは、基準をクリアした愛果28号のブランド名。品種は同じ愛果28号です。</p>
+<p class="fav-links"><button type="button" class="fav-link" data-jump="naisho-mikan"><span data-i18n="favMadonnaLink">いよまつの「紅まどんなの裏話」へ ›</span></button></p>
+</div>
+
+<div class="card fav-item">
+<span class="tag pink" data-i18n="favTagFood">愛媛グルメ</span>
+<h3 data-i18n="favJuiceTitle">みかんジュース</h3>
+<p data-i18n="favJuiceBody">蛇口をひねるとみかんジュースが出てくる、愛媛らしい体験。<br />いろいろな品種を飲み比べできるお店もあります🍊</p>
+<p class="fav-links"><button type="button" class="fav-link" data-jump="mikan-juice-card"><span data-i18n="favJuiceLink">蛇口みかんジュースの紹介へ ›</span></button></p>
 </div>
 
 <p class="back-to-toc"><a href="#toc" data-back-home data-i18n="backToToc">↑ 目次へもどる</a></p>
@@ -4469,7 +4545,34 @@ window.__cdImgs = {
         mapLockJr: "<span class='place'>JR Matsuyama Station lockers</span><span class='lock-price'>Large <span class='price'>¥1,000</span> / Medium <span class='price'>¥800</span> / Small <span class='price'>¥500</span></span><span class='lock-note'>Cash: <span class='hl hl-yellow'>¥100 coins only</span> (transit IC cards also accepted; no change machine)</span>",
         mapLockCity: "<span class='place'>Matsuyama City Station lockers</span><span class='lock-price'>Small <span class='price'>¥500</span> / Medium <span class='price'>¥600</span> / Large <span class='price'>¥800</span></span><span class='lock-note'>Cash payment mainly (basement, near the ticket machines)</span>",
         copyOk: "Copied — just paste it into your post.",
-        copyNg: "Could not copy.<br />Please long-press the tags above to copy them."
+        copyNg: "Could not copy.<br />Please long-press the tags above to copy them.",
+        favCardTitle: "Things the members fell in love with in Ehime",
+        favCardList: "Mikyan / Barii-san / Yakibuta Tamago Meshi / Matsuyama Tai-meshi / Beni Madonna / Mikan juice…",
+        favCardTap: "Tap to see ›",
+        favTitle: "Things the members fell in love with in Ehime",
+        favIyoAlt: "Iyomatsu hugging a mikan orange",
+        favLead: "Here are the Ehime things the members came to love.<br />Along with your concert memories, please enjoy Ehime's cute and delicious side.",
+        favTagChar: "Characters",
+        favTagFood: "Ehime food",
+        favMikyanTitle: "Mikyan, Dark Mikyan, Komikyan & Ko-Dark Mikyan",
+        favMikyanBody: "Mikyan is Ehime Prefecture's image character, based on a mikan orange and a dog. Its ears are mikan leaves and its tail is a mikan flower.<br />Its friends include its rival Dark Mikyan, the energetic Komikyan, and Ko-Dark Mikyan — Komikyan transformed by Dark Mikyan's “D bib” into a mischievous troublemaker.<br />EJ took photos with Mikyan and Komikyan 🍊",
+        favMikyanLink: "Where to buy Mikyan goods ›",
+        favBariiTitle: "Barii-san",
+        favBariiBody: "The local character of Imabari City. A round yellow bird wearing a crown shaped like the Kurushima-Kaikyo Bridge, an Imabari towel belly warmer, and holding a ship-shaped wallet.<br />A beloved character who won the 2012 Yuru-chara Grand Prix.",
+        favYakibutaTitle: "Yakibuta Tamago Meshi & barley-miso soup",
+        favYakibutaBody: "Yakibuta Tamago Meshi is a local dish from Imabari: rice topped with sliced roast pork and a soft fried egg, finished with a sweet-savory sauce.<br />Barley miso (mugi-miso), made with barley koji, is loved in Ehime and makes a gently sweet miso soup.",
+        favVegTitle: "Ehime vegetables",
+        favVegBody: "Seasonal vegetables grown in the mild Setouchi climate.<br />You can taste Ehime in the side dishes and in the ingredients of miso soup, too.",
+        favTaimeshiTitle: "Matsuyama Tai-meshi",
+        favTaimeshiBody: "Matsuyama-style tai-meshi, cooked with a whole sea bream so its flavor soaks into the rice.<br />A different taste from the Uwajima style, where sashimi is mixed with an egg sauce.",
+        favTaimeshiLink1: "Mitsunomori (Matsuyama Tai-meshi set) ›",
+        favTaimeshiLink2: "Taimeshi-ya Sora to Umi ›",
+        favMadonnaTitle: "Beni Madonna (Aika 28)",
+        favMadonnaBody: "A citrus loved for its jelly-like, wobbly texture and rich sweetness.<br />Beni Madonna is the brand name for Aika 28 fruit that meets strict standards — the variety itself is the same Aika 28.",
+        favMadonnaLink: "Iyomatsu's Beni Madonna story ›",
+        favJuiceTitle: "Mikan juice",
+        favJuiceBody: "A very Ehime experience: turn the tap and mikan juice comes out.<br />Some shops even let you compare juices from different varieties 🍊",
+        favJuiceLink: "About the mikan-juice tap ›"
       },
 ko: {
 langLabel: "언어 / Language",
@@ -5266,7 +5369,34 @@ smCityPrice: "마쓰야마시역 로커: 소 500엔 / 중 600엔 / 대 800엔 ·
 mapLockJr: "<span class='place'>JR 마쓰야마역 로커</span><span class='lock-price'>대형 <span class='price'>1,000엔</span> / 중형 <span class='price'>800엔</span> / 소형 <span class='price'>500엔</span></span><span class='lock-note'>현금은 <span class='hl hl-yellow'>100엔 동전만</span> 가능 (교통계 IC도 이용 가능 · 동전 교환기 없음)</span>",
 mapLockCity: "<span class='place'>마쓰야마시역 로커</span><span class='lock-price'>소 <span class='price'>500엔</span> / 중 <span class='price'>600엔</span> / 대 <span class='price'>800엔</span></span><span class='lock-note'>현금 결제 중심 (지하 · 매표기 근처)</span>",
 copyOk: "복사했습니다.<br />게시물에 그대로 붙여 넣을 수 있습니다.",
-copyNg: "복사하지 못했습니다.<br />위 태그를 길게 눌러 복사해 주세요."
+copyNg: "복사하지 못했습니다.<br />위 태그를 길게 눌러 복사해 주세요.",
+favCardTitle: "멤버들이 좋아하게 된 것 소개",
+favCardList: "미캰 / 바리이 씨 / 야키부타타마고메시 / 마쓰야마 타이메시 / 베니마돈나 / 귤 주스…",
+favCardTap: "탭해서 보기 ›",
+favTitle: "멤버들이 좋아하게 된 것 소개",
+favIyoAlt: "귤을 안고 있는 이요마쓰",
+favLead: "에히메에서 멤버들이 좋아하게 된 것들을 소개합니다.<br />공연의 추억과 함께 에히메의 귀엽고 맛있는 매력을 즐겨 보세요.",
+favTagChar: "캐릭터",
+favTagFood: "에히메 맛집",
+favMikyanTitle: "미캰・다크미캰・코미캰・코다크미캰",
+favMikyanBody: "미캰은 귤과 개를 모티브로 한 에히메현 이미지 캐릭터입니다. 귀는 귤잎, 꼬리는 귤꽃이에요.<br />라이벌 다크미캰, 에너지 넘치는 코미캰, 코미캰이 「D 턱받이」로 변신한 장난꾸러기 코다크미캰도 친구입니다.<br />EJ가 미캰・코미캰과 사진을 찍어 주었어요🍊",
+favMikyanLink: "미캰 굿즈를 살 수 있는 가게로 ›",
+favBariiTitle: "바리이 씨",
+favBariiBody: "이마바리시의 지역 캐릭터. 둥글둥글한 노란 새이며, 머리에는 구루시마 해협 대교 모양의 왕관, 이마바리 타월 복대, 손에는 배 모양 지갑을 들고 있습니다.<br />2012년 유루캬라 그랑프리에서 우승한 인기 캐릭터입니다.",
+favYakibutaTitle: "야키부타타마고메시・보리된장국",
+favYakibutaBody: "야키부타타마고메시는 이마바리 발상의 지역 음식. 밥 위에 차슈와 반숙 프라이를 올리고 달콤짭짤한 소스를 뿌린 덮밥입니다.<br />보리된장은 보리누룩으로 만드는 에히메에서 사랑받는 된장으로, 은은한 단맛의 된장국이 됩니다.",
+favVegTitle: "에히메의 채소",
+favVegBody: "세토우치의 온화한 기후에서 자라는 제철 채소들.<br />반찬이나 된장국 재료에서도 에히메의 맛을 즐길 수 있습니다.",
+favTaimeshiTitle: "마쓰야마 타이메시",
+favTaimeshiBody: "도미를 통째로 넣어 짓는 마쓰야마식 타이메시. 도미의 감칠맛이 밥에 배어듭니다.<br />회와 달걀 소스를 섞는 우와지마식과는 또 다른 맛입니다.",
+favTaimeshiLink1: "미쓰노모리(마쓰야마 타이메시 정식)로 ›",
+favTaimeshiLink2: "타이메시야 소라토우미로 ›",
+favMadonnaTitle: "베니마돈나(아이카 28호)",
+favMadonnaBody: "젤리처럼 탱글한 식감과 진한 단맛으로 인기 있는 감귤입니다.<br />베니마돈나는 기준을 통과한 아이카 28호의 브랜드명으로, 품종은 같은 아이카 28호입니다.",
+favMadonnaLink: "이요마쓰의 베니마돈나 비하인드로 ›",
+favJuiceTitle: "귤 주스",
+favJuiceBody: "수도꼭지를 틀면 귤 주스가 나오는, 에히메다운 체험.<br />여러 품종을 비교해 마실 수 있는 가게도 있습니다🍊",
+favJuiceLink: "귤 주스 수도꼭지 소개로 ›"
 },
 zh: {
 langLabel: "語言 / Language",
@@ -6063,7 +6193,34 @@ smCityPrice: "松山市站置物櫃：小 500日圓／中 600日圓／大 800日
 mapLockJr: "<span class='place'>JR松山站置物櫃</span><span class='lock-price'>大 <span class='price'>1,000日圓</span>／中 <span class='price'>800日圓</span>／小 <span class='price'>500日圓</span></span><span class='lock-note'>現金<span class='hl hl-yellow'>僅限100日圓硬幣</span>（也可使用交通IC卡・無兌幣機）</span>",
 mapLockCity: "<span class='place'>松山市站置物櫃</span><span class='lock-price'>小 <span class='price'>500日圓</span>／中 <span class='price'>600日圓</span>／大 <span class='price'>800日圓</span></span><span class='lock-note'>以現金支付為主（地下・售票機附近）</span>",
 copyOk: "已複製。<br />可以直接貼到貼文裡。",
-copyNg: "無法複製。<br />請長按上方標籤手動複製。"
+copyNg: "無法複製。<br />請長按上方標籤手動複製。",
+favCardTitle: "成員們愛上的愛媛好物介紹",
+favCardList: "蜜柑狗狗／Barii桑／叉燒玉子飯／松山鯛魚飯／紅まどんな／蜜柑汁…",
+favCardTap: "點按查看 ›",
+favTitle: "成員們愛上的愛媛好物介紹",
+favIyoAlt: "抱著蜜柑的伊予松",
+favLead: "介紹成員們在愛媛愛上的好物。<br />帶著演唱會的回憶，一起品味愛媛的可愛與美味吧。",
+favTagChar: "角色",
+favTagFood: "愛媛美食",
+favMikyanTitle: "蜜柑狗狗・暗黑蜜柑狗狗・小蜜柑狗狗・小暗黑蜜柑狗狗（みきゃん家族）",
+favMikyanBody: "みきゃん是以蜜柑和狗為造型的愛媛縣形象角色，耳朵是蜜柑葉、尾巴是蜜柑花。<br />夥伴還有對手ダークみきゃん、元氣滿滿的こみきゃん，以及こみきゃん戴上「D圍兜」變身的調皮こダークみきゃん。<br />EJ和みきゃん・こみきゃん拍了照片🍊",
+favMikyanLink: "前往購買みきゃん周邊的商店 ›",
+favBariiTitle: "Barii桑（バリィさん）",
+favBariiBody: "今治市的在地角色。圓滾滾的黃色小鳥，頭戴來島海峽大橋造型的皇冠、圍著今治毛巾腹卷，手拿船形錢包。<br />是2012年吉祥物大賽（ゆるキャラグランプリ）冠軍的人氣角色。",
+favYakibutaTitle: "叉燒玉子飯・麥味噌湯",
+favYakibutaBody: "叉燒玉子飯源自今治：在白飯上鋪叉燒和半熟荷包蛋，再淋上甜鹹醬汁的丼飯。<br />麥味噌是用麥麴釀造、在愛媛深受喜愛的味噌，煮出的味噌湯帶有溫和甜味。",
+favVegTitle: "愛媛的蔬菜",
+favVegBody: "在瀨戶內溫暖氣候中生長的當季蔬菜。<br />從配菜和味噌湯的食材，也能品嚐到愛媛的味道。",
+favTaimeshiTitle: "松山鯛魚飯",
+favTaimeshiBody: "將整條鯛魚一起炊煮的松山式鯛魚飯，鯛魚的鮮味滲入米飯。<br />與生魚片拌蛋汁的宇和島式是截然不同的風味。",
+favTaimeshiLink1: "前往みつのもり（松山鯛魚飯御膳）›",
+favTaimeshiLink2: "前往鯛めしや 空と海 ›",
+favMadonnaTitle: "紅まどんな（愛果28號）",
+favMadonnaBody: "以果凍般Q彈的口感和濃郁甜味受歡迎的柑橘。<br />紅まどんな是通過嚴格標準的愛果28號品牌名，品種同樣是愛果28號。",
+favMadonnaLink: "前往伊予松的「紅まどんな小故事」›",
+favJuiceTitle: "蜜柑汁",
+favJuiceBody: "打開水龍頭就有蜜柑汁流出，是很有愛媛特色的體驗。<br />也有可以品嚐比較不同品種的店家🍊",
+favJuiceLink: "前往水龍頭蜜柑汁介紹 ›"
 },
 "zh-CN": {
 langLabel: "语言 / Language",
@@ -6899,7 +7056,34 @@ cal2Body: "别忘了门票和身份证件",
 calBtn: "加入日历 (.ics)",
 secFoodTitle: "美食推荐",
 secFoodLead: "演唱会前后想品尝的爱媛美味，都整理在这里。<br />从名产鲷鱼饭、开演前的一杯，到本地体验。",
-dangoTitle: "坊っちゃん团子定制<span class='h3-sub'>（my botchan dango 30）</span>"
+dangoTitle: "坊っちゃん团子定制<span class='h3-sub'>（my botchan dango 30）</span>",
+favCardTitle: "成员们爱上的爱媛好物介绍",
+favCardList: "蜜柑狗狗／Barii桑／叉烧玉子饭／松山鲷鱼饭／红まどんな／蜜柑汁…",
+favCardTap: "点按查看 ›",
+favTitle: "成员们爱上的爱媛好物介绍",
+favIyoAlt: "抱着蜜柑的伊予松",
+favLead: "介绍成员们在爱媛爱上的好物。<br />带着演唱会的回忆，一起品味爱媛的可爱与美味吧。",
+favTagChar: "角色",
+favTagFood: "爱媛美食",
+favMikyanTitle: "蜜柑狗狗・暗黑蜜柑狗狗・小蜜柑狗狗・小暗黑蜜柑狗狗（みきゃん家族）",
+favMikyanBody: "みきゃん是以蜜柑和狗为造型的爱媛县形象角色，耳朵是蜜柑叶、尾巴是蜜柑花。<br />伙伴还有对手ダークみきゃん、元气满满的こみきゃん，以及こみきゃん戴上「D围兜」变身的调皮こダークみきゃん。<br />EJ和みきゃん・こみきゃん拍了照片🍊",
+favMikyanLink: "前往购买みきゃん周边的商店 ›",
+favBariiTitle: "Barii桑（バリィさん）",
+favBariiBody: "今治市的本地角色。圆滚滚的黄色小鸟，头戴来岛海峡大桥造型的皇冠、围着今治毛巾腹卷，手拿船形钱包。<br />是2012年吉祥物大赛（ゆるキャラグランプリ）冠军的人气角色。",
+favYakibutaTitle: "叉烧玉子饭・麦味噌汤",
+favYakibutaBody: "叉烧玉子饭源自今治：在白饭上铺叉烧和半熟荷包蛋，再淋上甜咸酱汁的盖饭。<br />麦味噌是用麦麴酿造、在爱媛深受喜爱的味噌，煮出的味噌汤带有温和甜味。",
+favVegTitle: "爱媛的蔬菜",
+favVegBody: "在濑户内温暖气候中生长的当季蔬菜。<br />从配菜和味噌汤的食材，也能品尝到爱媛的味道。",
+favTaimeshiTitle: "松山鲷鱼饭",
+favTaimeshiBody: "将整条鲷鱼一起炊煮的松山式鲷鱼饭，鲷鱼的鲜味渗入米饭。<br />与生鱼片拌蛋汁的宇和岛式是截然不同的风味。",
+favTaimeshiLink1: "前往みつのもり（松山鲷鱼饭御膳）›",
+favTaimeshiLink2: "前往鯛めしや 空と海 ›",
+favMadonnaTitle: "红まどんな（爱果28号）",
+favMadonnaBody: "以果冻般Q弹的口感和浓郁甜味受欢迎的柑橘。<br />红まどんな是通过严格标准的爱果28号品牌名，品种同样是爱果28号。",
+favMadonnaLink: "前往伊予松的「红まどんな小故事」›",
+favJuiceTitle: "蜜柑汁",
+favJuiceBody: "打开水龙头就有蜜柑汁流出，是很有爱媛特色的体验。<br />也有可以品尝比较不同品种的店家🍊",
+favJuiceLink: "前往水龙头蜜柑汁介绍 ›"
 }
 };
 
@@ -7067,7 +7251,7 @@ document.body.removeChild(ta);
     window.addEventListener('resize', updateBack);
   }
   var h = (location.hash || '').replace('#', '');
-  var known = { access: 1, useful: 1, vision: 1, around: 1, essentials: 1, food: 1, howto: 1, terms: 1, timetable: 1 };
+  var known = { access: 1, useful: 1, vision: 1, around: 1, essentials: 1, food: 1, howto: 1, terms: 1, timetable: 1, favorites: 1 };
   if (known[h]) showView(h); else showView('home');
 })();
 </script>
